@@ -31,8 +31,8 @@ const calendar = new Intl.DateTimeFormat("en-US", {
 const { year, month, day } = Object.fromEntries(
   calendar.formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]),
 );
-const today = Date.UTC(year, month - 1, day);
-// const today = Date.UTC(2026,8,1);
+// const today = Date.UTC(year, month - 1, day);
+const today = Date.UTC(2026,8,1);
 const tenDays = 10 * 24 * 60 * 60 * 1000;
 
 function dateInYear(monthDay: string, year: number) {

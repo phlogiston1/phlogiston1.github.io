@@ -62,10 +62,14 @@ import "../styles/global.css";
     document.querySelectorAll<HTMLVideoElement>(
       ".hero-video"
     ).forEach((video) => {
+      const hero = video.closest(".hero");
+      const showSharpPoster = () => hero?.classList.add("poster-fallback");
 
       // Respect accessibility preferences.
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        showSharpPoster();
         return;
+      }
 
       const connection = (navigator as Navigator & {
         connection?: {
@@ -77,7 +81,10 @@ import "../styles/global.css";
       if (
         connection?.saveData ||
         ["slow-2g", "2g"].includes(connection?.effectiveType ?? "")
-      ) return;
+      ) {
+        showSharpPoster();
+        return;
+      }
 
       // Select an appropriate resolution.
       const mobile = matchMedia("(max-width: 768px)").matches;
@@ -88,13 +95,15 @@ import "../styles/global.css";
         ? "webm"
         : "mp4";
 
-      const button = video.closest(".hero")
-        ?.querySelector<HTMLButtonElement>(".video-toggle");
+      const button = hero?.querySelector<HTMLButtonElement>(".video-toggle");
 
       video.muted = true;
+      const posterTimer = window.setTimeout(showSharpPoster, 5_000);
 
       video.addEventListener("playing", () => {
+        window.clearTimeout(posterTimer);
         video.classList.add("loaded");
+        hero?.classList.remove("poster-fallback");
 
         if (button) {
           button.hidden = false;
@@ -107,7 +116,9 @@ import "../styles/global.css";
       });
 
       video.addEventListener("error", () => {
+        window.clearTimeout(posterTimer);
         video.classList.remove("loaded");
+        showSharpPoster();
         if (button) button.hidden = true;
       });
 
@@ -165,8 +176,22 @@ import "../styles/global.css";
     color: white;
   }
 
-  .hero-poster{
+  .hero-poster {
     filter: blur(10px);
+  }
+
+  .poster-fallback .hero-poster {
+    filter: none;
+  }
+
+  .poster-fallback #blur-cursor {
+    backdrop-filter: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .poster-fallback .hero-poster {
+      transition: filter 600ms ease;
+    }
   }
 
   .hero-poster,
