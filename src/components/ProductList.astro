@@ -124,10 +124,33 @@ function unitLabel(unit: string) {
     return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   }
 
+  let pageScrollLocks = 0;
+  let pageScrollPosition: { left: number; top: number } | undefined;
+
+  function lockPageScroll() {
+    const root = document.documentElement;
+    if (pageScrollLocks++ === 0) {
+      pageScrollPosition = { left: window.scrollX, top: window.scrollY };
+      root.style.setProperty("--product-list-page-top", `${-pageScrollPosition.top}px`);
+      root.setAttribute("data-product-list-scroll-lock", "");
+    }
+
+    return () => {
+      if (--pageScrollLocks !== 0 || !pageScrollPosition) return;
+
+      root.removeAttribute("data-product-list-scroll-lock");
+      root.style.removeProperty("--product-list-page-top");
+      window.scrollTo({ ...pageScrollPosition, behavior: "instant" });
+      pageScrollPosition = undefined;
+    };
+  }
+
   class ProductList extends HTMLElement {
     private initialized = false;
+    private stopTrackingViewport?: () => void;
 
     connectedCallback() {
+      this.stopTrackingViewport ??= this.trackMobileViewport();
       if (this.initialized) return;
 
       const form = this.querySelector("form[role=search]");
@@ -177,7 +200,7 @@ function unitLabel(unit: string) {
       clear.addEventListener("click", () => {
         search.value = "";
         filterProducts();
-        search.focus();
+        search.focus({ preventScroll: true });
       });
 
       for (const filter of filters) {
@@ -204,6 +227,64 @@ function unitLabel(unit: string) {
         detail.setAttribute("aria-label", productName ?? "Product details");
         detail.showModal();
       });
+    }
+
+    disconnectedCallback() {
+      this.stopTrackingViewport?.();
+      this.stopTrackingViewport = undefined;
+    }
+
+    private trackMobileViewport() {
+      const dialog = this.closest("dialog");
+      if (!dialog) return;
+
+      const mobile = window.matchMedia("(width < 768px), (pointer: coarse)");
+      let stopTracking: (() => void) | undefined;
+      const sync = () => {
+        if (!dialog.open || !mobile.matches) {
+          stopTracking?.();
+          stopTracking = undefined;
+          return;
+        }
+        if (stopTracking) return;
+
+        const viewport = window.visualViewport;
+        const events = new AbortController();
+        const options = { signal: events.signal, passive: true };
+        const unlockPageScroll = lockPageScroll();
+        const updateViewport = () => {
+          const height = viewport?.height || window.innerHeight;
+          const maxTop = document.documentElement.clientHeight - height;
+          const top = Math.max(0, Math.min(viewport?.offsetTop ?? 0, maxTop));
+          dialog.style.setProperty("--product-list-viewport-height", `${height}px`);
+          dialog.style.setProperty("--product-list-viewport-top", `${top}px`);
+        };
+
+        dialog.setAttribute("data-product-list-viewport", "");
+        viewport?.addEventListener("resize", updateViewport, options);
+        viewport?.addEventListener("scroll", updateViewport, options);
+        window.addEventListener("resize", updateViewport, options);
+        updateViewport();
+
+        stopTracking = () => {
+          events.abort();
+          dialog.removeAttribute("data-product-list-viewport");
+          dialog.style.removeProperty("--product-list-viewport-height");
+          dialog.style.removeProperty("--product-list-viewport-top");
+          unlockPageScroll();
+        };
+      };
+
+      const observer = new MutationObserver(sync);
+      observer.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+      mobile.addEventListener("change", sync);
+      sync();
+
+      return () => {
+        observer.disconnect();
+        mobile.removeEventListener("change", sync);
+        stopTracking?.();
+      };
     }
   }
 
@@ -370,7 +451,67 @@ function unitLabel(unit: string) {
   .detail-facts dt { font-size: 0.85rem; color: var(--catalog-muted); }
   .detail-facts dd { margin: 0; font-weight: 600; }
 
+  :global(html[data-product-list-scroll-lock]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  :global(html[data-product-list-scroll-lock] > body) {
+    position: fixed;
+    inset: var(--product-list-page-top) 0 auto;
+    overflow: hidden;
+  }
+
+  :global(dialog[data-product-list-viewport][open]) {
+    top: var(--product-list-viewport-top, 0px);
+    bottom: auto;
+    height: var(--product-list-viewport-height, 100dvh);
+    max-height: none;
+    margin-block: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  :global(dialog[data-product-list-viewport][open] > .overlay-content) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  :global(dialog[data-product-list-viewport]) product-list {
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  :global(dialog[data-product-list-viewport]) .catalog {
+    grid-template-rows: minmax(4rem, 1fr);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  :global(dialog[data-product-list-viewport]) :is(.results, .categories) {
+    display: grid;
+    min-block-size: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  :global(dialog[data-product-list-viewport]) :is(.product-scroll, .category-options) {
+    max-block-size: none;
+  }
+
+  :global(dialog[data-product-list-viewport]) .product-search input {
+    font-size: max(1rem, 1em);
+  }
+
   @media (width < 37rem) {
+    :global(dialog[data-product-list-viewport]) .catalog {
+      grid-template-rows: auto minmax(4rem, 1fr);
+      gap: 0.5rem;
+    }
+    :global(dialog[data-product-list-viewport]) .categories { grid-template-rows: auto; }
+    :global(dialog[data-product-list-viewport]) .category-heading { display: none; }
     .catalog { grid-template-columns: minmax(0, 1fr); grid-template-areas: "categories" "results"; gap: 0.75rem; }
     .category-options { display: flex; overflow-x: auto; padding-block-end: 0.25rem; }
     .category-filter { flex: none; }
