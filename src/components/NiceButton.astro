@@ -1,0 +1,62 @@
+---
+interface Props {
+    text: string,
+    href: string,
+    color?: string,
+}
+
+const {
+    text,
+    href,
+    color = "var(--color-accent)"
+} = Astro.props
+
+const style = "background-color: " + color;
+---
+
+<a class="button" href={href} style={style}><span class="expanding-underline">{text}</span></a>
+
+<style>
+.button{
+    padding-inline: .9rem;
+    padding-block: .5rem;
+    color: var(--color-surface);
+    border-radius: .4rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.button:hover{
+    box-shadow: 0 0 1rem black;
+    filter:brightness(1.2);
+}
+
+.expanding-underline {
+  position: relative;
+  text-decoration: none;
+  color: #333;
+}
+
+/* Create the underline */
+.expanding-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -0.1rem;
+  left: 0;
+  background-color: var(--color-surface);
+  
+  /* Hide it initially by shrinking it to 0 width */
+  transform: scaleX(0);
+  transition: transform 0.3s ease-in-out;
+  
+  /* Change this to control where the animation starts (e.g., 'left', 'center', 'right') */
+  transform_origin: left; 
+}
+
+/* Expand to full width on hover */
+.button:hover .expanding-underline::after {
+  transform: scaleX(1);
+}
+</style>

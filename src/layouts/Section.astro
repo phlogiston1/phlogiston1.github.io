@@ -1,0 +1,238 @@
+---
+import type { ComponentProps } from "astro/types";
+
+interface Format {
+  color?: string | null;
+  background_color?: string | null;
+  background_image_url?: string | null;
+  reverse_direction?: boolean | null;
+  inset?: boolean | null;
+  divider?: DividerVariant | null;
+  bottom_divider?: DividerVariant | null;
+}
+
+interface Props {
+  id?: string;
+  title: string;
+  image_url?: string | null;
+  format?: Format;
+  show_in_season?: boolean
+  show_near_season?: boolean
+};
+
+import "../styles/global.css";
+import "@fontsource-variable/bricolage-grotesque";
+import SlantDivider from "../components/SlantDivider.astro";
+
+type DividerVariant = ComponentProps<typeof SlantDivider>["variant"];
+
+const format = Astro.props.format || {};
+
+const inset_image = format.divider || format.inset || format.bottom_divider;
+
+const background_color = format.background_color || "var(--color-background, #000000)";
+const color = format.color || "var(--color-text, #ffffff)";
+
+const section_style = `color: ${color};` + (format.background_image_url
+  ? `background-color: ${background_color}; background-image: url(${format.background_image_url});`
+  : `background-color: ${background_color};`);
+
+const section_class = "section" + (format.inset ? " inset" : "") + (format.reverse_direction ? " reversed" : "");
+
+const section_content_style = format.background_image_url ? `background-color: rgba(0,0,0,0.8);` : "";
+---
+<div id={Astro.props.id}>
+  {format.divider && !format.background_image_url && <SlantDivider variant={format.divider} background_color={background_color} />}
+
+  <div class={section_class} style={section_style}>
+    {Astro.props.show_in_season && <div class="season-marker">In Season!</div>}
+    {Astro.props.show_near_season && <div class="near-marker">Starting Soon!</div>}
+    <div class:list={["section-content", { "section-content-reversed": format.reverse_direction }]} style={section_content_style}>
+      {Astro.props.image_url && (inset_image ? (
+        <img src={Astro.props.image_url} class="inset_image" alt=""/>
+      ) : (
+        <div class="full-image-frame">
+          <img src={Astro.props.image_url} class="full_image" alt="" />
+        </div>
+      ))}
+      <div class="section-text">
+        <h1>{Astro.props.title}</h1>
+        <div class="section-body"><slot /></div>
+      </div>
+    </div>
+  </div>
+
+  {format.bottom_divider && !format.background_image_url && <SlantDivider variant={format.bottom_divider} placement="bottom" background_color={background_color} />}
+  <!-- {Astro.props.bottom_divider && !Astro.props.background_image_url && <div style="background:none; height: clamp(1rem, 4vw, 2rem);"></div>} -->
+</div>
+
+<script>
+  //fix css tags for mobile view:
+  // if(window.innerWidth < 768){
+  //   const fullImage = document.getElementsByClassName("full_image");
+  //   if(fullImage){
+  //     for(var i = 0; i < fullImage.length; i++){
+  //       let item = fullImage.item(i)
+  //       if(item){
+  //         item.classList.remove("full_image");
+  //         item.classList.add("inset_image");
+  //       }
+  //     }
+  //   }
+
+  //   const inset = document.getElementsByClassName("inset");
+  //   if(inset){
+  //     for(var i = 0; i < inset.length; i++){
+  //       let item = inset.item(i);
+  //       if (item) item.classList.remove("inset");
+  //     }
+  //   }
+  // }
+</script>
+
+<style>
+  .section {
+    /* padding: 2rem;
+    padding-left: 4rem;
+    padding-right: 4rem; */
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* width: 100vw; */
+  }
+  
+  .season-marker{
+    position:absolute;
+    top:0.5rem;
+    right:0.5rem;
+    font-size:0.7rem;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    border-radius: 0.25rem;
+    padding-left:0.25rem;
+    padding-right:0.25rem;
+    z-index:1;
+  }
+
+  .near-marker{
+    position:absolute;
+    top:0.5rem;
+    right:0.5rem;
+    font-size:0.7rem;
+    background-color: var(--color-feature-accent);
+    color: var(--color-surface);
+    border-radius: 0.25rem;
+    padding-left:0.25rem;
+    padding-right:0.25rem;
+    z-index:1;
+  }
+
+
+  .section-content {
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: start;
+
+    min-height:30vh
+  }
+  .section.inset .section-content{
+    border-radius: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .inset {
+      margin-inline:2rem;
+      border-radius: 24px;
+      margin-block:4rem;
+      box-shadow:0 0 40px solid black
+    }
+    .section:not(.inset) .section-text{
+      margin-left:5rem;
+      margin-right:5rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-content {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  .section-content-reversed > :is(.inset_image, .full-image-frame) {
+    order: 1;
+  }
+
+  .section h1 {
+    font-size: 2rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    margin-block: 1rem;
+    font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  }
+
+  .section-body {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-text {
+    flex: 1;
+    padding: 3rem;
+  }
+
+  .inset_image{
+    height:fit-content;
+    width:25vw;
+    border-radius: 10px;
+    margin-top:2rem;
+    margin-bottom:2rem;
+  }
+
+  @media (max-width: 768px) {
+    .inset_image {
+      width:90%;
+    }
+  }
+
+
+  @media (min-width: 768px) {
+    .section.reversed .inset_image {
+      margin-right: 2rem;
+    }
+
+    .section:not(.reversed) .inset_image {
+      /* margin-left: 0; */
+      margin-left: 2rem;
+    }
+
+    .section:not(.inset).reversed .inset_image {
+      margin-right: 6rem;
+    }
+    .section:not(.inset):not(.reversed) .inset_image {
+      margin-left: 6rem;
+    }
+  }
+
+  .full-image-frame {
+    position: relative;
+    flex: 0 0 calc(100% / 3);
+    align-self: stretch;
+  }
+
+  .full-image-frame + .section-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .full_image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

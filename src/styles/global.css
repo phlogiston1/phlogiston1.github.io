@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Graphite & Fresh Leaf */
+  --color-background: #171818;
+  --color-surface: #242626;
+  --color-text: #f2f3ef;
+  --color-accent: #85c982;
+
+  /* Blackberry & Plum */
+  --color-feature-surface: #282329;
+  --color-feature-accent: #c398c6;
+}
+

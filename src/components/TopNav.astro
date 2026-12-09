@@ -1,0 +1,274 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "../styles/global.css";
+import NiceButton from "./NiceButton.astro";
+
+interface Props {
+  in_season: { label: string; href: string }[]
+  out_of_season: { label: string; href: string }[]
+  visitHref?: string
+}
+
+const {
+  in_season,
+  out_of_season,
+  visitHref = "#visit",
+} = Astro.props
+---
+
+<header class="farm-header">
+  <nav aria-label="Main navigation">
+    <a class="brand" href="#top">Gresczyk Farms</a>
+    <ul class="desktop">
+      {in_season.map(({ label, href }) => <li><a class="menu-expanding-underline" href={href}>{label}</a></li>)}
+      {out_of_season.length > 0 && (
+        <li class="desktop-out-of-season">
+          <details data-farm-menu>
+            <summary><span class="menu-expanding-underline">Out of Season</span></summary>
+            <ul class="dropdown desktop-dropdown">
+              {out_of_season.map(({ label, href }) => (
+                <li><a href={href}><span class="menu-expanding-underline">{label}</span></a></li>
+              ))}
+            </ul>
+          </details>
+        </li>
+      )}
+    </ul>
+    <NiceButton text="CSA Signup" href={visitHref}/>
+    <details class="mobile-menu" data-farm-menu>
+      <summary><span class="menu-expanding-underline">Menu</span></summary>
+      <div class="dropdown mobile-dropdown">
+        {in_season.length > 0 && (
+          <p class="season-divider">In Season</p>
+          <ul aria-label="In season">
+            {in_season.map(({ label, href }) => (
+              <li><a href={href}><span class="menu-expanding-underline">{label}</span></a></li>
+            ))}
+          </ul>
+        )}
+        {out_of_season.length > 0 && (
+          <>
+            <p class="season-divider">Out of Season</p>
+            <ul aria-label="Out of season">
+              {out_of_season.map(({ label, href }) => (
+                <li><a href={href}><span class="menu-expanding-underline">{label}</span></a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </details>
+  </nav>
+</header>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const collapsed = 'inset(0 0 100%)'
+  const revealed = 'inset(0)'
+
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-farm-menu]')) {
+    const summary = menu.querySelector('summary')
+    const dropdown = menu.querySelector<HTMLElement>('.dropdown')
+    if (!summary || !dropdown) continue
+
+    let expanded = menu.open
+    let animation: Animation | undefined
+
+    const setExpanded = (open: boolean) => {
+      if (expanded === open) return
+      expanded = open
+
+      const from = animation
+        ? getComputedStyle(dropdown).clipPath
+        : menu.open ? revealed : collapsed
+      animation?.cancel()
+      animation = undefined
+
+      if (reducedMotion.matches || typeof dropdown.animate !== 'function') {
+        menu.open = open
+        return
+      }
+
+      if (open) menu.open = true
+
+      const next = dropdown.animate(
+        [{ clipPath: from }, { clipPath: open ? revealed : collapsed }],
+        { duration: 240, easing: open ? 'ease-out' : 'ease-in', fill: 'both' },
+      )
+      animation = next
+
+      void next.finished.then(() => {
+        if (animation !== next) return
+        menu.open = open
+        animation = undefined
+        next.cancel()
+      }, () => {
+        // A new toggle may cancel an animation before it finishes.
+      })
+    }
+
+    summary.addEventListener('click', (event) => {
+      event.preventDefault()
+      setExpanded(!expanded)
+    })
+
+    menu.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a[href]')) setExpanded(false)
+    })
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !expanded) return
+      if (menu.contains(document.activeElement)) summary.focus()
+      setExpanded(false)
+    })
+
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) setExpanded(false)
+    })
+    menu.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) setExpanded(false)
+    })
+  }
+</script>
+
+<style>
+  /* :global(html) { scroll-padding-top: 4.75rem; } */
+  .farm-header {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 20;
+    color: #ffffff;
+    font-family: system-ui, sans-serif;
+  }
+  .farm-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px);
+    mask-image: linear-gradient(rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+  }
+  nav {
+    position: relative;
+    /* max-width: 80rem; */
+    min-height: 4rem;
+    margin-inline: auto;
+    padding-inline: clamp(.75rem, 3vw, 3rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(.5rem, 1.5vw, 1.5rem);
+  }
+  a, summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    color: inherit;
+    text-decoration: none;
+    font-size: .94rem;
+  }
+  /* a:hover, summary:hover { text-decoration: underline; text-underline-offset: .22em; } */
+  :is(a, summary):focus-visible { outline: 3px solid #9a500d; outline-offset: 2px; }
+  .brand {
+    margin-inline-end: auto;
+  font: 600 clamp(1.15rem, 2.2vw, 1.8rem) / 1.05
+    "Bricolage Grotesque Variable", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .desktop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    column-gap: clamp(.8rem, 1.6vw, 1.75rem);
+    white-space: nowrap;
+  }
+  .desktop-out-of-season { position: relative; }
+  .desktop-out-of-season:not(:first-child) {
+    border-inline-start: 1px solid rgba(255, 255, 255, .25);
+    padding-inline-start: .5rem;
+  }
+  .mobile-menu { display: none; }
+  summary { cursor: pointer; list-style: none; padding-inline: .35rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '';
+    width: .4rem;
+    height: .4rem;
+    margin: -.2rem .1rem 0 .5rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  details[open] summary::after { transform: rotate(225deg); margin-top: .2rem; }
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left:0;
+    max-height: 65vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .5rem 1rem;
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,1));
+    color: var(--color-text, #f2f3ef);
+    /* border: 1px solid var(--dropdown-border); */
+    /* box-shadow: 0 .7rem 1rem rgb(0 0 0 / 35%); */
+    backdrop-filter: blur(10px);
+    border-radius:0 0 1rem 1rem;
+  }
+  .desktop-dropdown {
+    inset-inline-end: 0;
+    min-inline-size: 12rem;
+    /* border-radius: .4rem; */
+  }
+  .mobile-dropdown { inset-inline: 0; }
+  .dropdown a { display: flex; padding-inline: .35rem; }
+  .dropdown a:focus-visible { outline-color: var(--color-accent, #85c982); }
+  .season-divider {
+    padding: .5rem .35rem .25rem;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+  .mobile-dropdown ul + .season-divider {
+    margin-block-start: .5rem;
+    border-block-start: 1px solid var(--dropdown-border);
+  }
+  @media (max-width: 56rem) {
+    .desktop { display: none; }
+    .mobile-menu { display: block; }
+  }
+
+  .menu-expanding-underline {
+    position: relative;
+    text-decoration: none;
+  }
+
+  .menu-expanding-underline::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0.2rem;
+    left: 0;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  :is(summary, .dropdown a) > .menu-expanding-underline::after {
+    bottom: -0.2rem;
+  }
+
+  .menu-expanding-underline:is(:hover, :focus-visible)::after,
+  :is(summary, .dropdown a):is(:hover, :focus-visible) > .menu-expanding-underline::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-expanding-underline::after { transition: none; }
+  }
+</style>

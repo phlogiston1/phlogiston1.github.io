@@ -1,0 +1,143 @@
+---
+import HeroVideo from "../components/HeroVideo.astro";
+import HeroInfo from "../components/HeroInfo.astro";
+import TopNav from "../components/TopNav.astro";
+import Section from "../layouts/Section.astro";
+import sections from "../data/sections.json";
+
+import "../styles/global.css";
+import DirectionsButton from "../components/DirectionsButton.astro";
+import MarketDetails from "../components/MarketDetails.astro";
+
+
+
+/**
+ * This sorts the sections in sections.json based on 3 criteria from most important to least important:
+ *  1. Whether the section is "in season"
+ *  2. What priority the section gets
+ *  3. How long until the start of the season
+ */
+const calendar = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+const { year, month, day } = Object.fromEntries(
+  calendar.formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]),
+);
+const today = Date.UTC(year, month - 1, day);
+// const today = Date.UTC(2026,8,1);
+const tenDays = 10 * 24 * 60 * 60 * 1000;
+
+function dateInYear(monthDay: string, year: number) {
+  const [month, day] = monthDay.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return Date.UTC(year, month - 1, Math.min(day, lastDay));
+}
+
+const sections_sorted = sections.sections
+  .map((section) => {
+    let latestStart = -Infinity;
+    let nextStart = Infinity;
+
+    for (const { start, end } of section.seasons) {
+      const spansNewYear = end < start;
+
+      for (const startYear of [year - 1, year, year + 1]) {
+        const starts = dateInYear(start, startYear);
+        const ends = dateInYear(end, startYear + Number(spansNewYear));
+
+        if (starts <= today && today <= ends) latestStart = Math.max(latestStart, starts);
+        if (starts > today) nextStart = Math.min(nextStart, starts);
+      }
+    }
+
+    const inSeason = section.seasons.length === 0 || latestStart !== -Infinity;
+    return {
+      section,
+      inSeason,
+      nearSeason: !inSeason && nextStart - today <= tenDays,
+      distanceFromStart: inSeason ? today - latestStart : nextStart - today,
+    };
+  })
+  .filter(({ section, inSeason }) => inSeason || !section.hideOutOfSeason)
+  .sort((a, b) => {
+    if (a.inSeason !== b.inSeason) return a.inSeason ? -1 : 1;
+    if (a.section.priority !== b.section.priority) return a.section.priority - b.section.priority;
+    if (a.distanceFromStart !== b.distanceFromStart) return a.distanceFromStart - b.distanceFromStart;
+    return 0;
+  });
+
+  let formats = sections.formats;
+  /**
+   * This allows overriding specific parts of the default format for a position, within the section definition.
+   */
+  sections_sorted.map((sect, i) => {
+    if (sect.section.format) {
+      Object.keys(sect.section.format).forEach(key => {
+      if (sect.section.format[key] !== undefined) {
+        formats[i][key] = sect.section.format[key];
+      }
+    });
+    }
+  })
+
+  const in_season: { label: string; href: string }[] = [];
+  const out_of_season: typeof in_season = [];
+  for (const { section, inSeason } of sections_sorted) {
+    const links = inSeason ? in_season : out_of_season;
+    links.push({ label: section.title, href: `#${section.id}` });
+  }
+
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Gresczyk Farms</title>
+	</head>
+	<body>
+		<TopNav in_season={in_season} out_of_season={out_of_season} />
+    <HeroVideo poster="/media/hero-poster" video="/media/hero">
+      <HeroInfo/>
+    </HeroVideo>
+    <!-- this is the important bit - it adds the sections in order -->
+    {sections_sorted.map(({ section, inSeason, nearSeason }, index) => (
+      <Section
+        id={section.id}
+        title={section.title}
+        image_url={section.image_url}
+        format={formats[index]}
+        show_in_season={inSeason}
+        show_near_season={nearSeason}
+      >
+        {section.content}
+        {section.id == "farmers-markets" && <MarketDetails />}
+      </Section>
+    ))}
+	</body>
+</html>
+
+<style>
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 10vh;
+  }
+
+  /* Accessibility: Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  .hero-logo {
+    height:25vh;
+    width:auto
+  }
+</style>

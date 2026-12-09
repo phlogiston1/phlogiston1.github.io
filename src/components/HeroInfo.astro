@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import Logo from "../assets/gresczyk-farms-white-symbol.png";
+import DirectionsButton from './DirectionsButton.astro';
+import "@fontsource-variable/bricolage-grotesque";
+import { Icon } from 'astro-icon/components'
+import "../styles/global.css";
+---
+
+<div class="container">
+    <Image class="hero-logo" src={Logo} alt="Gresczyk Farms" />
+    <h1 class="hero-text">Gresczyk Farms</h1>
+    <ul class="info">
+        <li class="hero-hours" tabindex="0">
+            <Icon class="icon" name="basil:clock-outline" aria-hidden="true" />
+            <span class="hours-labels">
+                <span class="hours-time">9AM-6PM</span>
+                <span class="hours-status" data-farm-status></span>
+            </span>
+        </li>
+        <!-- <li><Icon class="icon" name="basil:location-outline" />New Hartford, CT</li> -->
+        <li>
+            <DirectionsButton 
+                location='New Hartford' 
+                location_name='Gresczyk Farms' 
+                apple_maps_url="", 
+                google_maps_url="https://maps.app.goo.gl/adPFmty6pzdcPm3F6", 
+                google_maps_iframe="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2972.958086126774!2d-73.00869052319858!3d41.829200668472886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e7a150e50fd6f1%3A0xe37bc5b357ecbdb5!2sGresczyk%20Farms!5e0!3m2!1sen!2sus!4v1796690420565!5m2!1sen!2sus"/>
+        </li>
+    </ul>
+    <h2 class="hero-typewriter"></h2>
+</div>
+
+<script>
+var excerpts = [
+    "Over 100 Acres",
+    "Family Owned and Operated",
+    "Farming Since 1979",
+    "600 Laying Chickens",
+    "Nine Greenhouses",
+    "Rooted in New Hartford",
+    "Three Farmers' Markets",
+    "Eggs From Our Own Hens",
+    "A Farm Store for All Seasons",
+    "Hundreds of Plant Varieties",
+    "Christmas Trees, Pumpkins, and Mums"
+];
+
+let i = 0;
+let j = 0;
+let deleting = false;
+
+
+async function periodicTask() {
+    let nextDelay = Math.floor(Math.random() * (200 - 50 + 1)) + 50
+  try {
+    await new Promise(resolve => {
+        const typewriter = document.querySelector(".hero-typewriter");
+        if(typewriter) typewriter.innerHTML = excerpts[j].slice(0,i) + "|";
+        if(i >= excerpts[j].length) {
+            deleting = true;
+            nextDelay = 1200;
+        }
+        if (deleting) i--;
+
+        if (i < 0) {
+            deleting = false;
+            j++;
+            if (j >= excerpts.length) j = 0;
+            nextDelay = 100;
+        }
+        if (!deleting) i++;
+        if (deleting) nextDelay /= 2;
+        resolve(null);
+    });
+  } catch (error) {
+  } finally {
+    // Schedule the next run only after this one completes
+    // 5000ms = 5 seconds delay between the end of one and start of the next
+    setTimeout(periodicTask, nextDelay); 
+  }
+}
+
+periodicTask();
+
+const farmStatusLabels = document.querySelectorAll("[data-farm-status]");
+if (farmStatusLabels.length) {
+    const farmClock = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        hour: "numeric",
+        hourCycle: "h23",
+    });
+
+    function updateFarmStatus() {
+        const now = new Date();
+        const hour = Number(farmClock.format(now));
+        const status = hour >= 9 && hour < 18 ? "Open Now" : "Now Closed";
+
+        for (const label of farmStatusLabels) {
+            label.textContent = status;
+        }
+
+        window.setTimeout(updateFarmStatus, 60_000 - (now.getTime() % 60_000));
+    }
+
+    updateFarmStatus();
+}
+</script>
+
+<style>
+    .hero-logo {
+        height: 5vh;
+        width: auto;
+    }
+
+    .hero-text {
+        font-size: clamp(1.5rem, 4vw, 3rem);
+        font-weight: 600;
+        text-align: center;
+        font: 600 clamp(1.5rem, 70vw, 4rem) / 1.05
+            "Bricolage Grotesque Variable", system-ui, sans-serif;
+            letter-spacing: -0.025em;
+    }
+
+    .hero-typewriter {
+        min-height: 1rem;
+        opacity: 0.5;
+        font-weight: 600;
+        text-align: center;
+        font: 100 1.3rem / 1.05
+            "Bricolage Grotesque Variable", system-ui, sans-serif;
+            letter-spacing: -0.025em;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0rem;
+    }
+
+    ul {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        line-height: 1.5;
+        justify-content: baseline;
+        text-align:left;
+        display: flex;
+        flex-direction: row;
+        margin-top:1rem;
+        gap: 5rem;
+        /* width:100vw; */
+    }
+
+    li{
+        margin-bottom: 1rem;
+        color: #a2a3a0;
+    }
+
+    .hours-labels {
+        display: inline-grid;
+        overflow: hidden;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .hours-labels > span {
+        grid-area: 1 / 1;
+        transition: transform 240ms ease;
+    }
+
+    .hours-status {
+        transform: translateY(100%);
+    }
+
+    .hero-hours:is(:hover, :focus-visible):has(.hours-status:not(:empty)) .hours-time {
+        transform: translateY(-100%);
+    }
+
+    .hero-hours:is(:hover, :focus-visible) .hours-status {
+        transform: translateY(0);
+    }
+
+    .hero-hours:focus-visible {
+        outline: 2px solid var(--color-accent, #85c982);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hours-labels > span {
+            transition: none;
+        }
+    }
+
+    .icon {
+        font-size: 2.5rem;
+        display:inline;
+    }
+</style>

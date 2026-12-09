@@ -1,0 +1,236 @@
+---
+interface Props {
+  poster: string;
+  video: string;
+}
+
+const poster = Astro.props.poster + "-desktop.jpg";
+const video = Astro.props.video;
+
+import "../styles/global.css";
+---
+
+<section class="hero">
+  <img
+    class="hero-poster"
+    src={poster}
+    fetchpriority="high"
+    loading="eager"
+    alt=""
+  />
+
+  <video
+    class="hero-video"
+    data-video={video}
+    preload="none"
+    muted
+    loop
+    playsinline
+    aria-hidden="true"
+  ></video>
+
+  <div class="hero-overlay"></div>
+  <div id="blur-cursor"></div>
+
+  <div class="hero-content">
+    <slot />
+  </div>
+
+  <!-- <button class="video-toggle" type="button" hidden>
+    Pause background video
+  </button> -->
+</section>
+
+<script>
+    const blurCursor = document.getElementById('blur-cursor');
+
+    window.addEventListener('mousemove', (e) => {
+        // Directly updates the element position via standard pixels
+        if (blurCursor) {
+            blurCursor.style.left = `${e.clientX}px`;
+            blurCursor.style.top = `${e.clientY}px`;
+        }
+    });
+
+  function initializeVideos() {
+    document.querySelectorAll<HTMLVideoElement>(
+      ".hero-video"
+    ).forEach((video) => {
+
+      // Respect accessibility preferences.
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return;
+
+      const connection = (navigator as Navigator & {
+        connection?: {
+          saveData?: boolean;
+          effectiveType?: string;
+        };
+      }).connection;
+
+      if (
+        connection?.saveData ||
+        ["slow-2g", "2g"].includes(connection?.effectiveType ?? "")
+      ) return;
+
+      // Select an appropriate resolution.
+      const mobile = matchMedia("(max-width: 768px)").matches;
+      const variant = mobile ? "mobile" : "desktop";
+
+      // Prefer WebM, with MP4 fallback.
+      const format = video.canPlayType('video/webm; codecs="vp9"')
+        ? "webm"
+        : "mp4";
+
+      const button = video.closest(".hero")
+        ?.querySelector<HTMLButtonElement>(".video-toggle");
+
+      video.muted = true;
+
+      video.addEventListener("playing", () => {
+        video.classList.add("loaded");
+
+        if (button) {
+          button.hidden = false;
+          button.textContent = "Pause background video";
+        }
+      });
+
+      video.addEventListener("pause", () => {
+        if (button) button.textContent = "Play background video";
+      });
+
+      video.addEventListener("error", () => {
+        video.classList.remove("loaded");
+        if (button) button.hidden = true;
+      });
+
+      button?.addEventListener("click", () => {
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+
+      // The video download only begins here.
+      video.src = `${video.dataset.video}-${variant}.${format}`;
+      video.play().catch(() => {});
+    });
+  }
+
+  // Defer execution until the initial page finishes loading.
+  if (document.readyState === "complete") {
+    initializeVideos();
+  } else {
+    window.addEventListener("load", initializeVideos, { once: true });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #26382a;
+    color: white;
+  }
+
+  .hero-poster{
+    filter: blur(10px);
+  }
+
+  .hero-poster,
+  .hero-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 110%;
+    object-fit: cover;
+  }
+
+  .hero-video {
+    opacity: 0;
+    transition: opacity 600ms ease;
+  }
+
+  .hero-video.loaded {
+    opacity: 1;
+  }
+
+  .hero-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 100%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .video-toggle {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 2;
+  }
+
+  #blur-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200vw; /* Size of the blur area */
+    height: 200vh;
+
+    /* transition: top 0.5s, left 0.5s; Smoothly follows the mouse */
+
+    /* Centers the circle on the actual mouse pointer coordinates */
+    transform: translate(-50%, -50%);
+
+    /* Blurs elements positioned behind this div */
+    backdrop-filter: blur(5px);
+    background-color: rgba(0,0,0,0.1);
+
+    /* Masks the element into a soft radial circle so only the center is blurred */
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%);
+
+    /* Ensures it doesn't block clicks or hover states on underlying elements */
+    pointer-events: none;
+
+    /* Performance optimization for continuous movements */
+    will-change: transform;
+    }
+</style>
+
+<script>
+  //make hero overlay opacity increase from 0.7 to 0.9 as user scrolls down one viewport height
+  //and hero poster blur increases from 10px to 20px as user scrolls down one viewport height
+  //and move the position of the video poster upward by 10% of the viewport height as user scrolls down one viewport height
+  window.addEventListener("scroll", () => {
+    const heroOverlay = document.querySelector(".hero-overlay");
+    const viewportHeight = window.innerHeight;
+    if (heroOverlay) {
+      const scrollY = window.scrollY;
+      const opacity = Math.min(0.7 + (scrollY / viewportHeight) * 0.2, 0.9);
+      heroOverlay.style.backgroundColor = `rgba(0, 0, 0, ${opacity})`;
+    }
+
+    const heroPoster = document.querySelector(".hero-video");
+    if (heroPoster) {
+      const blur = Math.min((scrollY / viewportHeight) * 10, 10);
+      heroPoster.style.filter = `blur(${blur}px)`;
+    }
+
+    if (heroPoster) {
+      const translateY = Math.min((scrollY / viewportHeight) * 10, 10);
+      heroPoster.style.transform = `translateY(-${translateY}%)`;
+    }
+  });
+</script>

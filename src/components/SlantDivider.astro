@@ -1,0 +1,85 @@
+---
+interface Props {
+  variant?:
+    | "left-to-right"
+    | "right-to-left"
+    | "peak"
+    | "peak-left"
+    | "peak-center"
+    | "peak-right"
+    | "inverse-peak-left"
+    | "inverse-peak-center"
+    | "inverse-peak-right";
+  placement?: "top" | "bottom";
+  background_color?: string;
+}
+
+const {
+  variant = "left-to-right",
+  placement = "top",
+  background_color = "var(--color-background, #ffffff)",
+} = Astro.props;
+---
+
+<div
+  class="slant-divider"
+  data-variant={variant}
+  data-placement={placement}
+  style={{ "--divider-color": background_color }}
+  aria-hidden="true"
+></div>
+
+<style>
+  .slant-divider {
+    --peak-position: 33.333%;
+    position: relative;
+    z-index: 3;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .slant-divider::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: clamp(1rem, 4vw, 2rem);
+    background-color: var(--divider-color);
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+
+  .slant-divider:is([data-variant="peak-right"], [data-variant="inverse-peak-right"]) {
+    --peak-position: 66.667%;
+  }
+
+  .slant-divider:is([data-variant="peak-center"], [data-variant="inverse-peak-center"]) {
+    --peak-position: 50%;
+  }
+
+  .slant-divider:is(
+    [data-variant="peak"],
+    [data-variant="peak-left"],
+    [data-variant="peak-center"],
+    [data-variant="peak-right"]
+  )::before {
+    clip-path: polygon(0 100%, var(--peak-position) 0, 100% 100%);
+  }
+
+  .slant-divider:is(
+    [data-variant="inverse-peak-left"],
+    [data-variant="inverse-peak-center"],
+    [data-variant="inverse-peak-right"]
+  )::before {
+    clip-path: polygon(0 0, var(--peak-position) 100%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .slant-divider[data-variant="right-to-left"]::before {
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  .slant-divider[data-placement="bottom"]::before {
+    top: 0;
+    bottom: auto;
+    transform: scaleY(-1);
+  }
+</style>

@@ -1,0 +1,29 @@
+[
+    {
+        "name": "Southington Market",
+        "time": "Fridays 3PM to 6PM",
+        "location": "29 High Street",
+        "apple_maps_url": "",
+        "google_maps_url": "",
+        "google_maps_iframe": "",
+        "website": "https://www.sccymca.org/southington-farmers-market"
+    },
+    {
+        "name": "Bristol Market",
+        "time": "Saturdays 10AM to 1PM",
+        "location": "18 Main Street",
+        "apple_maps_url": "",
+        "google_maps_url": "",
+        "google_maps_iframe": "",
+        "website": "https://bristolfarmersmarket.com/"
+    },
+    {
+        "name": "Collinsville Market",
+        "time": "Sundays 10AM to 1PM",
+        "location": "Main Street",
+        "apple_maps_url": "",
+        "google_maps_url": "",
+        "google_maps_iframe": "",
+        "website": "https://mainstreetcanton.org/what-we-do/canton-main-street-farmers-market/"
+    }
+]
