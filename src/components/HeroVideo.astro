@@ -7,6 +7,7 @@ interface Props {
 const poster = Astro.props.poster + "-desktop.jpg";
 const video = Astro.props.video;
 
+import { Icon } from "astro-icon/components";
 import "../styles/global.css";
 ---
 
@@ -36,10 +37,14 @@ import "../styles/global.css";
     <slot />
   </div>
 
+  
   <!-- <button class="video-toggle" type="button" hidden>
     Pause background video
-  </button> -->
-</section>
+    </button> -->
+  </section>
+  <div class="down-arrow">
+    <a href="#content-start"><Icon name="akar-icons:chevron-down"></Icon></a>
+  </div>
 
 <script>
     const blurCursor = document.getElementById('blur-cursor');
@@ -128,6 +133,27 @@ import "../styles/global.css";
 </script>
 
 <style>
+
+  .down-arrow{
+    position:absolute;
+    bottom:3rem;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    z-index: 5;
+    font-size:2rem;
+    opacity:33%;
+  }
+  .down-arrow:hover{
+    position:absolute;
+    bottom:3rem;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    z-index: 5;
+    font-size:2rem;
+    opacity:44%;
+  }
   .hero {
     position: relative;
     min-height: 100svh;

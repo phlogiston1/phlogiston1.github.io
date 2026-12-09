@@ -112,6 +112,7 @@ const sections_sorted = sections.sections
     <HeroVideo poster="/media/hero-poster" video="/media/hero">
       <HeroInfo/>
     </HeroVideo>
+    <span id="content-start"/>
     <!-- this is the important bit - it adds the sections in order -->
     {sections_sorted.map(({ section, inSeason, nearSeason }, index) => (
       <Section

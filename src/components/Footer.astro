@@ -42,6 +42,12 @@ import { Icon } from "astro-icon/components";
         gap:2rem;
         justify-content: center;
     }
+
+    @media (max-width: 768px) {
+        .container{
+            flex-direction: column;
+        }
+    }
     .socials, .contact{
         display:flex;
         flex-direction: column;
