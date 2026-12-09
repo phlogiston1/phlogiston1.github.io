@@ -4,10 +4,15 @@ import HeroInfo from "../components/HeroInfo.astro";
 import TopNav from "../components/TopNav.astro";
 import Section from "../layouts/Section.astro";
 import sections from "../data/sections.json";
+import Footer from "../components/Footer.astro"
 
 import "../styles/global.css";
 import DirectionsButton from "../components/DirectionsButton.astro";
 import MarketDetails from "../components/MarketDetails.astro";
+import OverlayButton from "../layouts/OverlayButton.astro";
+import ProductList from "../components/ProductList.astro"
+import ProductMarquee from "../components/ProductMarquee.astro";
+import products from "../data/products.json"
 
 
 
@@ -119,8 +124,35 @@ const sections_sorted = sections.sections
       >
         {section.content}
         {section.id == "farmers-markets" && <MarketDetails />}
+        {section.id == "farm-store" && (
+          <>
+            <ProductMarquee section="farm_store" />
+            <div style="display:block;margin-top:1rem;">
+              <OverlayButton text="Products"><ProductList section="farm_store" /></OverlayButton>
+            </div>
+          </>
+        )}
+
+        {section.id == "pumpkins" && (
+          <>
+            {/* <ProductMarquee section="farm_store" /> */}
+            <div style="display:block;margin-top:1rem;">
+              <OverlayButton text="Pumpkin Pricing"><ProductList section="pumpkins" /></OverlayButton>
+            </div>
+          </>
+        )}
+
+        {section.id == "christmas-trees" && (
+          <>
+            {/* <ProductMarquee section="farm_store" /> */}
+            <div style="display:block;margin-top:1rem;">
+              <OverlayButton text="Tree Pricing"><ProductList section="christmas_trees" /></OverlayButton>
+            </div>
+          </>
+        )}
       </Section>
     ))}
+    <Footer/>
 	</body>
 </html>
 

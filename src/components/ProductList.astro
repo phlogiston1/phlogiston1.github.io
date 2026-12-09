@@ -1,0 +1,378 @@
+---
+import { Icon } from "astro-icon/components";
+import products from "../data/products.json";
+
+interface Product {
+  name: string;
+  price: number;
+  unit: string;
+  sales?: number;
+  description?: string;
+}
+
+interface ProductCategory {
+  category: string;
+  icon?: string;
+  items: Product[];
+}
+
+interface Props {
+  section: keyof typeof products;
+}
+
+const { section } = Astro.props;
+const categories: ProductCategory[] = products[section];
+const rankedProducts = categories
+  .flatMap(({ category, items }, categoryIndex) => (
+    items.map((product) => ({ category, categoryIndex, product }))
+  ))
+  .sort((a, b) => (b.product.sales ?? 0) - (a.product.sales ?? 0));
+const productCount = rankedProducts.length;
+const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const number = new Intl.NumberFormat("en-US");
+
+function unitLabel(unit: string) {
+  if (unit === "each") return "each";
+  if (unit === "weight") return "by weight";
+  if (unit === "lb") return "per lb";
+  return `per ${unit}`;
+}
+---
+
+<product-list>
+  <form class="product-search" role="search" aria-label="Search products">
+    <Icon name="mdi:magnify" aria-hidden="true" />
+    <input type="search" aria-label="Search products" placeholder="Search products…" autocomplete="off" />
+    <button type="button" class="icon-button" data-clear-search aria-label="Clear search" hidden>
+      <Icon name="mdi:close" aria-hidden="true" />
+    </button>
+  </form>
+
+  <div class="catalog">
+    <div class="categories" role="group" aria-label="Product categories">
+      <p class="category-heading" aria-hidden="true">Categories</p>
+      <div class="category-options">
+        <button type="button" class="category-filter" data-category-filter="" aria-pressed="true">
+          <Icon name="mdi:shape-outline" aria-hidden="true" />
+          All products
+        </button>
+        {categories.map(({ category, icon }, index) => (
+          <button type="button" class="category-filter" data-category-filter={index} aria-pressed="false">
+            {icon && <Icon name={icon} aria-hidden="true" />}
+            <span>{category}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="results">
+      <p class="result-count" data-result-count role="status">
+        {number.format(productCount)} {productCount === 1 ? "product" : "products"}
+      </p>
+      <div class="product-scroll" data-product-scroll>
+        <ul class="product-rows" aria-label="Products">
+          {rankedProducts.map(({ category, categoryIndex, product }) => (
+            <li data-product data-category={categoryIndex} data-search={`${product.name} ${category} ${product.unit}`}>
+              <button
+                class="product-row"
+                type="button"
+                aria-haspopup="dialog"
+                data-product-name={product.name}
+                data-product-category={category}
+                data-product-price={`${currency.format(product.price)} ${unitLabel(product.unit)}`}
+                data-product-sales={product.sales == null ? undefined : number.format(product.sales)}
+                data-product-description={product.description}
+              >
+                <span class="product-name">{product.name}</span>
+                <span class="product-price">
+                  {currency.format(product.price)}
+                  <span class="product-unit">{unitLabel(product.unit)}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="empty-state" data-empty-state hidden={productCount > 0}>No products found.</p>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="product-detail" aria-label="Product details">
+    <form method="dialog" class="detail-header">
+      <h3 data-detail-name></h3>
+      <button type="submit" class="icon-button" aria-label="Close product details" autofocus>
+        <Icon name="mdi:close" aria-hidden="true" />
+      </button>
+    </form>
+    <p class="detail-category" data-detail-category></p>
+    <p class="detail-description" data-detail-description hidden></p>
+    <dl class="detail-facts">
+      <div>
+        <dt>Price</dt>
+        <dd data-detail-price></dd>
+      </div>
+      <div data-detail-sales-row hidden>
+        <dt>Units sold</dt>
+        <dd data-detail-sales></dd>
+      </div>
+    </dl>
+  </dialog>
+</product-list>
+
+<script>
+  function searchText(value: string) {
+    return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  }
+
+  class ProductList extends HTMLElement {
+    private initialized = false;
+
+    connectedCallback() {
+      if (this.initialized) return;
+
+      const form = this.querySelector("form[role=search]");
+      const search = this.querySelector<HTMLInputElement>("input[type=search]");
+      const clear = this.querySelector<HTMLButtonElement>("[data-clear-search]");
+      const status = this.querySelector("[data-result-count]");
+      const empty = this.querySelector<HTMLElement>("[data-empty-state]");
+      const scroll = this.querySelector<HTMLElement>("[data-product-scroll]");
+      const detail = this.querySelector("dialog");
+      const filters = [...this.querySelectorAll<HTMLButtonElement>("[data-category-filter]")];
+      const rows = [...this.querySelectorAll<HTMLElement>("[data-product]")].map((row) => ({
+        row,
+        category: row.dataset.category,
+        text: searchText(row.dataset.search ?? ""),
+      }));
+
+      if (!form || !search || !clear || !status || !empty || !scroll || !detail) return;
+
+      const name = detail.querySelector("[data-detail-name]");
+      const category = detail.querySelector("[data-detail-category]");
+      const price = detail.querySelector("[data-detail-price]");
+      const description = detail.querySelector<HTMLElement>("[data-detail-description]");
+      const sales = detail.querySelector("[data-detail-sales]");
+      const salesRow = detail.querySelector<HTMLElement>("[data-detail-sales-row]");
+      if (!name || !category || !price || !description || !sales || !salesRow) return;
+
+      this.initialized = true;
+      const number = new Intl.NumberFormat("en-US");
+      let selectedCategory = "";
+
+      const filterProducts = () => {
+        const terms = searchText(search.value).split(" ");
+        let count = 0;
+        for (const { row, category, text } of rows) {
+          const matchesCategory = !selectedCategory || selectedCategory === category;
+          row.hidden = !matchesCategory || !terms.every((term) => text.includes(term));
+          if (!row.hidden) count++;
+        }
+        status.textContent = `${number.format(count)} ${count === 1 ? "product" : "products"}`;
+        empty.hidden = count > 0;
+        clear.hidden = search.value.length === 0;
+        scroll.scrollTop = 0;
+      };
+
+      form.addEventListener("submit", (event) => event.preventDefault());
+      search.addEventListener("input", filterProducts);
+      clear.addEventListener("click", () => {
+        search.value = "";
+        filterProducts();
+        search.focus();
+      });
+
+      for (const filter of filters) {
+        filter.addEventListener("click", () => {
+          selectedCategory = filter.dataset.categoryFilter ?? "";
+          for (const button of filters) button.setAttribute("aria-pressed", String(button === filter));
+          filterProducts();
+        });
+      }
+
+      scroll.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const product = event.target.closest<HTMLButtonElement>("[data-product-name]");
+        if (!product || detail.open) return;
+
+        const { productName, productCategory, productPrice, productDescription, productSales } = product.dataset;
+        name.textContent = productName ?? "";
+        category.textContent = productCategory ?? "";
+        price.textContent = productPrice ?? "";
+        description.textContent = productDescription ?? "";
+        description.hidden = !productDescription;
+        sales.textContent = productSales ?? "";
+        salesRow.hidden = productSales === undefined;
+        detail.setAttribute("aria-label", productName ?? "Product details");
+        detail.showModal();
+      });
+    }
+  }
+
+  if (!customElements.get("product-list")) customElements.define("product-list", ProductList);
+</script>
+
+<style>
+  product-list {
+    --catalog-border: color-mix(in srgb, currentColor 17%, transparent);
+    --catalog-muted: color-mix(in srgb, currentColor 76%, transparent);
+    --catalog-accent: var(--color-accent, #85c982);
+    display: grid;
+    grid-template-areas: "catalog" "search";
+    gap: 1rem;
+    min-inline-size: 0;
+  }
+
+  product-list [hidden] { display: none; }
+
+  .catalog {
+    grid-area: catalog;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 12rem);
+    grid-template-areas: "results categories";
+    gap: 1rem;
+  }
+
+  .results { grid-area: results; min-inline-size: 0; }
+  .categories { grid-area: categories; min-inline-size: 0; }
+
+  .result-count, .category-heading {
+    margin: 0 0 0.5rem;
+    color: var(--catalog-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .product-scroll, .category-options {
+    max-block-size: min(25rem, max(10rem, calc(100dvh - 15rem)));
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .product-scroll {
+    border: 1px solid var(--catalog-border);
+    border-radius: 0.9rem;
+  }
+
+  .product-rows { margin: 0; padding: 0; list-style: none; }
+  .product-rows > li + li:not([hidden]) { border-block-start: 1px solid var(--catalog-border); }
+
+  .product-row, .category-filter, .icon-button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .product-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding: 0.55rem 0.8rem;
+    text-align: start;
+  }
+
+  .product-name, .detail-header h3, .detail-category { text-transform: capitalize; }
+  .product-name, .detail-header h3 { overflow-wrap: anywhere; font-weight: 600; }
+  .product-price { flex: none; text-align: end; font-variant-numeric: tabular-nums; }
+  .product-unit { display: block; font-size: 0.75rem; color: var(--catalog-muted); }
+  .empty-state { margin: 0; padding: 1rem; color: var(--catalog-muted); }
+
+  .category-options { display: grid; align-content: start; gap: 0.25rem; }
+
+  .category-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    min-block-size: 2.75rem;
+    border-radius: 0.65rem;
+    font-size: 0.9rem;
+    text-align: start;
+  }
+
+  .category-filter span { text-transform: capitalize; }
+  .category-filter svg, .product-search > svg, .icon-button svg { flex: none; font-size: 1.25rem; }
+
+  .category-filter[aria-pressed="true"] {
+    background: var(--catalog-accent);
+    color: var(--color-background, #171818);
+    font-weight: 600;
+  }
+
+  .product-row:hover, .category-filter[aria-pressed="false"]:hover, .icon-button:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--catalog-accent);
+    outline-offset: -2px;
+  }
+
+  .product-search {
+    grid-area: search;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-block-size: 3rem;
+    padding-inline: 0.9rem 0.3rem;
+    border: 1px solid var(--catalog-border);
+    border-radius: 999px;
+    background: var(--color-background, #171818);
+    color: var(--color-text, #f2f3ef);
+  }
+
+  .product-search:focus-within { outline: 2px solid var(--catalog-accent); }
+  .product-search input {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  .product-search input::-webkit-search-cancel-button { display: none; }
+
+  .icon-button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+  }
+
+  .product-detail {
+    position: fixed;
+    inset: 0;
+    inline-size: min(25rem, calc(100% - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 1.25rem;
+    border: 1px solid var(--catalog-border);
+    border-radius: 1.25rem;
+    background: var(--color-surface, #242626);
+    color: var(--color-text, #f2f3ef);
+  }
+
+  .product-detail::backdrop { background: rgb(0 0 0 / 55%); }
+  .detail-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .detail-header h3 { margin: 0; font-size: 1.25rem; }
+  .detail-category { margin: 0; color: var(--catalog-muted); }
+  .detail-description { margin: 0.9rem 0 0; }
+  .detail-facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1rem 0 0; }
+  .detail-facts dt { font-size: 0.85rem; color: var(--catalog-muted); }
+  .detail-facts dd { margin: 0; font-weight: 600; }
+
+  @media (width < 37rem) {
+    .catalog { grid-template-columns: minmax(0, 1fr); grid-template-areas: "categories" "results"; gap: 0.75rem; }
+    .category-options { display: flex; overflow-x: auto; padding-block-end: 0.25rem; }
+    .category-filter { flex: none; }
+  }
+</style>

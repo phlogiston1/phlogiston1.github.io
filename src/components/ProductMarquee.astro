@@ -1,0 +1,171 @@
+---
+import { Icon } from "astro-icon/components";
+import products from "../data/products.json";
+
+interface Props {
+  section: keyof typeof products;
+  category?: string;
+}
+
+const { section, category } = Astro.props;
+const names = [...new Set(products[section]
+  .filter((group) => category === undefined || group.category === category)
+  .flatMap((group) => group.items.map((item) => item.name)))];
+const sample = names.slice(0, 12);
+---
+
+{sample.length > 0 && (
+  <product-marquee data-products={JSON.stringify(names)}>
+    <div class="marquee-viewport">
+      <div class="marquee-track">
+        <ul class="marquee-group" data-sample role="list" aria-label="Product examples">
+          {sample.map((name) => <li>{name}</li>)}
+        </ul>
+        <ul class="marquee-group marquee-copy" data-copy aria-hidden="true"></ul>
+      </div>
+    </div>
+    <button class="marquee-toggle" type="button" aria-label="Pause product marquee" style="display:none">
+      <Icon class="pause-icon" name="mdi:pause" aria-hidden="true" />
+      <Icon class="play-icon" name="mdi:play" aria-hidden="true" />
+    </button>
+  </product-marquee>
+)}
+
+<script>
+  class ProductMarquee extends HTMLElement {
+    connectedCallback() {
+      if (this.hasAttribute("data-animated")) return;
+
+      const list = this.querySelector("[data-sample]");
+      const copy = this.querySelector("[data-copy]");
+      const toggle = this.querySelector<HTMLButtonElement>(".marquee-toggle");
+      if (!list || !copy || !toggle) return;
+
+      const names: string[] = JSON.parse(this.dataset.products ?? "[]");
+      const items = [...list.children];
+
+      // Sample without replacement so price and unit variants share one name.
+      items.forEach((item, index) => {
+        const randomIndex = index + Math.floor(Math.random() * (names.length - index));
+        [names[index], names[randomIndex]] = [names[randomIndex], names[index]];
+        item.textContent = names[index];
+      });
+
+      if (items.length < 2) return;
+
+      copy.replaceChildren(...items.map((item) => item.cloneNode(true)));
+      this.setAttribute("data-animated", "");
+      toggle.addEventListener("click", () => {
+        const paused = this.toggleAttribute("data-paused");
+        toggle.setAttribute("aria-label", paused ? "Play product marquee" : "Pause product marquee");
+      });
+    }
+  }
+
+  if (!customElements.get("product-marquee")) {
+    customElements.define("product-marquee", ProductMarquee);
+  }
+</script>
+
+<style>
+  product-marquee {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    inline-size: 100%;
+    margin-block-start: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-accent, currentColor);
+    opacity:50%;
+    cursor:default;
+    -webkit-user-select: none;
+    user-select: none; 
+  }
+
+  .marquee-viewport {
+    flex: 1;
+    min-inline-size: 0;
+    container-type: inline-size;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.7rem;
+    row-gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .marquee-group li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-transform: capitalize;
+  }
+
+  .marquee-group li::after {
+    content: "";
+    flex: none;
+    inline-size: 0.28rem;
+    block-size: 0.28rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .marquee-group li:last-child::after, .marquee-copy, .marquee-toggle, .play-icon {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-animated] .marquee-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 0.65rem, black calc(100% - 0.65rem), transparent);
+    }
+
+    [data-animated] .marquee-track {
+      display: flex;
+      inline-size: max-content;
+      animation: scroll-products 34s linear infinite;
+    }
+
+    [data-animated] .marquee-group {
+      display: flex;
+      flex: none;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      min-inline-size: 100cqi;
+      padding-inline: 0.7rem;
+      white-space: nowrap;
+    }
+
+    [data-animated] .marquee-group li:last-child::after { display: block; }
+
+    [data-animated] .marquee-toggle {
+      display: grid;
+      place-items: center;
+      flex: none;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .marquee-toggle svg { font-size: 1.1rem; }
+    .marquee-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    [data-paused] .marquee-track { animation-play-state: paused; }
+    [data-paused] .pause-icon { display: none; }
+    [data-paused] .play-icon { display: block; }
+
+    @keyframes scroll-products {
+      to { transform: translateX(-50%); }
+    }
+  }
+</style>

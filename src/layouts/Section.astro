@@ -13,7 +13,7 @@ interface Format {
 
 interface Props {
   id?: string;
-  title: string;
+  title?: string;
   image_url?: string | null;
   format?: Format;
   show_in_season?: boolean
@@ -56,7 +56,7 @@ const section_content_style = format.background_image_url ? `background-color: r
         </div>
       ))}
       <div class="section-text">
-        <h1>{Astro.props.title}</h1>
+        {Astro.props.title && <h1>{Astro.props.title}</h1>}
         <div class="section-body"><slot /></div>
       </div>
     </div>

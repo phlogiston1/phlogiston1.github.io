@@ -1,0 +1,4676 @@
+{
+    "farm_store": [
+        {
+            "category": "produce",
+            "icon": "mdi:carrot",
+            "items": [
+                {
+                    "name": "cucumbers",
+                    "price": 3.99,
+                    "unit": "weight",
+                    "sales": 722
+                },
+                {
+                    "name": "garlic",
+                    "price": 3.99,
+                    "unit": "each",
+                    "sales": 1272
+                },
+                {
+                    "name": "yellow squash",
+                    "price": 3.99,
+                    "unit": "weight",
+                    "sales": 5
+                },
+                {
+                    "name": "yellow squash",
+                    "price": 20,
+                    "unit": "bushel",
+                    "sales": 701
+                },
+                {
+                    "name": "asparagus",
+                    "price": 5.99,
+                    "unit": "bunch",
+                    "sales": 570
+                },
+                {
+                    "name": "beets",
+                    "price": 3.49,
+                    "unit": "bunch",
+                    "sales": 526
+                },
+                {
+                    "name": "golden beets",
+                    "price": 3.99,
+                    "unit": "bunch",
+                    "sales": 1049
+                },
+                {
+                    "name": "broccoli",
+                    "price": 3.49,
+                    "unit": "weight",
+                    "sales": 363
+                },
+                {
+                    "name": "broccoli rabe",
+                    "price": 4.49,
+                    "unit": "bunch",
+                    "sales": 918
+                },
+                {
+                    "name": "brussels sprouts",
+                    "price": 4.99,
+                    "unit": "weight",
+                    "sales": 224
+                },
+                {
+                    "name": "butterhead lettuce",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 1024
+                },
+                {
+                    "name": "green leaf lettuce",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 383
+                },
+                {
+                    "name": "red leaf lettuce",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 545
+                },
+                {
+                    "name": "romaine hearts",
+                    "price": 4.49,
+                    "unit": "bag",
+                    "sales": 270
+                },
+                {
+                    "name": "spring mix",
+                    "price": 5.49,
+                    "unit": "bag",
+                    "sales": 422
+                },
+                {
+                    "name": "arugula",
+                    "price": 4.99,
+                    "unit": "bag",
+                    "sales": 0
+                },
+                {
+                    "name": "baby spinach",
+                    "price": 4.99,
+                    "unit": "bag",
+                    "sales": 80
+                },
+                {
+                    "name": "green cabbage",
+                    "price": 1.49,
+                    "unit": "weight",
+                    "sales": 484
+                },
+                {
+                    "name": "red cabbage",
+                    "price": 1.79,
+                    "unit": "weight",
+                    "sales": 0
+                },
+                {
+                    "name": "napa cabbage",
+                    "price": 2.29,
+                    "unit": "weight",
+                    "sales": 649
+                },
+                {
+                    "name": "rainbow carrots",
+                    "price": 4.49,
+                    "unit": "bunch",
+                    "sales": 847
+                },
+                {
+                    "name": "baby carrots",
+                    "price": 3.99,
+                    "unit": "bunch",
+                    "sales": 1168
+                },
+                {
+                    "name": "cauliflower",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 592
+                },
+                {
+                    "name": "romanesco cauliflower",
+                    "price": 5.49,
+                    "unit": "each",
+                    "sales": 422
+                },
+                {
+                    "name": "celeriac",
+                    "price": 3.29,
+                    "unit": "weight",
+                    "sales": 152
+                },
+                {
+                    "name": "celery",
+                    "price": 3.99,
+                    "unit": "bunch",
+                    "sales": 783
+                },
+                {
+                    "name": "cilantro",
+                    "price": 2.49,
+                    "unit": "bunch",
+                    "sales": 128
+                },
+                {
+                    "name": "flat-leaf parsley",
+                    "price": 2.49,
+                    "unit": "bunch",
+                    "sales": 919
+                },
+                {
+                    "name": "sweet basil",
+                    "price": 3.49,
+                    "unit": "bunch",
+                    "sales": 201
+                },
+                {
+                    "name": "dill",
+                    "price": 2.99,
+                    "unit": "bunch",
+                    "sales": 258
+                },
+                {
+                    "name": "pickling cucumbers",
+                    "price": 3.49,
+                    "unit": "weight",
+                    "sales": 0
+                },
+                {
+                    "name": "japanese eggplant",
+                    "price": 3.99,
+                    "unit": "weight",
+                    "sales": 297
+                },
+                {
+                    "name": "globe eggplant",
+                    "price": 3.49,
+                    "unit": "weight",
+                    "sales": 532
+                },
+                {
+                    "name": "green beans",
+                    "price": 4.49,
+                    "unit": "weight",
+                    "sales": 645
+                },
+                {
+                    "name": "yellow wax beans",
+                    "price": 4.99,
+                    "unit": "weight",
+                    "sales": 635
+                },
+                {
+                    "name": "sugar snap peas",
+                    "price": 5.99,
+                    "unit": "weight",
+                    "sales": 409
+                },
+                {
+                    "name": "snow peas",
+                    "price": 5.99,
+                    "unit": "weight",
+                    "sales": 877
+                },
+                {
+                    "name": "lacinato kale",
+                    "price": 3.49,
+                    "unit": "bunch",
+                    "sales": 715
+                },
+                {
+                    "name": "curly kale",
+                    "price": 3.49,
+                    "unit": "bunch",
+                    "sales": 628
+                },
+                {
+                    "name": "rainbow swiss chard",
+                    "price": 3.99,
+                    "unit": "bunch",
+                    "sales": 855
+                },
+                {
+                    "name": "collard greens",
+                    "price": 3.49,
+                    "unit": "bunch",
+                    "sales": 580
+                },
+                {
+                    "name": "leeks",
+                    "price": 4.49,
+                    "unit": "bunch",
+                    "sales": 1130
+                },
+                {
+                    "name": "red onions",
+                    "price": 2.49,
+                    "unit": "weight",
+                    "sales": 232
+                },
+                {
+                    "name": "sweet onions",
+                    "price": 2.49,
+                    "unit": "weight",
+                    "sales": 729
+                },
+                {
+                    "name": "scallions",
+                    "price": 2.49,
+                    "unit": "bunch",
+                    "sales": 834
+                },
+                {
+                    "name": "shishito peppers",
+                    "price": 4.99,
+                    "unit": "pint",
+                    "sales": 429
+                },
+                {
+                    "name": "jalapeño peppers",
+                    "price": 3.49,
+                    "unit": "weight",
+                    "sales": 862
+                },
+                {
+                    "name": "sweet bell peppers",
+                    "price": 3.99,
+                    "unit": "weight",
+                    "sales": 579
+                },
+                {
+                    "name": "poblano peppers",
+                    "price": 4.49,
+                    "unit": "weight",
+                    "sales": 203
+                },
+                {
+                    "name": "red potatoes",
+                    "price": 2.49,
+                    "unit": "weight",
+                    "sales": 145
+                },
+                {
+                    "name": "yukon gold potatoes",
+                    "price": 2.99,
+                    "unit": "weight",
+                    "sales": 255
+                },
+                {
+                    "name": "purple fingerling potatoes",
+                    "price": 4.49,
+                    "unit": "weight",
+                    "sales": 430
+                },
+                {
+                    "name": "red radishes",
+                    "price": 2.99,
+                    "unit": "bunch",
+                    "sales": 563
+                },
+                {
+                    "name": "watermelon radishes",
+                    "price": 3.99,
+                    "unit": "weight",
+                    "sales": 0
+                },
+                {
+                    "name": "hakurei turnips",
+                    "price": 3.49,
+                    "unit": "bunch",
+                    "sales": 942
+                },
+                {
+                    "name": "sweet corn",
+                    "price": 0.89,
+                    "unit": "each",
+                    "sales": 672
+                },
+                {
+                    "name": "sweet corn",
+                    "price": 8.99,
+                    "unit": "dozen",
+                    "sales": 25
+                },
+                {
+                    "name": "zucchini",
+                    "price": 2.99,
+                    "unit": "weight",
+                    "sales": 242
+                },
+                {
+                    "name": "pattypan squash",
+                    "price": 4.49,
+                    "unit": "weight",
+                    "sales": 258
+                },
+                {
+                    "name": "acorn squash",
+                    "price": 2.49,
+                    "unit": "weight",
+                    "sales": 593
+                },
+                {
+                    "name": "butternut squash",
+                    "price": 2.49,
+                    "unit": "weight",
+                    "sales": 17
+                },
+                {
+                    "name": "delicata squash",
+                    "price": 3.49,
+                    "unit": "weight",
+                    "sales": 900
+                },
+                {
+                    "name": "spaghetti squash",
+                    "price": 2.29,
+                    "unit": "weight",
+                    "sales": 94
+                },
+                {
+                    "name": "heirloom tomatoes",
+                    "price": 5.49,
+                    "unit": "weight",
+                    "sales": 973
+                },
+                {
+                    "name": "plum tomatoes",
+                    "price": 3.49,
+                    "unit": "weight",
+                    "sales": 955
+                },
+                {
+                    "name": "sungold cherry tomatoes",
+                    "price": 4.99,
+                    "unit": "pint",
+                    "sales": 60
+                },
+                {
+                    "name": "mixed cherry tomatoes",
+                    "price": 5.49,
+                    "unit": "pint",
+                    "sales": 725
+                },
+                {
+                    "name": "strawberries",
+                    "price": 7.99,
+                    "unit": "quart",
+                    "sales": 484
+                },
+                {
+                    "name": "blueberries",
+                    "price": 5.99,
+                    "unit": "pint",
+                    "sales": 7
+                },
+                {
+                    "name": "raspberries",
+                    "price": 6.99,
+                    "unit": "pint",
+                    "sales": 672
+                },
+                {
+                    "name": "blackberries",
+                    "price": 6.99,
+                    "unit": "pint",
+                    "sales": 398
+                },
+                {
+                    "name": "yellow peaches",
+                    "price": 3.99,
+                    "unit": "weight",
+                    "sales": 1140
+                },
+                {
+                    "name": "honeycrisp apples",
+                    "price": 3.79,
+                    "unit": "weight",
+                    "sales": 708
+                },
+                {
+                    "name": "macoun apples",
+                    "price": 2.99,
+                    "unit": "weight",
+                    "sales": 1025
+                },
+                {
+                    "name": "bartlett pears",
+                    "price": 3.49,
+                    "unit": "weight",
+                    "sales": 337
+                },
+                {
+                    "name": "seedless watermelon",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 31
+                },
+                {
+                    "name": "cantaloupe",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 769
+                }
+            ]
+        },
+        {
+            "category": "bakery",
+            "icon": "mdi:bread-slice-outline",
+            "items": [
+                {
+                    "name": "apple pie",
+                    "price": 3.99,
+                    "unit": "each",
+                    "sales": 372
+                },
+                {
+                    "name": "dutch apple crumb pie",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 428
+                },
+                {
+                    "name": "apple cranberry pie",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 302
+                },
+                {
+                    "name": "blueberry pie",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 674
+                },
+                {
+                    "name": "peach lattice pie",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 1253
+                },
+                {
+                    "name": "strawberry rhubarb pie",
+                    "price": 19.99,
+                    "unit": "each",
+                    "sales": 328
+                },
+                {
+                    "name": "mixed berry pie",
+                    "price": 19.99,
+                    "unit": "each",
+                    "sales": 265
+                },
+                {
+                    "name": "pumpkin pie",
+                    "price": 16.99,
+                    "unit": "each",
+                    "sales": 678
+                },
+                {
+                    "name": "maple pecan pie",
+                    "price": 19.99,
+                    "unit": "each",
+                    "sales": 591
+                },
+                {
+                    "name": "mini blueberry pie",
+                    "price": 6.49,
+                    "unit": "each",
+                    "sales": 857
+                },
+                {
+                    "name": "mini apple crumb pie",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 825
+                },
+                {
+                    "name": "apple hand pie",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 456
+                },
+                {
+                    "name": "berry hand pie",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 736
+                },
+                {
+                    "name": "apple cider doughnut",
+                    "price": 1.79,
+                    "unit": "each",
+                    "sales": 473
+                },
+                {
+                    "name": "apple cider doughnuts",
+                    "price": 15.99,
+                    "unit": "dozen",
+                    "sales": 485
+                },
+                {
+                    "name": "cinnamon sugar doughnut holes",
+                    "price": 5.99,
+                    "unit": "bag",
+                    "sales": 0
+                },
+                {
+                    "name": "blueberry muffin",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 562
+                },
+                {
+                    "name": "lemon poppy seed muffin",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 413
+                },
+                {
+                    "name": "cranberry orange muffin",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 1110
+                },
+                {
+                    "name": "pumpkin chocolate chip muffin",
+                    "price": 3.79,
+                    "unit": "each",
+                    "sales": 63
+                },
+                {
+                    "name": "banana walnut bread",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "zucchini bread",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 170
+                },
+                {
+                    "name": "lemon blueberry loaf",
+                    "price": 9.49,
+                    "unit": "each",
+                    "sales": 1341
+                },
+                {
+                    "name": "pumpkin spice loaf",
+                    "price": 9.49,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "classic sourdough loaf",
+                    "price": 9.99,
+                    "unit": "each",
+                    "sales": 525
+                },
+                {
+                    "name": "rosemary sourdough loaf",
+                    "price": 10.99,
+                    "unit": "each",
+                    "sales": 1145
+                },
+                {
+                    "name": "seeded multigrain loaf",
+                    "price": 9.49,
+                    "unit": "each",
+                    "sales": 748
+                },
+                {
+                    "name": "honey oat sandwich loaf",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 837
+                },
+                {
+                    "name": "rosemary focaccia",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "cheddar scallion biscuit",
+                    "price": 2.99,
+                    "unit": "each",
+                    "sales": 225
+                },
+                {
+                    "name": "buttermilk biscuits",
+                    "price": 7.99,
+                    "unit": "box",
+                    "sales": 593
+                },
+                {
+                    "name": "blueberry scone",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 1139
+                },
+                {
+                    "name": "maple oat scone",
+                    "price": 3.79,
+                    "unit": "each",
+                    "sales": 345
+                },
+                {
+                    "name": "cinnamon roll",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 553
+                },
+                {
+                    "name": "pecan sticky bun",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 466
+                },
+                {
+                    "name": "chocolate chunk cookie",
+                    "price": 2.29,
+                    "unit": "each",
+                    "sales": 516
+                },
+                {
+                    "name": "ginger molasses cookie",
+                    "price": 2.29,
+                    "unit": "each",
+                    "sales": 134
+                },
+                {
+                    "name": "oatmeal cranberry cookie",
+                    "price": 2.49,
+                    "unit": "each",
+                    "sales": 401
+                },
+                {
+                    "name": "assorted seasonal cookies",
+                    "price": 10.99,
+                    "unit": "box",
+                    "sales": 27
+                },
+                {
+                    "name": "dark chocolate brownie",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 770
+                },
+                {
+                    "name": "apple crumb coffee cake",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 914
+                }
+            ]
+        },
+        {
+            "category": "pantry",
+            "icon": "mdi:basket-outline",
+            "items": [
+                {
+                    "name": "wildflower honey",
+                    "price": 10.99,
+                    "unit": "jar",
+                    "sales": 0
+                },
+                {
+                    "name": "clover honey",
+                    "price": 10.49,
+                    "unit": "jar",
+                    "sales": 725
+                },
+                {
+                    "name": "maple syrup",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 155
+                },
+                {
+                    "name": "strawberry preserves",
+                    "price": 7.99,
+                    "unit": "jar",
+                    "sales": 324
+                },
+                {
+                    "name": "blueberry jam",
+                    "price": 7.99,
+                    "unit": "jar",
+                    "sales": 1074
+                },
+                {
+                    "name": "peach preserves",
+                    "price": 8.49,
+                    "unit": "jar",
+                    "sales": 628
+                },
+                {
+                    "name": "raspberry jam",
+                    "price": 8.49,
+                    "unit": "jar",
+                    "sales": 305
+                },
+                {
+                    "name": "fig preserves",
+                    "price": 8.99,
+                    "unit": "jar",
+                    "sales": 929
+                },
+                {
+                    "name": "apple butter",
+                    "price": 7.99,
+                    "unit": "jar",
+                    "sales": 6
+                },
+                {
+                    "name": "pumpkin butter",
+                    "price": 8.49,
+                    "unit": "jar",
+                    "sales": 0
+                },
+                {
+                    "name": "bread and butter pickles",
+                    "price": 8.99,
+                    "unit": "jar",
+                    "sales": 835
+                },
+                {
+                    "name": "garlic dill pickles",
+                    "price": 8.99,
+                    "unit": "jar",
+                    "sales": 567
+                },
+                {
+                    "name": "pickled beets",
+                    "price": 8.49,
+                    "unit": "jar",
+                    "sales": 416
+                },
+                {
+                    "name": "hot pepper jelly",
+                    "price": 8.99,
+                    "unit": "jar",
+                    "sales": 191
+                },
+                {
+                    "name": "tomatillo salsa",
+                    "price": 8.99,
+                    "unit": "jar",
+                    "sales": 56
+                },
+                {
+                    "name": "roasted tomato salsa",
+                    "price": 8.99,
+                    "unit": "jar",
+                    "sales": 1359
+                },
+                {
+                    "name": "sweet corn relish",
+                    "price": 7.99,
+                    "unit": "jar",
+                    "sales": 0
+                },
+                {
+                    "name": "maple pecan granola",
+                    "price": 8.49,
+                    "unit": "bag",
+                    "sales": 526
+                },
+                {
+                    "name": "cinnamon apple granola",
+                    "price": 8.49,
+                    "unit": "bag",
+                    "sales": 97
+                },
+                {
+                    "name": "dried apple rings",
+                    "price": 6.99,
+                    "unit": "bag",
+                    "sales": 600
+                }
+            ]
+        },
+        {
+            "category": "refrigerated",
+            "icon": "mdi:fridge-outline",
+            "items": [
+                {
+                    "name": "apple cider",
+                    "price": 5.99,
+                    "unit": "half gallon",
+                    "sales": 184
+                },
+                {
+                    "name": "apple cider",
+                    "price": 9.99,
+                    "unit": "gallon",
+                    "sales": 456
+                },
+                {
+                    "name": "pear cider",
+                    "price": 6.49,
+                    "unit": "half gallon",
+                    "sales": 475
+                },
+                {
+                    "name": "half dozen large brown eggs",
+                    "price": 3.99,
+                    "unit": "box",
+                    "sales": 217
+                },
+                {
+                    "name": "large brown eggs",
+                    "price": 6.49,
+                    "unit": "dozen",
+                    "sales": 52
+                },
+                {
+                    "name": "plain whole milk yogurt",
+                    "price": 6.49,
+                    "unit": "quart",
+                    "sales": 98
+                },
+                {
+                    "name": "vanilla whole milk yogurt",
+                    "price": 6.99,
+                    "unit": "quart",
+                    "sales": 0
+                },
+                {
+                    "name": "maple cream yogurt",
+                    "price": 4.49,
+                    "unit": "pint",
+                    "sales": 10
+                },
+                {
+                    "name": "salted cultured butter",
+                    "price": 7.49,
+                    "unit": "each",
+                    "sales": 502
+                },
+                {
+                    "name": "unsalted cultured butter",
+                    "price": 7.49,
+                    "unit": "each",
+                    "sales": 900
+                },
+                {
+                    "name": "sharp cheddar",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 415
+                },
+                {
+                    "name": "garlic herb cheddar",
+                    "price": 9.49,
+                    "unit": "each",
+                    "sales": 681
+                }
+            ]
+        }
+    ],
+    "pumpkins": [
+        {
+            "category": "carving pumpkin",
+            "icon": "mdi:pumpkin",
+            "items": [
+                {
+                    "name": "0-3lb",
+                    "price": 2.99,
+                    "unit": "lb",
+                    "sales": 649
+                },
+                {
+                    "name": "3-6lb",
+                    "price": 4.99,
+                    "unit": "lb",
+                    "sales": 566
+                },
+                {
+                    "name": "6–9 lb",
+                    "price": 5.99,
+                    "unit": "lb",
+                    "sales": 165
+                },
+                {
+                    "name": "9–12 lb",
+                    "price": 6.99,
+                    "unit": "lb",
+                    "sales": 195
+                },
+                {
+                    "name": "12–15 lb",
+                    "price": 8.99,
+                    "unit": "lb",
+                    "sales": 413
+                },
+                {
+                    "name": "15–18 lb",
+                    "price": 9.99,
+                    "unit": "lb",
+                    "sales": 358
+                },
+                {
+                    "name": "18–22 lb",
+                    "price": 11.99,
+                    "unit": "lb",
+                    "sales": 649
+                },
+                {
+                    "name": "22–26 lb",
+                    "price": 13.99,
+                    "unit": "lb",
+                    "sales": 24
+                },
+                {
+                    "name": "26–30 lb",
+                    "price": 15.99,
+                    "unit": "lb",
+                    "sales": 173
+                },
+                {
+                    "name": "30–35 lb",
+                    "price": 18.99,
+                    "unit": "lb",
+                    "sales": 91
+                },
+                {
+                    "name": "35–40 lb",
+                    "price": 21.99,
+                    "unit": "lb",
+                    "sales": 43
+                },
+                {
+                    "name": "40–50 lb",
+                    "price": 26.99,
+                    "unit": "lb",
+                    "sales": 126
+                },
+                {
+                    "name": "small round jack-o’-lantern pumpkin",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 481
+                },
+                {
+                    "name": "small tall jack-o’-lantern pumpkin",
+                    "price": 6.99,
+                    "unit": "each",
+                    "sales": 544
+                },
+                {
+                    "name": "small wide jack-o’-lantern pumpkin",
+                    "price": 7.49,
+                    "unit": "each",
+                    "sales": 270
+                },
+                {
+                    "name": "small flat-bottomed jack-o’-lantern pumpkin",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 339
+                },
+                {
+                    "name": "small long-stemmed jack-o’-lantern pumpkin",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 373
+                },
+                {
+                    "name": "medium round jack-o’-lantern pumpkin",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 193
+                },
+                {
+                    "name": "medium tall jack-o’-lantern pumpkin",
+                    "price": 9.99,
+                    "unit": "each",
+                    "sales": 80
+                },
+                {
+                    "name": "medium wide jack-o’-lantern pumpkin",
+                    "price": 10.49,
+                    "unit": "each",
+                    "sales": 665
+                },
+                {
+                    "name": "medium flat-bottomed jack-o’-lantern pumpkin",
+                    "price": 10.99,
+                    "unit": "each",
+                    "sales": 440
+                },
+                {
+                    "name": "medium long-stemmed jack-o’-lantern pumpkin",
+                    "price": 11.49,
+                    "unit": "each",
+                    "sales": 345
+                },
+                {
+                    "name": "large round jack-o’-lantern pumpkin",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 53
+                },
+                {
+                    "name": "large tall jack-o’-lantern pumpkin",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 25
+                },
+                {
+                    "name": "large wide jack-o’-lantern pumpkin",
+                    "price": 15.49,
+                    "unit": "each",
+                    "sales": 271
+                },
+                {
+                    "name": "large flat-bottomed jack-o’-lantern pumpkin",
+                    "price": 15.99,
+                    "unit": "each",
+                    "sales": 12
+                },
+                {
+                    "name": "large long-stemmed jack-o’-lantern pumpkin",
+                    "price": 16.49,
+                    "unit": "each",
+                    "sales": 512
+                },
+                {
+                    "name": "extra-large round jack-o’-lantern pumpkin",
+                    "price": 19.99,
+                    "unit": "each",
+                    "sales": 35
+                },
+                {
+                    "name": "extra-large tall jack-o’-lantern pumpkin",
+                    "price": 20.99,
+                    "unit": "each",
+                    "sales": 351
+                },
+                {
+                    "name": "extra-large wide jack-o’-lantern pumpkin",
+                    "price": 21.49,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "extra-large flat-bottomed jack-o’-lantern pumpkin",
+                    "price": 21.99,
+                    "unit": "each",
+                    "sales": 92
+                },
+                {
+                    "name": "extra-large long-stemmed jack-o’-lantern pumpkin",
+                    "price": 22.49,
+                    "unit": "each",
+                    "sales": 38
+                }
+            ]
+        },
+        {
+            "category": "specialty pumpkin",
+            "icon": "mdi:pumpkin",
+            "items": [
+                {
+                    "name": "cinderella pumpkin",
+                    "price": 9.99,
+                    "unit": "each",
+                    "sales": 367
+                },
+                {
+                    "name": "fairytale pumpkin",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 605
+                },
+                {
+                    "name": "jarrahdale blue pumpkin",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 148
+                },
+                {
+                    "name": "queensland blue pumpkin",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 386
+                },
+                {
+                    "name": "hubbard blue pumpkin",
+                    "price": 12.49,
+                    "unit": "each",
+                    "sales": 394
+                },
+                {
+                    "name": "blue doll pumpkin",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 69
+                },
+                {
+                    "name": "pink porcelain doll pumpkin",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 396
+                },
+                {
+                    "name": "peanut pumpkin",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 605
+                },
+                {
+                    "name": "galeux d’eysines pumpkin",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 115
+                },
+                {
+                    "name": "one too many pumpkin",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 569
+                },
+                {
+                    "name": "speckled hound pumpkin",
+                    "price": 10.99,
+                    "unit": "each",
+                    "sales": 38
+                },
+                {
+                    "name": "flat white boer pumpkin",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 85
+                },
+                {
+                    "name": "lumina white pumpkin",
+                    "price": 10.99,
+                    "unit": "each",
+                    "sales": 78
+                },
+                {
+                    "name": "casper white pumpkin",
+                    "price": 9.99,
+                    "unit": "each",
+                    "sales": 158
+                },
+                {
+                    "name": "moonshine pumpkin",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 158
+                },
+                {
+                    "name": "knucklehead pumpkin",
+                    "price": 9.99,
+                    "unit": "each",
+                    "sales": 485
+                },
+                {
+                    "name": "orange warty goblin pumpkin",
+                    "price": 10.99,
+                    "unit": "each",
+                    "sales": 588
+                },
+                {
+                    "name": "green warty goblin pumpkin",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 555
+                },
+                {
+                    "name": "black futsu pumpkin",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 435
+                },
+                {
+                    "name": "kabocha green pumpkin",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 78
+                },
+                {
+                    "name": "red kuri pumpkin",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 47
+                },
+                {
+                    "name": "marina di chioggia pumpkin",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 392
+                }
+            ]
+        },
+        {
+            "category": "pie pumpkin",
+            "icon": "mdi:food-apple-outline",
+            "items": [
+                {
+                    "name": "small sugar pie pumpkin",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 230
+                },
+                {
+                    "name": "medium sugar pie pumpkin",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 119
+                },
+                {
+                    "name": "large sugar pie pumpkin",
+                    "price": 6.49,
+                    "unit": "each",
+                    "sales": 47
+                },
+                {
+                    "name": "new england pie pumpkin",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 376
+                },
+                {
+                    "name": "winter luxury pie pumpkin",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 210
+                },
+                {
+                    "name": "baby pam pie pumpkin",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 370
+                },
+                {
+                    "name": "long island cheese pumpkin",
+                    "price": 7.49,
+                    "unit": "each",
+                    "sales": 31
+                },
+                {
+                    "name": "dickinson pie pumpkin",
+                    "price": 6.99,
+                    "unit": "each",
+                    "sales": 200
+                },
+                {
+                    "name": "small baking pumpkin pair",
+                    "price": 7.99,
+                    "unit": "bundle",
+                    "sales": 414
+                },
+                {
+                    "name": "mixed baking pumpkin basket",
+                    "price": 13.99,
+                    "unit": "basket",
+                    "sales": 647
+                }
+            ]
+        },
+        {
+            "category": "mini pumpkin",
+            "icon": "mdi:pumpkin",
+            "items": [
+                {
+                    "name": "orange jack be little pumpkin",
+                    "price": 1.99,
+                    "unit": "each",
+                    "sales": 113
+                },
+                {
+                    "name": "white baby boo pumpkin",
+                    "price": 1.99,
+                    "unit": "each",
+                    "sales": 386
+                },
+                {
+                    "name": "striped munchkin pumpkin",
+                    "price": 2.29,
+                    "unit": "each",
+                    "sales": 398
+                },
+                {
+                    "name": "mini tiger stripe pumpkin",
+                    "price": 2.49,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "mini white casperita pumpkin",
+                    "price": 2.49,
+                    "unit": "each",
+                    "sales": 17
+                },
+                {
+                    "name": "mini orange wee-b-little pumpkin",
+                    "price": 2.49,
+                    "unit": "each",
+                    "sales": 230
+                },
+                {
+                    "name": "mini sweet dumpling pumpkin",
+                    "price": 2.49,
+                    "unit": "each",
+                    "sales": 266
+                },
+                {
+                    "name": "mini green acorn pumpkin",
+                    "price": 2.99,
+                    "unit": "each",
+                    "sales": 204
+                },
+                {
+                    "name": "mini snowball pumpkin",
+                    "price": 2.29,
+                    "unit": "each",
+                    "sales": 162
+                },
+                {
+                    "name": "mini orange pumpkin trio",
+                    "price": 5.49,
+                    "unit": "bundle",
+                    "sales": 53
+                },
+                {
+                    "name": "mini white pumpkin trio",
+                    "price": 5.49,
+                    "unit": "bundle",
+                    "sales": 749
+                },
+                {
+                    "name": "mixed mini pumpkins",
+                    "price": 8.99,
+                    "unit": "bag",
+                    "sales": 0
+                }
+            ]
+        },
+        {
+            "category": "decorative gourd",
+            "icon": "mdi:leaf",
+            "items": [
+                {
+                    "name": "striped pear gourd",
+                    "price": 2.49,
+                    "unit": "each",
+                    "sales": 400
+                },
+                {
+                    "name": "white egg gourd",
+                    "price": 2.49,
+                    "unit": "each",
+                    "sales": 204
+                },
+                {
+                    "name": "green apple gourd",
+                    "price": 2.99,
+                    "unit": "each",
+                    "sales": 184
+                },
+                {
+                    "name": "orange spoon gourd",
+                    "price": 2.49,
+                    "unit": "each",
+                    "sales": 210
+                },
+                {
+                    "name": "speckled crown of thorns gourd",
+                    "price": 3.49,
+                    "unit": "each",
+                    "sales": 494
+                },
+                {
+                    "name": "small bottle gourd",
+                    "price": 3.99,
+                    "unit": "each",
+                    "sales": 405
+                },
+                {
+                    "name": "large bottle gourd",
+                    "price": 6.99,
+                    "unit": "each",
+                    "sales": 90
+                },
+                {
+                    "name": "turk’s turban gourd",
+                    "price": 6.99,
+                    "unit": "each",
+                    "sales": 370
+                },
+                {
+                    "name": "yellow swan gourd",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 383
+                },
+                {
+                    "name": "mixed ornamental gourds",
+                    "price": 9.99,
+                    "unit": "bag",
+                    "sales": 46
+                }
+            ]
+        },
+        {
+            "category": "display bundles",
+            "icon": "mdi:pumpkin",
+            "items": [
+                {
+                    "name": "three-pumpkin porch stack",
+                    "price": 28.99,
+                    "unit": "bundle",
+                    "sales": 330
+                },
+                {
+                    "name": "white and blue pumpkin porch stack",
+                    "price": 32.99,
+                    "unit": "bundle",
+                    "sales": 204
+                },
+                {
+                    "name": "cinderella pumpkin stacking trio",
+                    "price": 29.99,
+                    "unit": "bundle",
+                    "sales": 256
+                },
+                {
+                    "name": "miniature autumn centerpiece",
+                    "price": 16.99,
+                    "unit": "bundle",
+                    "sales": 452
+                },
+                {
+                    "name": "mixed pumpkin and gourd tabletop set",
+                    "price": 18.99,
+                    "unit": "bundle",
+                    "sales": 355
+                },
+                {
+                    "name": "family carving pumpkin four-pack",
+                    "price": 34.99,
+                    "unit": "bundle",
+                    "sales": 35
+                },
+                {
+                    "name": "white pumpkin and gourd basket",
+                    "price": 23.99,
+                    "unit": "basket",
+                    "sales": 617
+                },
+                {
+                    "name": "large mixed porch pumpkin assortment",
+                    "price": 49.99,
+                    "unit": "bundle",
+                    "sales": 600
+                }
+            ]
+        }
+    ],
+    "christmas_trees": [
+        {
+            "category": "fraser fir",
+            "icon": "mdi:pine-tree",
+            "items": [
+                {
+                    "name": "4–5 ft classic fraser fir",
+                    "price": 49.99,
+                    "unit": "each",
+                    "sales": 143
+                },
+                {
+                    "name": "4–5 ft full fraser fir",
+                    "price": 59.99,
+                    "unit": "each",
+                    "sales": 18
+                },
+                {
+                    "name": "5–6 ft classic fraser fir",
+                    "price": 62.99,
+                    "unit": "each",
+                    "sales": 23
+                },
+                {
+                    "name": "5–6 ft full fraser fir",
+                    "price": 72.99,
+                    "unit": "each",
+                    "sales": 194
+                },
+                {
+                    "name": "6–7 ft classic fraser fir",
+                    "price": 77.99,
+                    "unit": "each",
+                    "sales": 77
+                },
+                {
+                    "name": "6–7 ft full fraser fir",
+                    "price": 87.99,
+                    "unit": "each",
+                    "sales": 277
+                },
+                {
+                    "name": "7–8 ft classic fraser fir",
+                    "price": 95.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "7–8 ft full fraser fir",
+                    "price": 105.99,
+                    "unit": "each",
+                    "sales": 135
+                },
+                {
+                    "name": "8–9 ft classic fraser fir",
+                    "price": 121.99,
+                    "unit": "each",
+                    "sales": 11
+                },
+                {
+                    "name": "8–9 ft full fraser fir",
+                    "price": 131.99,
+                    "unit": "each",
+                    "sales": 92
+                },
+                {
+                    "name": "9–10 ft classic fraser fir",
+                    "price": 149.99,
+                    "unit": "each",
+                    "sales": 263
+                },
+                {
+                    "name": "9–10 ft full fraser fir",
+                    "price": 159.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "10–11 ft classic fraser fir",
+                    "price": 184.99,
+                    "unit": "each",
+                    "sales": 48
+                },
+                {
+                    "name": "10–11 ft full fraser fir",
+                    "price": 194.99,
+                    "unit": "each",
+                    "sales": 320
+                },
+                {
+                    "name": "11–12 ft classic fraser fir",
+                    "price": 229.99,
+                    "unit": "each",
+                    "sales": 24
+                },
+                {
+                    "name": "11–12 ft full fraser fir",
+                    "price": 239.99,
+                    "unit": "each",
+                    "sales": 203
+                }
+            ]
+        },
+        {
+            "category": "balsam fir",
+            "icon": "mdi:pine-tree",
+            "items": [
+                {
+                    "name": "4–5 ft classic balsam fir",
+                    "price": 44.99,
+                    "unit": "each",
+                    "sales": 57
+                },
+                {
+                    "name": "4–5 ft full balsam fir",
+                    "price": 54.99,
+                    "unit": "each",
+                    "sales": 151
+                },
+                {
+                    "name": "5–6 ft classic balsam fir",
+                    "price": 57.99,
+                    "unit": "each",
+                    "sales": 48
+                },
+                {
+                    "name": "5–6 ft full balsam fir",
+                    "price": 67.99,
+                    "unit": "each",
+                    "sales": 68
+                },
+                {
+                    "name": "6–7 ft classic balsam fir",
+                    "price": 72.99,
+                    "unit": "each",
+                    "sales": 174
+                },
+                {
+                    "name": "6–7 ft full balsam fir",
+                    "price": 82.99,
+                    "unit": "each",
+                    "sales": 142
+                },
+                {
+                    "name": "7–8 ft classic balsam fir",
+                    "price": 90.99,
+                    "unit": "each",
+                    "sales": 293
+                },
+                {
+                    "name": "7–8 ft full balsam fir",
+                    "price": 100.99,
+                    "unit": "each",
+                    "sales": 73
+                },
+                {
+                    "name": "8–9 ft classic balsam fir",
+                    "price": 116.99,
+                    "unit": "each",
+                    "sales": 335
+                },
+                {
+                    "name": "8–9 ft full balsam fir",
+                    "price": 126.99,
+                    "unit": "each",
+                    "sales": 210
+                },
+                {
+                    "name": "9–10 ft classic balsam fir",
+                    "price": 144.99,
+                    "unit": "each",
+                    "sales": 27
+                },
+                {
+                    "name": "9–10 ft full balsam fir",
+                    "price": 154.99,
+                    "unit": "each",
+                    "sales": 27
+                },
+                {
+                    "name": "10–11 ft classic balsam fir",
+                    "price": 179.99,
+                    "unit": "each",
+                    "sales": 277
+                },
+                {
+                    "name": "10–11 ft full balsam fir",
+                    "price": 189.99,
+                    "unit": "each",
+                    "sales": 290
+                },
+                {
+                    "name": "11–12 ft classic balsam fir",
+                    "price": 224.99,
+                    "unit": "each",
+                    "sales": 383
+                },
+                {
+                    "name": "11–12 ft full balsam fir",
+                    "price": 234.99,
+                    "unit": "each",
+                    "sales": 150
+                }
+            ]
+        },
+        {
+            "category": "douglas fir",
+            "icon": "mdi:pine-tree",
+            "items": [
+                {
+                    "name": "4–5 ft classic douglas fir",
+                    "price": 46.99,
+                    "unit": "each",
+                    "sales": 10
+                },
+                {
+                    "name": "4–5 ft full douglas fir",
+                    "price": 56.99,
+                    "unit": "each",
+                    "sales": 268
+                },
+                {
+                    "name": "5–6 ft classic douglas fir",
+                    "price": 59.99,
+                    "unit": "each",
+                    "sales": 9
+                },
+                {
+                    "name": "5–6 ft full douglas fir",
+                    "price": 69.99,
+                    "unit": "each",
+                    "sales": 182
+                },
+                {
+                    "name": "6–7 ft classic douglas fir",
+                    "price": 74.99,
+                    "unit": "each",
+                    "sales": 186
+                },
+                {
+                    "name": "6–7 ft full douglas fir",
+                    "price": 84.99,
+                    "unit": "each",
+                    "sales": 7
+                },
+                {
+                    "name": "7–8 ft classic douglas fir",
+                    "price": 92.99,
+                    "unit": "each",
+                    "sales": 152
+                },
+                {
+                    "name": "7–8 ft full douglas fir",
+                    "price": 102.99,
+                    "unit": "each",
+                    "sales": 190
+                },
+                {
+                    "name": "8–9 ft classic douglas fir",
+                    "price": 118.99,
+                    "unit": "each",
+                    "sales": 74
+                },
+                {
+                    "name": "8–9 ft full douglas fir",
+                    "price": 128.99,
+                    "unit": "each",
+                    "sales": 48
+                },
+                {
+                    "name": "9–10 ft classic douglas fir",
+                    "price": 146.99,
+                    "unit": "each",
+                    "sales": 27
+                },
+                {
+                    "name": "9–10 ft full douglas fir",
+                    "price": 156.99,
+                    "unit": "each",
+                    "sales": 225
+                },
+                {
+                    "name": "10–11 ft classic douglas fir",
+                    "price": 181.99,
+                    "unit": "each",
+                    "sales": 185
+                },
+                {
+                    "name": "10–11 ft full douglas fir",
+                    "price": 191.99,
+                    "unit": "each",
+                    "sales": 212
+                },
+                {
+                    "name": "11–12 ft classic douglas fir",
+                    "price": 226.99,
+                    "unit": "each",
+                    "sales": 100
+                },
+                {
+                    "name": "11–12 ft full douglas fir",
+                    "price": 236.99,
+                    "unit": "each",
+                    "sales": 116
+                }
+            ]
+        },
+        {
+            "category": "concolor fir",
+            "icon": "mdi:pine-tree",
+            "items": [
+                {
+                    "name": "4–5 ft classic concolor fir",
+                    "price": 52.99,
+                    "unit": "each",
+                    "sales": 134
+                },
+                {
+                    "name": "4–5 ft full concolor fir",
+                    "price": 62.99,
+                    "unit": "each",
+                    "sales": 24
+                },
+                {
+                    "name": "5–6 ft classic concolor fir",
+                    "price": 65.99,
+                    "unit": "each",
+                    "sales": 103
+                },
+                {
+                    "name": "5–6 ft full concolor fir",
+                    "price": 75.99,
+                    "unit": "each",
+                    "sales": 48
+                },
+                {
+                    "name": "6–7 ft classic concolor fir",
+                    "price": 80.99,
+                    "unit": "each",
+                    "sales": 120
+                },
+                {
+                    "name": "6–7 ft full concolor fir",
+                    "price": 90.99,
+                    "unit": "each",
+                    "sales": 206
+                },
+                {
+                    "name": "7–8 ft classic concolor fir",
+                    "price": 98.99,
+                    "unit": "each",
+                    "sales": 47
+                },
+                {
+                    "name": "7–8 ft full concolor fir",
+                    "price": 108.99,
+                    "unit": "each",
+                    "sales": 67
+                },
+                {
+                    "name": "8–9 ft classic concolor fir",
+                    "price": 124.99,
+                    "unit": "each",
+                    "sales": 6
+                },
+                {
+                    "name": "8–9 ft full concolor fir",
+                    "price": 134.99,
+                    "unit": "each",
+                    "sales": 142
+                },
+                {
+                    "name": "9–10 ft classic concolor fir",
+                    "price": 152.99,
+                    "unit": "each",
+                    "sales": 43
+                },
+                {
+                    "name": "9–10 ft full concolor fir",
+                    "price": 162.99,
+                    "unit": "each",
+                    "sales": 226
+                },
+                {
+                    "name": "10–11 ft classic concolor fir",
+                    "price": 187.99,
+                    "unit": "each",
+                    "sales": 352
+                },
+                {
+                    "name": "10–11 ft full concolor fir",
+                    "price": 197.99,
+                    "unit": "each",
+                    "sales": 147
+                },
+                {
+                    "name": "11–12 ft classic concolor fir",
+                    "price": 232.99,
+                    "unit": "each",
+                    "sales": 136
+                },
+                {
+                    "name": "11–12 ft full concolor fir",
+                    "price": 242.99,
+                    "unit": "each",
+                    "sales": 0
+                }
+            ]
+        },
+        {
+            "category": "blue spruce",
+            "icon": "mdi:pine-tree",
+            "items": [
+                {
+                    "name": "4–5 ft classic blue spruce",
+                    "price": 47.99,
+                    "unit": "each",
+                    "sales": 40
+                },
+                {
+                    "name": "4–5 ft full blue spruce",
+                    "price": 57.99,
+                    "unit": "each",
+                    "sales": 157
+                },
+                {
+                    "name": "5–6 ft classic blue spruce",
+                    "price": 60.99,
+                    "unit": "each",
+                    "sales": 308
+                },
+                {
+                    "name": "5–6 ft full blue spruce",
+                    "price": 70.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "6–7 ft classic blue spruce",
+                    "price": 75.99,
+                    "unit": "each",
+                    "sales": 415
+                },
+                {
+                    "name": "6–7 ft full blue spruce",
+                    "price": 85.99,
+                    "unit": "each",
+                    "sales": 131
+                },
+                {
+                    "name": "7–8 ft classic blue spruce",
+                    "price": 93.99,
+                    "unit": "each",
+                    "sales": 73
+                },
+                {
+                    "name": "7–8 ft full blue spruce",
+                    "price": 103.99,
+                    "unit": "each",
+                    "sales": 73
+                },
+                {
+                    "name": "8–9 ft classic blue spruce",
+                    "price": 119.99,
+                    "unit": "each",
+                    "sales": 115
+                },
+                {
+                    "name": "8–9 ft full blue spruce",
+                    "price": 129.99,
+                    "unit": "each",
+                    "sales": 27
+                },
+                {
+                    "name": "9–10 ft classic blue spruce",
+                    "price": 147.99,
+                    "unit": "each",
+                    "sales": 100
+                },
+                {
+                    "name": "9–10 ft full blue spruce",
+                    "price": 157.99,
+                    "unit": "each",
+                    "sales": 23
+                },
+                {
+                    "name": "10–11 ft classic blue spruce",
+                    "price": 182.99,
+                    "unit": "each",
+                    "sales": 315
+                },
+                {
+                    "name": "10–11 ft full blue spruce",
+                    "price": 192.99,
+                    "unit": "each",
+                    "sales": 50
+                },
+                {
+                    "name": "11–12 ft classic blue spruce",
+                    "price": 227.99,
+                    "unit": "each",
+                    "sales": 71
+                },
+                {
+                    "name": "11–12 ft full blue spruce",
+                    "price": 237.99,
+                    "unit": "each",
+                    "sales": 110
+                }
+            ]
+        },
+        {
+            "category": "white pine",
+            "icon": "mdi:pine-tree",
+            "items": [
+                {
+                    "name": "4–5 ft classic white pine",
+                    "price": 42.99,
+                    "unit": "each",
+                    "sales": 202
+                },
+                {
+                    "name": "4–5 ft full white pine",
+                    "price": 52.99,
+                    "unit": "each",
+                    "sales": 28
+                },
+                {
+                    "name": "5–6 ft classic white pine",
+                    "price": 55.99,
+                    "unit": "each",
+                    "sales": 243
+                },
+                {
+                    "name": "5–6 ft full white pine",
+                    "price": 65.99,
+                    "unit": "each",
+                    "sales": 121
+                },
+                {
+                    "name": "6–7 ft classic white pine",
+                    "price": 70.99,
+                    "unit": "each",
+                    "sales": 79
+                },
+                {
+                    "name": "6–7 ft full white pine",
+                    "price": 80.99,
+                    "unit": "each",
+                    "sales": 191
+                },
+                {
+                    "name": "7–8 ft classic white pine",
+                    "price": 88.99,
+                    "unit": "each",
+                    "sales": 66
+                },
+                {
+                    "name": "7–8 ft full white pine",
+                    "price": 98.99,
+                    "unit": "each",
+                    "sales": 224
+                },
+                {
+                    "name": "8–9 ft classic white pine",
+                    "price": 114.99,
+                    "unit": "each",
+                    "sales": 72
+                },
+                {
+                    "name": "8–9 ft full white pine",
+                    "price": 124.99,
+                    "unit": "each",
+                    "sales": 14
+                },
+                {
+                    "name": "9–10 ft classic white pine",
+                    "price": 142.99,
+                    "unit": "each",
+                    "sales": 40
+                },
+                {
+                    "name": "9–10 ft full white pine",
+                    "price": 152.99,
+                    "unit": "each",
+                    "sales": 14
+                },
+                {
+                    "name": "10–11 ft classic white pine",
+                    "price": 177.99,
+                    "unit": "each",
+                    "sales": 64
+                },
+                {
+                    "name": "10–11 ft full white pine",
+                    "price": 187.99,
+                    "unit": "each",
+                    "sales": 199
+                },
+                {
+                    "name": "11–12 ft classic white pine",
+                    "price": 222.99,
+                    "unit": "each",
+                    "sales": 19
+                },
+                {
+                    "name": "11–12 ft full white pine",
+                    "price": 232.99,
+                    "unit": "each",
+                    "sales": 163
+                }
+            ]
+        },
+        {
+            "category": "tabletop and potted trees",
+            "icon": "mdi:pine-tree",
+            "items": [
+                {
+                    "name": "2–3 ft tabletop fraser fir",
+                    "price": 29.99,
+                    "unit": "each",
+                    "sales": 132
+                },
+                {
+                    "name": "2–3 ft tabletop balsam fir",
+                    "price": 26.99,
+                    "unit": "each",
+                    "sales": 141
+                },
+                {
+                    "name": "3–4 ft tabletop douglas fir",
+                    "price": 36.99,
+                    "unit": "each",
+                    "sales": 99
+                },
+                {
+                    "name": "3–4 ft tabletop concolor fir",
+                    "price": 38.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "2–3 ft potted dwarf alberta spruce",
+                    "price": 44.99,
+                    "unit": "each",
+                    "sales": 198
+                },
+                {
+                    "name": "3–4 ft potted blue spruce",
+                    "price": 59.99,
+                    "unit": "each",
+                    "sales": 256
+                },
+                {
+                    "name": "3–4 ft potted balsam fir",
+                    "price": 62.99,
+                    "unit": "each",
+                    "sales": 308
+                },
+                {
+                    "name": "4–5 ft potted fraser fir",
+                    "price": 79.99,
+                    "unit": "each",
+                    "sales": 16
+                }
+            ]
+        },
+        {
+            "category": "wreaths and greenery",
+            "icon": "mdi:leaf",
+            "items": [
+                {
+                    "name": "12 in plain balsam wreath",
+                    "price": 21.99,
+                    "unit": "each",
+                    "sales": 11
+                },
+                {
+                    "name": "16 in plain balsam wreath",
+                    "price": 28.99,
+                    "unit": "each",
+                    "sales": 183
+                },
+                {
+                    "name": "20 in plain balsam wreath",
+                    "price": 35.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "24 in decorated balsam wreath with red bow",
+                    "price": 48.99,
+                    "unit": "each",
+                    "sales": 13
+                },
+                {
+                    "name": "30 in decorated mixed evergreen wreath with pinecones",
+                    "price": 69.99,
+                    "unit": "each",
+                    "sales": 190
+                },
+                {
+                    "name": "18 in cedar and juniper wreath",
+                    "price": 36.99,
+                    "unit": "each",
+                    "sales": 200
+                },
+                {
+                    "name": "20 in fraser fir wreath with berries",
+                    "price": 42.99,
+                    "unit": "each",
+                    "sales": 50
+                },
+                {
+                    "name": "24 in mixed evergreen wreath with farmhouse ribbon",
+                    "price": 54.99,
+                    "unit": "each",
+                    "sales": 60
+                },
+                {
+                    "name": "5 ft cedar garland",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 210
+                },
+                {
+                    "name": "10 ft cedar garland",
+                    "price": 44.99,
+                    "unit": "each",
+                    "sales": 107
+                },
+                {
+                    "name": "15 ft mixed evergreen garland",
+                    "price": 69.99,
+                    "unit": "each",
+                    "sales": 53
+                },
+                {
+                    "name": "balsam door swag",
+                    "price": 19.99,
+                    "unit": "each",
+                    "sales": 26
+                },
+                {
+                    "name": "fraser fir mantle bundle",
+                    "price": 14.99,
+                    "unit": "bundle",
+                    "sales": 157
+                },
+                {
+                    "name": "mixed evergreen porch pot",
+                    "price": 39.99,
+                    "unit": "each",
+                    "sales": 117
+                }
+            ]
+        },
+        {
+            "category": "tree stands and accessories",
+            "icon": "mdi:pine-tree",
+            "items": [
+                {
+                    "name": "tabletop tree stand",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 276
+                },
+                {
+                    "name": "standard tree stand",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 137
+                },
+                {
+                    "name": "large-capacity tree stand",
+                    "price": 39.99,
+                    "unit": "each",
+                    "sales": 208
+                },
+                {
+                    "name": "extra-large tree stand",
+                    "price": 59.99,
+                    "unit": "each",
+                    "sales": 274
+                },
+                {
+                    "name": "waterproof tree stand mat",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 164
+                },
+                {
+                    "name": "kraft paper tree disposal bag",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 178
+                },
+                {
+                    "name": "metal wreath hanger",
+                    "price": 6.49,
+                    "unit": "each",
+                    "sales": 104
+                },
+                {
+                    "name": "red velvet wreath bow",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 21
+                },
+                {
+                    "name": "plaid wreath bow",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 68
+                }
+            ]
+        }
+    ],
+    "mums": [
+        {
+            "category": "4 in garden mums",
+            "icon": "mdi:flower-outline",
+            "items": [
+                {
+                    "name": "lemon yellow garden mum",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 149
+                },
+                {
+                    "name": "golden yellow garden mum",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 59
+                },
+                {
+                    "name": "amber orange garden mum",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 382
+                },
+                {
+                    "name": "copper bronze garden mum",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 176
+                },
+                {
+                    "name": "rust orange garden mum",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 485
+                },
+                {
+                    "name": "deep burgundy garden mum",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 117
+                },
+                {
+                    "name": "cranberry red garden mum",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "blush pink garden mum",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 37
+                },
+                {
+                    "name": "dusty mauve garden mum",
+                    "price": 6.99,
+                    "unit": "each",
+                    "sales": 45
+                },
+                {
+                    "name": "royal purple garden mum",
+                    "price": 6.99,
+                    "unit": "each",
+                    "sales": 11
+                },
+                {
+                    "name": "lavender garden mum",
+                    "price": 6.99,
+                    "unit": "each",
+                    "sales": 77
+                },
+                {
+                    "name": "pure white garden mum",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 360
+                },
+                {
+                    "name": "cream garden mum",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 463
+                },
+                {
+                    "name": "orange and yellow bicolor garden mum",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 191
+                },
+                {
+                    "name": "pink and white bicolor garden mum",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 99
+                },
+                {
+                    "name": "red and gold bicolor garden mum",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 9
+                }
+            ]
+        },
+        {
+            "category": "6 in garden mums",
+            "icon": "mdi:flower-outline",
+            "items": [
+                {
+                    "name": "lemon yellow garden mum",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "golden yellow garden mum",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 125
+                },
+                {
+                    "name": "amber orange garden mum",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 14
+                },
+                {
+                    "name": "copper bronze garden mum",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 33
+                },
+                {
+                    "name": "rust orange garden mum",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 40
+                },
+                {
+                    "name": "deep burgundy garden mum",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 275
+                },
+                {
+                    "name": "cranberry red garden mum",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 249
+                },
+                {
+                    "name": "blush pink garden mum",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 138
+                },
+                {
+                    "name": "dusty mauve garden mum",
+                    "price": 9.99,
+                    "unit": "each",
+                    "sales": 244
+                },
+                {
+                    "name": "royal purple garden mum",
+                    "price": 9.99,
+                    "unit": "each",
+                    "sales": 459
+                },
+                {
+                    "name": "lavender garden mum",
+                    "price": 9.99,
+                    "unit": "each",
+                    "sales": 336
+                },
+                {
+                    "name": "pure white garden mum",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 216
+                },
+                {
+                    "name": "cream garden mum",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 438
+                },
+                {
+                    "name": "orange and yellow bicolor garden mum",
+                    "price": 10.99,
+                    "unit": "each",
+                    "sales": 250
+                },
+                {
+                    "name": "pink and white bicolor garden mum",
+                    "price": 10.99,
+                    "unit": "each",
+                    "sales": 442
+                },
+                {
+                    "name": "red and gold bicolor garden mum",
+                    "price": 10.99,
+                    "unit": "each",
+                    "sales": 409
+                }
+            ]
+        },
+        {
+            "category": "8 in garden mums",
+            "icon": "mdi:flower-outline",
+            "items": [
+                {
+                    "name": "lemon yellow garden mum",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "golden yellow garden mum",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 185
+                },
+                {
+                    "name": "amber orange garden mum",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 377
+                },
+                {
+                    "name": "copper bronze garden mum",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 104
+                },
+                {
+                    "name": "rust orange garden mum",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 459
+                },
+                {
+                    "name": "deep burgundy garden mum",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 112
+                },
+                {
+                    "name": "cranberry red garden mum",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 498
+                },
+                {
+                    "name": "blush pink garden mum",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 398
+                },
+                {
+                    "name": "dusty mauve garden mum",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 90
+                },
+                {
+                    "name": "royal purple garden mum",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 432
+                },
+                {
+                    "name": "lavender garden mum",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 97
+                },
+                {
+                    "name": "pure white garden mum",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 233
+                },
+                {
+                    "name": "cream garden mum",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 41
+                },
+                {
+                    "name": "orange and yellow bicolor garden mum",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 351
+                },
+                {
+                    "name": "pink and white bicolor garden mum",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 285
+                },
+                {
+                    "name": "red and gold bicolor garden mum",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 261
+                }
+            ]
+        },
+        {
+            "category": "10 in garden mums",
+            "icon": "mdi:flower-outline",
+            "items": [
+                {
+                    "name": "lemon yellow garden mum",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "golden yellow garden mum",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 2
+                },
+                {
+                    "name": "amber orange garden mum",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 282
+                },
+                {
+                    "name": "copper bronze garden mum",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 233
+                },
+                {
+                    "name": "rust orange garden mum",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 77
+                },
+                {
+                    "name": "deep burgundy garden mum",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "cranberry red garden mum",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 278
+                },
+                {
+                    "name": "blush pink garden mum",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 101
+                },
+                {
+                    "name": "dusty mauve garden mum",
+                    "price": 19.99,
+                    "unit": "each",
+                    "sales": 191
+                },
+                {
+                    "name": "royal purple garden mum",
+                    "price": 19.99,
+                    "unit": "each",
+                    "sales": 49
+                },
+                {
+                    "name": "lavender garden mum",
+                    "price": 19.99,
+                    "unit": "each",
+                    "sales": 108
+                },
+                {
+                    "name": "pure white garden mum",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 515
+                },
+                {
+                    "name": "cream garden mum",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 241
+                },
+                {
+                    "name": "orange and yellow bicolor garden mum",
+                    "price": 20.99,
+                    "unit": "each",
+                    "sales": 45
+                },
+                {
+                    "name": "pink and white bicolor garden mum",
+                    "price": 20.99,
+                    "unit": "each",
+                    "sales": 461
+                },
+                {
+                    "name": "red and gold bicolor garden mum",
+                    "price": 20.99,
+                    "unit": "each",
+                    "sales": 180
+                }
+            ]
+        },
+        {
+            "category": "12 in garden mums",
+            "icon": "mdi:flower-outline",
+            "items": [
+                {
+                    "name": "lemon yellow garden mum",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 104
+                },
+                {
+                    "name": "golden yellow garden mum",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 67
+                },
+                {
+                    "name": "amber orange garden mum",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 240
+                },
+                {
+                    "name": "copper bronze garden mum",
+                    "price": 25.99,
+                    "unit": "each",
+                    "sales": 63
+                },
+                {
+                    "name": "rust orange garden mum",
+                    "price": 25.99,
+                    "unit": "each",
+                    "sales": 119
+                },
+                {
+                    "name": "deep burgundy garden mum",
+                    "price": 25.99,
+                    "unit": "each",
+                    "sales": 16
+                },
+                {
+                    "name": "cranberry red garden mum",
+                    "price": 25.99,
+                    "unit": "each",
+                    "sales": 226
+                },
+                {
+                    "name": "blush pink garden mum",
+                    "price": 25.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "dusty mauve garden mum",
+                    "price": 26.99,
+                    "unit": "each",
+                    "sales": 31
+                },
+                {
+                    "name": "royal purple garden mum",
+                    "price": 26.99,
+                    "unit": "each",
+                    "sales": 375
+                },
+                {
+                    "name": "lavender garden mum",
+                    "price": 26.99,
+                    "unit": "each",
+                    "sales": 144
+                },
+                {
+                    "name": "pure white garden mum",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 341
+                },
+                {
+                    "name": "cream garden mum",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 126
+                },
+                {
+                    "name": "orange and yellow bicolor garden mum",
+                    "price": 27.99,
+                    "unit": "each",
+                    "sales": 44
+                },
+                {
+                    "name": "pink and white bicolor garden mum",
+                    "price": 27.99,
+                    "unit": "each",
+                    "sales": 109
+                },
+                {
+                    "name": "red and gold bicolor garden mum",
+                    "price": 27.99,
+                    "unit": "each",
+                    "sales": 434
+                }
+            ]
+        },
+        {
+            "category": "hanging baskets",
+            "icon": "mdi:flower-outline",
+            "items": [
+                {
+                    "name": "10 in lemon yellow mum hanging basket",
+                    "price": 22.99,
+                    "unit": "each",
+                    "sales": 298
+                },
+                {
+                    "name": "10 in amber orange mum hanging basket",
+                    "price": 22.99,
+                    "unit": "each",
+                    "sales": 46
+                },
+                {
+                    "name": "10 in rust orange mum hanging basket",
+                    "price": 23.99,
+                    "unit": "each",
+                    "sales": 279
+                },
+                {
+                    "name": "10 in cranberry red mum hanging basket",
+                    "price": 23.99,
+                    "unit": "each",
+                    "sales": 184
+                },
+                {
+                    "name": "10 in dusty mauve mum hanging basket",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 162
+                },
+                {
+                    "name": "10 in lavender mum hanging basket",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 265
+                },
+                {
+                    "name": "10 in cream mum hanging basket",
+                    "price": 22.99,
+                    "unit": "each",
+                    "sales": 479
+                },
+                {
+                    "name": "10 in pink and white bicolor mum hanging basket",
+                    "price": 25.99,
+                    "unit": "each",
+                    "sales": 52
+                },
+                {
+                    "name": "12 in lemon yellow mum hanging basket",
+                    "price": 29.99,
+                    "unit": "each",
+                    "sales": 64
+                },
+                {
+                    "name": "12 in amber orange mum hanging basket",
+                    "price": 29.99,
+                    "unit": "each",
+                    "sales": 368
+                },
+                {
+                    "name": "12 in rust orange mum hanging basket",
+                    "price": 30.99,
+                    "unit": "each",
+                    "sales": 229
+                },
+                {
+                    "name": "12 in cranberry red mum hanging basket",
+                    "price": 30.99,
+                    "unit": "each",
+                    "sales": 528
+                },
+                {
+                    "name": "12 in dusty mauve mum hanging basket",
+                    "price": 31.99,
+                    "unit": "each",
+                    "sales": 376
+                },
+                {
+                    "name": "12 in lavender mum hanging basket",
+                    "price": 31.99,
+                    "unit": "each",
+                    "sales": 116
+                },
+                {
+                    "name": "12 in cream mum hanging basket",
+                    "price": 29.99,
+                    "unit": "each",
+                    "sales": 279
+                },
+                {
+                    "name": "12 in pink and white bicolor mum hanging basket",
+                    "price": 32.99,
+                    "unit": "each",
+                    "sales": 98
+                }
+            ]
+        },
+        {
+            "category": "mixed planters",
+            "icon": "mdi:flower-outline",
+            "items": [
+                {
+                    "name": "gold and burgundy mum patio pot",
+                    "price": 26.99,
+                    "unit": "each",
+                    "sales": 374
+                },
+                {
+                    "name": "bronze and cream mum patio pot",
+                    "price": 26.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "lavender and white mum patio pot",
+                    "price": 27.99,
+                    "unit": "each",
+                    "sales": 159
+                },
+                {
+                    "name": "orange and yellow mum patio pot",
+                    "price": 27.99,
+                    "unit": "each",
+                    "sales": 202
+                },
+                {
+                    "name": "cranberry red and gold mum porch planter",
+                    "price": 32.99,
+                    "unit": "each",
+                    "sales": 7
+                },
+                {
+                    "name": "pink and purple mum porch planter",
+                    "price": 32.99,
+                    "unit": "each",
+                    "sales": 207
+                },
+                {
+                    "name": "three-color harvest mum planter",
+                    "price": 34.99,
+                    "unit": "each",
+                    "sales": 106
+                },
+                {
+                    "name": "three-color sunset mum planter",
+                    "price": 34.99,
+                    "unit": "each",
+                    "sales": 347
+                },
+                {
+                    "name": "half-barrel mum planter with ornamental kale",
+                    "price": 49.99,
+                    "unit": "each",
+                    "sales": 163
+                },
+                {
+                    "name": "mum and fountain grass porch planter",
+                    "price": 39.99,
+                    "unit": "each",
+                    "sales": 0
+                }
+            ]
+        }
+    ],
+    "wholesale": [
+        {
+            "category": "leafy greens and herbs",
+            "icon": "mdi:leaf",
+            "items": [
+                {
+                    "name": "green leaf lettuce (12 heads)",
+                    "price": 24.0,
+                    "unit": "case",
+                    "sales": 117
+                },
+                {
+                    "name": "red leaf lettuce (12 heads)",
+                    "price": 25.0,
+                    "unit": "case",
+                    "sales": 51
+                },
+                {
+                    "name": "romaine lettuce (12 heads)",
+                    "price": 27.0,
+                    "unit": "case",
+                    "sales": 0
+                },
+                {
+                    "name": "butterhead lettuce (12 heads)",
+                    "price": 29.0,
+                    "unit": "case",
+                    "sales": 65
+                },
+                {
+                    "name": "spring mix (3 lb)",
+                    "price": 21.0,
+                    "unit": "case",
+                    "sales": 95
+                },
+                {
+                    "name": "baby spinach (3 lb)",
+                    "price": 23.0,
+                    "unit": "case",
+                    "sales": 142
+                },
+                {
+                    "name": "baby arugula (3 lb)",
+                    "price": 25.0,
+                    "unit": "case",
+                    "sales": 47
+                },
+                {
+                    "name": "lacinato kale (12 bunches)",
+                    "price": 24.0,
+                    "unit": "case",
+                    "sales": 135
+                },
+                {
+                    "name": "curly kale (12 bunches)",
+                    "price": 22.0,
+                    "unit": "case",
+                    "sales": 25
+                },
+                {
+                    "name": "rainbow swiss chard (12 bunches)",
+                    "price": 25.0,
+                    "unit": "case",
+                    "sales": 101
+                },
+                {
+                    "name": "collard greens (12 bunches)",
+                    "price": 23.0,
+                    "unit": "case",
+                    "sales": 76
+                },
+                {
+                    "name": "mustard greens (12 bunches)",
+                    "price": 23.0,
+                    "unit": "case",
+                    "sales": 72
+                },
+                {
+                    "name": "green cabbage (25 lb)",
+                    "price": 24.0,
+                    "unit": "box",
+                    "sales": 20
+                },
+                {
+                    "name": "red cabbage (25 lb)",
+                    "price": 29.0,
+                    "unit": "box",
+                    "sales": 218
+                },
+                {
+                    "name": "napa cabbage (20 lb)",
+                    "price": 26.0,
+                    "unit": "box",
+                    "sales": 15
+                },
+                {
+                    "name": "sweet basil (12 bunches)",
+                    "price": 25.0,
+                    "unit": "case",
+                    "sales": 139
+                },
+                {
+                    "name": "thai basil (12 bunches)",
+                    "price": 29.0,
+                    "unit": "case",
+                    "sales": 17
+                },
+                {
+                    "name": "cilantro (12 bunches)",
+                    "price": 18.0,
+                    "unit": "case",
+                    "sales": 74
+                },
+                {
+                    "name": "flat-leaf parsley (12 bunches)",
+                    "price": 18.0,
+                    "unit": "case",
+                    "sales": 13
+                },
+                {
+                    "name": "curly parsley (12 bunches)",
+                    "price": 17.0,
+                    "unit": "case",
+                    "sales": 203
+                },
+                {
+                    "name": "fresh dill (12 bunches)",
+                    "price": 19.0,
+                    "unit": "case",
+                    "sales": 137
+                },
+                {
+                    "name": "peppermint (12 bunches)",
+                    "price": 22.0,
+                    "unit": "case",
+                    "sales": 91
+                },
+                {
+                    "name": "rosemary (12 bunches)",
+                    "price": 24.0,
+                    "unit": "case",
+                    "sales": 66
+                },
+                {
+                    "name": "thyme (12 bunches)",
+                    "price": 24.0,
+                    "unit": "case",
+                    "sales": 89
+                }
+            ]
+        },
+        {
+            "category": "roots and alliums",
+            "icon": "mdi:carrot",
+            "items": [
+                {
+                    "name": "orange carrots (10 lb)",
+                    "price": 18.0,
+                    "unit": "box",
+                    "sales": 54
+                },
+                {
+                    "name": "orange carrots (25 lb)",
+                    "price": 37.0,
+                    "unit": "box",
+                    "sales": 60
+                },
+                {
+                    "name": "rainbow carrots (12 bunches)",
+                    "price": 30.0,
+                    "unit": "case",
+                    "sales": 99
+                },
+                {
+                    "name": "red beets (25 lb)",
+                    "price": 33.0,
+                    "unit": "box",
+                    "sales": 0
+                },
+                {
+                    "name": "red beets (12 bunches)",
+                    "price": 25.0,
+                    "unit": "case",
+                    "sales": 194
+                },
+                {
+                    "name": "golden beets (12 bunches)",
+                    "price": 32.0,
+                    "unit": "case",
+                    "sales": 12
+                },
+                {
+                    "name": "watermelon radishes (10 lb)",
+                    "price": 26.0,
+                    "unit": "box",
+                    "sales": 32
+                },
+                {
+                    "name": "red radishes (12 bunches)",
+                    "price": 22.0,
+                    "unit": "case",
+                    "sales": 120
+                },
+                {
+                    "name": "french breakfast radishes (12 bunches)",
+                    "price": 27.0,
+                    "unit": "case",
+                    "sales": 32
+                },
+                {
+                    "name": "hakurei turnips (12 bunches)",
+                    "price": 29.0,
+                    "unit": "case",
+                    "sales": 101
+                },
+                {
+                    "name": "purple top turnips (25 lb)",
+                    "price": 33.0,
+                    "unit": "box",
+                    "sales": 56
+                },
+                {
+                    "name": "parsnips (10 lb)",
+                    "price": 25.0,
+                    "unit": "box",
+                    "sales": 94
+                },
+                {
+                    "name": "celeriac (20 lb)",
+                    "price": 31.0,
+                    "unit": "box",
+                    "sales": 49
+                },
+                {
+                    "name": "red potatoes (25 lb)",
+                    "price": 32.0,
+                    "unit": "bag",
+                    "sales": 70
+                },
+                {
+                    "name": "yukon gold potatoes (50 lb)",
+                    "price": 54.0,
+                    "unit": "bag",
+                    "sales": 28
+                },
+                {
+                    "name": "purple potatoes (25 lb)",
+                    "price": 43.0,
+                    "unit": "bag",
+                    "sales": 181
+                },
+                {
+                    "name": "mixed fingerling potatoes (20 lb)",
+                    "price": 44.0,
+                    "unit": "box",
+                    "sales": 8
+                },
+                {
+                    "name": "sweet potatoes (40 lb)",
+                    "price": 55.0,
+                    "unit": "box",
+                    "sales": 30
+                },
+                {
+                    "name": "yellow onions (50 lb)",
+                    "price": 48.0,
+                    "unit": "bag",
+                    "sales": 18
+                },
+                {
+                    "name": "red onions (25 lb)",
+                    "price": 34.0,
+                    "unit": "bag",
+                    "sales": 77
+                },
+                {
+                    "name": "sweet onions (25 lb)",
+                    "price": 32.0,
+                    "unit": "bag",
+                    "sales": 27
+                },
+                {
+                    "name": "hardneck garlic (5 lb)",
+                    "price": 31.0,
+                    "unit": "box",
+                    "sales": 0
+                },
+                {
+                    "name": "garlic scapes (5 lb)",
+                    "price": 28.0,
+                    "unit": "box",
+                    "sales": 117
+                },
+                {
+                    "name": "leeks (12 bunches)",
+                    "price": 36.0,
+                    "unit": "case",
+                    "sales": 102
+                },
+                {
+                    "name": "scallions (24 bunches)",
+                    "price": 29.0,
+                    "unit": "case",
+                    "sales": 124
+                },
+                {
+                    "name": "shallots (10 lb)",
+                    "price": 28.0,
+                    "unit": "bag",
+                    "sales": 78
+                }
+            ]
+        },
+        {
+            "category": "tomatoes and peppers",
+            "icon": "mdi:package-variant-closed",
+            "items": [
+                {
+                    "name": "slicing tomatoes (20 lb)",
+                    "price": 33.0,
+                    "unit": "box",
+                    "sales": 124
+                },
+                {
+                    "name": "plum tomatoes (25 lb)",
+                    "price": 36.0,
+                    "unit": "box",
+                    "sales": 76
+                },
+                {
+                    "name": "green tomatoes (20 lb)",
+                    "price": 28.0,
+                    "unit": "box",
+                    "sales": 9
+                },
+                {
+                    "name": "mixed beefsteak tomatoes (20 lb)",
+                    "price": 41.0,
+                    "unit": "box",
+                    "sales": 0
+                },
+                {
+                    "name": "mixed heirloom tomatoes (10 lb)",
+                    "price": 34.0,
+                    "unit": "box",
+                    "sales": 79
+                },
+                {
+                    "name": "brandywine tomatoes (10 lb)",
+                    "price": 38.0,
+                    "unit": "box",
+                    "sales": 35
+                },
+                {
+                    "name": "cherokee purple tomatoes (10 lb)",
+                    "price": 38.0,
+                    "unit": "box",
+                    "sales": 70
+                },
+                {
+                    "name": "san marzano tomatoes (20 lb)",
+                    "price": 38.0,
+                    "unit": "box",
+                    "sales": 195
+                },
+                {
+                    "name": "red cherry tomatoes (12 pints)",
+                    "price": 36.0,
+                    "unit": "flat",
+                    "sales": 31
+                },
+                {
+                    "name": "sungold cherry tomatoes (12 pints)",
+                    "price": 42.0,
+                    "unit": "flat",
+                    "sales": 167
+                },
+                {
+                    "name": "mixed cherry tomatoes (12 pints)",
+                    "price": 44.0,
+                    "unit": "flat",
+                    "sales": 38
+                },
+                {
+                    "name": "green bell peppers (25 lb)",
+                    "price": 39.0,
+                    "unit": "box",
+                    "sales": 90
+                },
+                {
+                    "name": "red bell peppers (25 lb)",
+                    "price": 47.0,
+                    "unit": "box",
+                    "sales": 108
+                },
+                {
+                    "name": "mixed sweet bell peppers (25 lb)",
+                    "price": 45.0,
+                    "unit": "box",
+                    "sales": 40
+                },
+                {
+                    "name": "banana peppers (10 lb)",
+                    "price": 22.0,
+                    "unit": "box",
+                    "sales": 14
+                },
+                {
+                    "name": "jalapeño peppers (10 lb)",
+                    "price": 24.0,
+                    "unit": "box",
+                    "sales": 38
+                },
+                {
+                    "name": "poblano peppers (10 lb)",
+                    "price": 28.0,
+                    "unit": "box",
+                    "sales": 0
+                },
+                {
+                    "name": "shishito peppers (5 lb)",
+                    "price": 24.0,
+                    "unit": "box",
+                    "sales": 6
+                },
+                {
+                    "name": "serrano peppers (5 lb)",
+                    "price": 22.0,
+                    "unit": "box",
+                    "sales": 76
+                },
+                {
+                    "name": "tomatillos (10 lb)",
+                    "price": 24.0,
+                    "unit": "box",
+                    "sales": 126
+                }
+            ]
+        },
+        {
+            "category": "cucurbits and field vegetables",
+            "icon": "mdi:package-variant-closed",
+            "items": [
+                {
+                    "name": "slicing cucumbers (24 count)",
+                    "price": 29.0,
+                    "unit": "case",
+                    "sales": 27
+                },
+                {
+                    "name": "pickling cucumbers (20 lb)",
+                    "price": 31.0,
+                    "unit": "box",
+                    "sales": 6
+                },
+                {
+                    "name": "english cucumbers (12 count)",
+                    "price": 30.0,
+                    "unit": "case",
+                    "sales": 239
+                },
+                {
+                    "name": "green zucchini (20 lb)",
+                    "price": 28.0,
+                    "unit": "box",
+                    "sales": 117
+                },
+                {
+                    "name": "yellow summer squash (20 lb)",
+                    "price": 29.0,
+                    "unit": "box",
+                    "sales": 227
+                },
+                {
+                    "name": "pattypan squash (10 lb)",
+                    "price": 27.0,
+                    "unit": "box",
+                    "sales": 2
+                },
+                {
+                    "name": "butternut squash (35 lb)",
+                    "price": 49.0,
+                    "unit": "case",
+                    "sales": 0
+                },
+                {
+                    "name": "delicata squash (25 lb)",
+                    "price": 45.0,
+                    "unit": "case",
+                    "sales": 24
+                },
+                {
+                    "name": "acorn squash (35 lb)",
+                    "price": 46.0,
+                    "unit": "case",
+                    "sales": 38
+                },
+                {
+                    "name": "spaghetti squash (35 lb)",
+                    "price": 44.0,
+                    "unit": "case",
+                    "sales": 55
+                },
+                {
+                    "name": "honey nut squash (20 lb)",
+                    "price": 39.0,
+                    "unit": "case",
+                    "sales": 14
+                },
+                {
+                    "name": "globe eggplant (20 lb)",
+                    "price": 32.0,
+                    "unit": "case",
+                    "sales": 64
+                },
+                {
+                    "name": "japanese eggplant (10 lb)",
+                    "price": 27.0,
+                    "unit": "case",
+                    "sales": 17
+                },
+                {
+                    "name": "green beans (10 lb)",
+                    "price": 29.0,
+                    "unit": "box",
+                    "sales": 93
+                },
+                {
+                    "name": "wax beans (10 lb)",
+                    "price": 31.0,
+                    "unit": "box",
+                    "sales": 57
+                },
+                {
+                    "name": "sugar snap peas (5 lb)",
+                    "price": 23.0,
+                    "unit": "box",
+                    "sales": 219
+                },
+                {
+                    "name": "snow peas (5 lb)",
+                    "price": 23.0,
+                    "unit": "box",
+                    "sales": 123
+                },
+                {
+                    "name": "sweet corn (48 ears)",
+                    "price": 33.0,
+                    "unit": "case",
+                    "sales": 0
+                },
+                {
+                    "name": "broccoli crowns (20 lb)",
+                    "price": 44.0,
+                    "unit": "case",
+                    "sales": 0
+                },
+                {
+                    "name": "cauliflower (12 heads)",
+                    "price": 40.0,
+                    "unit": "case",
+                    "sales": 19
+                },
+                {
+                    "name": "brussels sprouts (10 lb)",
+                    "price": 32.0,
+                    "unit": "box",
+                    "sales": 55
+                },
+                {
+                    "name": "asparagus (11 lb)",
+                    "price": 45.0,
+                    "unit": "case",
+                    "sales": 39
+                },
+                {
+                    "name": "celery (24 bunches)",
+                    "price": 42.0,
+                    "unit": "case",
+                    "sales": 170
+                },
+                {
+                    "name": "green okra (10 lb)",
+                    "price": 28.0,
+                    "unit": "box",
+                    "sales": 75
+                }
+            ]
+        },
+        {
+            "category": "fruit and berries",
+            "icon": "mdi:food-apple-outline",
+            "items": [
+                {
+                    "name": "strawberries (8 quarts)",
+                    "price": 44.0,
+                    "unit": "flat",
+                    "sales": 99
+                },
+                {
+                    "name": "blueberries (12 pints)",
+                    "price": 49.0,
+                    "unit": "flat",
+                    "sales": 124
+                },
+                {
+                    "name": "raspberries (12 half-pints)",
+                    "price": 42.0,
+                    "unit": "flat",
+                    "sales": 35
+                },
+                {
+                    "name": "blackberries (12 half-pints)",
+                    "price": 40.0,
+                    "unit": "flat",
+                    "sales": 178
+                },
+                {
+                    "name": "red currants (12 half-pints)",
+                    "price": 48.0,
+                    "unit": "flat",
+                    "sales": 0
+                },
+                {
+                    "name": "yellow peaches (25 lb)",
+                    "price": 54.0,
+                    "unit": "box",
+                    "sales": 105
+                },
+                {
+                    "name": "white peaches (25 lb)",
+                    "price": 57.0,
+                    "unit": "box",
+                    "sales": 37
+                },
+                {
+                    "name": "nectarines (25 lb)",
+                    "price": 52.0,
+                    "unit": "box",
+                    "sales": 79
+                },
+                {
+                    "name": "bartlett pears (25 lb)",
+                    "price": 49.0,
+                    "unit": "box",
+                    "sales": 151
+                },
+                {
+                    "name": "bosc pears (25 lb)",
+                    "price": 53.0,
+                    "unit": "box",
+                    "sales": 175
+                },
+                {
+                    "name": "honeycrisp apples (40 lb)",
+                    "price": 79.0,
+                    "unit": "box",
+                    "sales": 36
+                },
+                {
+                    "name": "macoun apples (40 lb)",
+                    "price": 62.0,
+                    "unit": "box",
+                    "sales": 28
+                },
+                {
+                    "name": "mcintosh apples (40 lb)",
+                    "price": 55.0,
+                    "unit": "box",
+                    "sales": 135
+                },
+                {
+                    "name": "empire apples (40 lb)",
+                    "price": 56.0,
+                    "unit": "box",
+                    "sales": 36
+                },
+                {
+                    "name": "mixed baking apples (40 lb)",
+                    "price": 48.0,
+                    "unit": "box",
+                    "sales": 69
+                },
+                {
+                    "name": "cantaloupe (9 count)",
+                    "price": 33.0,
+                    "unit": "case",
+                    "sales": 20
+                },
+                {
+                    "name": "mini seedless watermelon (8 count)",
+                    "price": 39.0,
+                    "unit": "case",
+                    "sales": 17
+                },
+                {
+                    "name": "full-size seedless watermelon (4 count)",
+                    "price": 38.0,
+                    "unit": "case",
+                    "sales": 18
+                }
+            ]
+        },
+        {
+            "category": "seasonal bulk",
+            "icon": "mdi:package-variant-closed",
+            "items": [
+                {
+                    "name": "mini orange pumpkins (24 count)",
+                    "price": 28.0,
+                    "unit": "case",
+                    "sales": 17
+                },
+                {
+                    "name": "mixed mini pumpkins (24 count)",
+                    "price": 33.0,
+                    "unit": "case",
+                    "sales": 0
+                },
+                {
+                    "name": "sugar pie pumpkins (12 count)",
+                    "price": 38.0,
+                    "unit": "case",
+                    "sales": 7
+                },
+                {
+                    "name": "small carving pumpkins (30 count)",
+                    "price": 119.0,
+                    "unit": "bin",
+                    "sales": 129
+                },
+                {
+                    "name": "medium carving pumpkins (24 count)",
+                    "price": 139.0,
+                    "unit": "bin",
+                    "sales": 57
+                },
+                {
+                    "name": "large carving pumpkins (18 count)",
+                    "price": 159.0,
+                    "unit": "bin",
+                    "sales": 205
+                },
+                {
+                    "name": "mixed heirloom pumpkins (15 count)",
+                    "price": 135.0,
+                    "unit": "bin",
+                    "sales": 196
+                },
+                {
+                    "name": "decorative gourds (20 count)",
+                    "price": 29.0,
+                    "unit": "case",
+                    "sales": 0
+                },
+                {
+                    "name": "yellow garden mums (8 in pots, 6 count)",
+                    "price": 49.0,
+                    "unit": "tray",
+                    "sales": 90
+                },
+                {
+                    "name": "burgundy garden mums (8 in pots, 6 count)",
+                    "price": 49.0,
+                    "unit": "tray",
+                    "sales": 48
+                },
+                {
+                    "name": "assorted garden mums (10 in pots, 6 count)",
+                    "price": 75.0,
+                    "unit": "tray",
+                    "sales": 86
+                },
+                {
+                    "name": "fresh apple cider (6 half-gallons)",
+                    "price": 28.0,
+                    "unit": "case",
+                    "sales": 7
+                }
+            ]
+        }
+    ],
+    "garden_center": [
+        {
+            "category": "vegetable starts",
+            "icon": "mdi:sprout-outline",
+            "items": [
+                {
+                    "name": "brandywine tomato start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 38
+                },
+                {
+                    "name": "cherokee purple tomato start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 26
+                },
+                {
+                    "name": "early girl tomato start (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 72
+                },
+                {
+                    "name": "sungold cherry tomato start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 106
+                },
+                {
+                    "name": "sweet 100 cherry tomato start (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 258
+                },
+                {
+                    "name": "roma tomato start (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 223
+                },
+                {
+                    "name": "san marzano tomato start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 87
+                },
+                {
+                    "name": "beefsteak tomato start (1 gal)",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 18
+                },
+                {
+                    "name": "california wonder bell pepper start (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 78
+                },
+                {
+                    "name": "lunchbox sweet pepper start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 252
+                },
+                {
+                    "name": "sweet banana pepper start (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 58
+                },
+                {
+                    "name": "jalapeño pepper start (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 24
+                },
+                {
+                    "name": "poblano pepper start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 1
+                },
+                {
+                    "name": "shishito pepper start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 230
+                },
+                {
+                    "name": "marketmore cucumber starts (4 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 224
+                },
+                {
+                    "name": "pickling cucumber starts (4 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 317
+                },
+                {
+                    "name": "black beauty zucchini starts (4 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 233
+                },
+                {
+                    "name": "crookneck squash starts (4 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 376
+                },
+                {
+                    "name": "delicata squash starts (4 count)",
+                    "price": 6.49,
+                    "unit": "pack",
+                    "sales": 177
+                },
+                {
+                    "name": "butternut squash starts (4 count)",
+                    "price": 6.49,
+                    "unit": "pack",
+                    "sales": 108
+                },
+                {
+                    "name": "classic eggplant start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 183
+                },
+                {
+                    "name": "ichiban eggplant start (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 230
+                },
+                {
+                    "name": "romaine lettuce starts (6 count)",
+                    "price": 5.49,
+                    "unit": "pack",
+                    "sales": 165
+                },
+                {
+                    "name": "mixed leaf lettuce starts (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 273
+                },
+                {
+                    "name": "lacinato kale starts (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 177
+                },
+                {
+                    "name": "rainbow swiss chard starts (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 55
+                },
+                {
+                    "name": "broccoli starts (6 count)",
+                    "price": 5.49,
+                    "unit": "pack",
+                    "sales": 51
+                },
+                {
+                    "name": "red cabbage starts (6 count)",
+                    "price": 5.49,
+                    "unit": "pack",
+                    "sales": 248
+                }
+            ]
+        },
+        {
+            "category": "herb starts",
+            "icon": "mdi:sprout-outline",
+            "items": [
+                {
+                    "name": "genovese basil (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 128
+                },
+                {
+                    "name": "thai basil (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 161
+                },
+                {
+                    "name": "lemon basil (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 132
+                },
+                {
+                    "name": "purple basil (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 202
+                },
+                {
+                    "name": "cilantro (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 213
+                },
+                {
+                    "name": "flat-leaf parsley (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 60
+                },
+                {
+                    "name": "curly parsley (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 39
+                },
+                {
+                    "name": "garlic chives (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 26
+                },
+                {
+                    "name": "common chives (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 48
+                },
+                {
+                    "name": "dill (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 88
+                },
+                {
+                    "name": "greek oregano (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 3
+                },
+                {
+                    "name": "lemon thyme (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 211
+                },
+                {
+                    "name": "english thyme (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 3
+                },
+                {
+                    "name": "rosemary (1 qt)",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 259
+                },
+                {
+                    "name": "garden sage (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 178
+                },
+                {
+                    "name": "spearmint (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 152
+                },
+                {
+                    "name": "peppermint (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 87
+                },
+                {
+                    "name": "lemon balm (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 170
+                }
+            ]
+        },
+        {
+            "category": "annual flowers",
+            "icon": "mdi:sprout-outline",
+            "items": [
+                {
+                    "name": "mixed french marigolds (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 108
+                },
+                {
+                    "name": "orange marigolds (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 24
+                },
+                {
+                    "name": "white alyssum (6 count)",
+                    "price": 5.49,
+                    "unit": "pack",
+                    "sales": 5
+                },
+                {
+                    "name": "purple alyssum (6 count)",
+                    "price": 5.49,
+                    "unit": "pack",
+                    "sales": 44
+                },
+                {
+                    "name": "mixed snapdragons (6 count)",
+                    "price": 6.49,
+                    "unit": "pack",
+                    "sales": 118
+                },
+                {
+                    "name": "dwarf zinnias (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 29
+                },
+                {
+                    "name": "mixed tall zinnias (6 count)",
+                    "price": 6.49,
+                    "unit": "pack",
+                    "sales": 7
+                },
+                {
+                    "name": "blue ageratum (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 184
+                },
+                {
+                    "name": "pink double cosmos (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 196
+                },
+                {
+                    "name": "white cosmos (4 in)",
+                    "price": 4.49,
+                    "unit": "each",
+                    "sales": 95
+                },
+                {
+                    "name": "dwarf sunflower (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 167
+                },
+                {
+                    "name": "blue lobelia (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 16
+                },
+                {
+                    "name": "red geranium (1 qt)",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 260
+                },
+                {
+                    "name": "salmon geranium (1 qt)",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 171
+                },
+                {
+                    "name": "pink wax begonias (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 19
+                },
+                {
+                    "name": "red wax begonias (6 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 203
+                },
+                {
+                    "name": "white impatiens (6 count)",
+                    "price": 6.49,
+                    "unit": "pack",
+                    "sales": 255
+                },
+                {
+                    "name": "coral impatiens (6 count)",
+                    "price": 6.49,
+                    "unit": "pack",
+                    "sales": 240
+                },
+                {
+                    "name": "deep purple petunia (1 qt)",
+                    "price": 7.49,
+                    "unit": "each",
+                    "sales": 82
+                },
+                {
+                    "name": "striped pink petunia (1 qt)",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 122
+                },
+                {
+                    "name": "yellow calibrachoa (1 qt)",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 15
+                },
+                {
+                    "name": "lime coleus (1 qt)",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 157
+                },
+                {
+                    "name": "burgundy coleus (1 qt)",
+                    "price": 7.99,
+                    "unit": "each",
+                    "sales": 122
+                },
+                {
+                    "name": "silver dusty miller (4 in)",
+                    "price": 4.99,
+                    "unit": "each",
+                    "sales": 241
+                }
+            ]
+        },
+        {
+            "category": "perennials",
+            "icon": "mdi:sprout-outline",
+            "items": [
+                {
+                    "name": "purple coneflower (1 gal)",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 26
+                },
+                {
+                    "name": "white coneflower (1 gal)",
+                    "price": 15.99,
+                    "unit": "each",
+                    "sales": 88
+                },
+                {
+                    "name": "black-eyed susan (1 gal)",
+                    "price": 12.99,
+                    "unit": "each",
+                    "sales": 24
+                },
+                {
+                    "name": "blue woodland phlox (1 qt)",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 51
+                },
+                {
+                    "name": "pink creeping phlox (1 qt)",
+                    "price": 8.49,
+                    "unit": "each",
+                    "sales": 69
+                },
+                {
+                    "name": "snow-in-summer (1 qt)",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 77
+                },
+                {
+                    "name": "shasta daisy (1 gal)",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 94
+                },
+                {
+                    "name": "moonbeam coreopsis (1 gal)",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 3
+                },
+                {
+                    "name": "red bee balm (1 gal)",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 94
+                },
+                {
+                    "name": "violet perennial salvia (1 gal)",
+                    "price": 14.49,
+                    "unit": "each",
+                    "sales": 17
+                },
+                {
+                    "name": "english lavender (1 gal)",
+                    "price": 16.99,
+                    "unit": "each",
+                    "sales": 30
+                },
+                {
+                    "name": "catmint (1 gal)",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 79
+                },
+                {
+                    "name": "pink astilbe (1 gal)",
+                    "price": 16.99,
+                    "unit": "each",
+                    "sales": 91
+                },
+                {
+                    "name": "white bleeding heart (1 gal)",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 140
+                },
+                {
+                    "name": "blue hosta (1 gal)",
+                    "price": 15.99,
+                    "unit": "each",
+                    "sales": 20
+                },
+                {
+                    "name": "variegated hosta (1 gal)",
+                    "price": 16.99,
+                    "unit": "each",
+                    "sales": 43
+                },
+                {
+                    "name": "barrenwort (1 qt)",
+                    "price": 11.99,
+                    "unit": "each",
+                    "sales": 17
+                },
+                {
+                    "name": "coral bells (1 gal)",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 62
+                },
+                {
+                    "name": "autumn joy stonecrop (1 gal)",
+                    "price": 13.99,
+                    "unit": "each",
+                    "sales": 17
+                },
+                {
+                    "name": "stella de oro daylily (1 gal)",
+                    "price": 14.99,
+                    "unit": "each",
+                    "sales": 8
+                }
+            ]
+        },
+        {
+            "category": "ornamental grasses and ferns",
+            "icon": "mdi:sprout-outline",
+            "items": [
+                {
+                    "name": "little bluestem (1 gal)",
+                    "price": 16.99,
+                    "unit": "each",
+                    "sales": 42
+                },
+                {
+                    "name": "prairie dropseed (1 gal)",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 64
+                },
+                {
+                    "name": "switchgrass (1 gal)",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 86
+                },
+                {
+                    "name": "blue fescue (1 qt)",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 26
+                },
+                {
+                    "name": "tufted hairgrass (1 gal)",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 2
+                },
+                {
+                    "name": "feather reed grass (2 gal)",
+                    "price": 27.99,
+                    "unit": "each",
+                    "sales": 12
+                },
+                {
+                    "name": "christmas fern (1 gal)",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 4
+                },
+                {
+                    "name": "ostrich fern (1 gal)",
+                    "price": 17.99,
+                    "unit": "each",
+                    "sales": 12
+                },
+                {
+                    "name": "maidenhair fern (1 gal)",
+                    "price": 18.99,
+                    "unit": "each",
+                    "sales": 17
+                },
+                {
+                    "name": "lady fern (1 gal)",
+                    "price": 16.99,
+                    "unit": "each",
+                    "sales": 74
+                }
+            ]
+        },
+        {
+            "category": "hanging baskets",
+            "icon": "mdi:sprout-outline",
+            "items": [
+                {
+                    "name": "pink petunia hanging basket (10 in)",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 18
+                },
+                {
+                    "name": "purple petunia hanging basket (10 in)",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 59
+                },
+                {
+                    "name": "white petunia hanging basket (10 in)",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 95
+                },
+                {
+                    "name": "striped pink and white petunia hanging basket (12 in)",
+                    "price": 31.99,
+                    "unit": "each",
+                    "sales": 20
+                },
+                {
+                    "name": "yellow calibrachoa hanging basket (10 in)",
+                    "price": 26.99,
+                    "unit": "each",
+                    "sales": 16
+                },
+                {
+                    "name": "peach calibrachoa hanging basket (10 in)",
+                    "price": 26.99,
+                    "unit": "each",
+                    "sales": 92
+                },
+                {
+                    "name": "blue lobelia hanging basket (10 in)",
+                    "price": 24.99,
+                    "unit": "each",
+                    "sales": 64
+                },
+                {
+                    "name": "red and pink fuchsia hanging basket (12 in)",
+                    "price": 34.99,
+                    "unit": "each",
+                    "sales": 116
+                },
+                {
+                    "name": "white trailing begonia hanging basket (12 in)",
+                    "price": 32.99,
+                    "unit": "each",
+                    "sales": 161
+                },
+                {
+                    "name": "coral trailing begonia hanging basket (12 in)",
+                    "price": 32.99,
+                    "unit": "each",
+                    "sales": 120
+                },
+                {
+                    "name": "mixed sunset hanging basket (12 in)",
+                    "price": 36.99,
+                    "unit": "each",
+                    "sales": 111
+                },
+                {
+                    "name": "mixed violet and lime hanging basket (12 in)",
+                    "price": 36.99,
+                    "unit": "each",
+                    "sales": 87
+                },
+                {
+                    "name": "boston fern hanging basket (10 in)",
+                    "price": 28.99,
+                    "unit": "each",
+                    "sales": 58
+                }
+            ]
+        },
+        {
+            "category": "patio planters",
+            "icon": "mdi:sprout-outline",
+            "items": [
+                {
+                    "name": "kitchen herb patio planter (10 in)",
+                    "price": 22.99,
+                    "unit": "each",
+                    "sales": 17
+                },
+                {
+                    "name": "basil and tomato patio planter (12 in)",
+                    "price": 28.99,
+                    "unit": "each",
+                    "sales": 63
+                },
+                {
+                    "name": "red geranium porch planter (12 in)",
+                    "price": 31.99,
+                    "unit": "each",
+                    "sales": 40
+                },
+                {
+                    "name": "pink and white petunia patio planter (12 in)",
+                    "price": 32.99,
+                    "unit": "each",
+                    "sales": 20
+                },
+                {
+                    "name": "sunny annual mix patio planter (14 in)",
+                    "price": 38.99,
+                    "unit": "each",
+                    "sales": 4
+                },
+                {
+                    "name": "lavender and silver patio planter (14 in)",
+                    "price": 39.99,
+                    "unit": "each",
+                    "sales": 0
+                },
+                {
+                    "name": "coleus and fern shade planter (14 in)",
+                    "price": 39.99,
+                    "unit": "each",
+                    "sales": 92
+                },
+                {
+                    "name": "white begonia porch planter (14 in)",
+                    "price": 39.99,
+                    "unit": "each",
+                    "sales": 48
+                },
+                {
+                    "name": "purple and gold patio planter (16 in)",
+                    "price": 48.99,
+                    "unit": "each",
+                    "sales": 25
+                },
+                {
+                    "name": "red, white, and blue porch planter (16 in)",
+                    "price": 49.99,
+                    "unit": "each",
+                    "sales": 11
+                }
+            ]
+        },
+        {
+            "category": "soil and supplies",
+            "icon": "mdi:sprout-outline",
+            "items": [
+                {
+                    "name": "seed-starting mix (8 qt)",
+                    "price": 7.99,
+                    "unit": "bag",
+                    "sales": 104
+                },
+                {
+                    "name": "container potting mix (20 qt)",
+                    "price": 12.99,
+                    "unit": "bag",
+                    "sales": 175
+                },
+                {
+                    "name": "container potting mix (40 qt)",
+                    "price": 19.99,
+                    "unit": "bag",
+                    "sales": 76
+                },
+                {
+                    "name": "raised bed soil (1 cu ft)",
+                    "price": 9.99,
+                    "unit": "bag",
+                    "sales": 85
+                },
+                {
+                    "name": "compost (1 cu ft)",
+                    "price": 8.49,
+                    "unit": "bag",
+                    "sales": 125
+                },
+                {
+                    "name": "pine bark mulch (2 cu ft)",
+                    "price": 6.99,
+                    "unit": "bag",
+                    "sales": 59
+                },
+                {
+                    "name": "coconut coir brick",
+                    "price": 6.49,
+                    "unit": "each",
+                    "sales": 10
+                },
+                {
+                    "name": "biodegradable starter pots (12 count)",
+                    "price": 5.99,
+                    "unit": "pack",
+                    "sales": 148
+                },
+                {
+                    "name": "seed tray with humidity dome",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 34
+                },
+                {
+                    "name": "bamboo plant stakes (10 count)",
+                    "price": 6.99,
+                    "unit": "bundle",
+                    "sales": 112
+                },
+                {
+                    "name": "steel tomato cage (42 in)",
+                    "price": 8.99,
+                    "unit": "each",
+                    "sales": 110
+                },
+                {
+                    "name": "terracotta pot (6 in)",
+                    "price": 5.99,
+                    "unit": "each",
+                    "sales": 195
+                },
+                {
+                    "name": "terracotta pot (10 in)",
+                    "price": 12.49,
+                    "unit": "each",
+                    "sales": 34
+                }
+            ]
+        }
+    ]
+}

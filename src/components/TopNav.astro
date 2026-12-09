@@ -129,6 +129,18 @@ const {
       if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) setExpanded(false)
     })
   }
+
+  window.addEventListener("scroll", () => {
+    const header = document.querySelector('.farm-header');
+    const viewportHeight = window.innerHeight;
+    if (header) {
+      const scrollY = window.scrollY;
+      const opacity = Math.min((scrollY / viewportHeight),1);
+
+      header.style.setProperty('--fade-color', `rgba(0,0,0,${opacity})`);
+      header.style.setProperty('--background-color', `rgba(0,0,0,${0.25+(opacity*0.25)})`);
+    }
+  })
 </script>
 
 <style>
@@ -140,6 +152,8 @@ const {
     z-index: 20;
     color: #ffffff;
     font-family: system-ui, sans-serif;
+
+    box-shadow: 0 0 10px var(--fade-color, rgba(0,0,0,0));
   }
   .farm-header::before {
     content: '';
@@ -147,9 +161,9 @@ const {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: rgba(0,0,0,0.3);
+    background: var(--background-color, rgba(0,0,0,0.25));
     backdrop-filter: blur(5px);
-    mask-image: linear-gradient(rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(rgba(0,0,0,1) 50%, var(--fade-color, rgba(0,0,0,0)) 100%);
   }
   nav {
     position: relative;
