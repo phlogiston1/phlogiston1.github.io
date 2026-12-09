@@ -86,9 +86,9 @@ const sample = names.slice(0, 12);
 
   .marquee-viewport {
     flex: 1;
-    max-block-size: 1.2rem;
     min-inline-size: 0;
-    container-type: inline-size;
+    overflow: hidden;
+    pointer-events: none;
   }
 
   .marquee-group {
@@ -123,23 +123,18 @@ const sample = names.slice(0, 12);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-animated] .marquee-viewport {
-      overflow: hidden;
-      mask-image: linear-gradient(to right, transparent, black 0.65rem, black calc(100% - 0.65rem), transparent);
-    }
-
     [data-animated] .marquee-track {
       display: flex;
-      inline-size: max-content;
+      width: max-content;
+      min-width: 200%;
       animation: scroll-products 34s linear infinite;
     }
 
     [data-animated] .marquee-group {
       display: flex;
-      flex: none;
+      flex: 1 0 auto;
       flex-wrap: nowrap;
       justify-content: space-between;
-      min-inline-size: 100cqi;
       padding-inline: 0.7rem;
       white-space: nowrap;
     }
