@@ -8,6 +8,8 @@
 2. Run `npm run images:sync` to preview the changes locally. The script regenerates the WebP files and slideshow URLs and removes unused generated copies.
 3. Commit the changes in `source_images/` and push them to `main`. GitHub Pages runs the importer before building and deploying.
 
+To set a section background, include `background` in the source filename (for example, `winter-background.jpg`). The importer uses the first that converts in filename order and leaves these files out of the slideshow. Removing that source photo clears the imported background.
+
 Emptying a source folder removes its generated slideshow. If a folder contains photos and none can be converted, the importer keeps available fallback images locally and stops the GitHub Pages build.
 
 ## Fonts:

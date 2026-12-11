@@ -33,7 +33,7 @@ content:
         fields:
           - name: id
             label: Section ID
-            description: "Use a unique ID that matches the folder in Section photo originals. Keep existing IDs to preserve links."
+            description: "Use a unique ID. For images to show up, this must match the folder in 'Section photo originals'."
             type: string
             required: true
             pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
@@ -51,7 +51,7 @@ content:
             hidden: true
           - name: seasons
             label: Seasons
-            description: "Enter repeating dates as month and day, for example 05-15. Leave this list empty for a year-round section."
+            description: "The times of year when this section should be displayed more prominently. Write dates as in the format: mm-dd, e.g. 08-16"
             type: object
             list:
               collapsible:
@@ -66,7 +66,7 @@ content:
                 component: season-date
           - name: priority
             label: Display priority
-            description: "Lower numbers appear first among sections with the same in-season status."
+            description: "Lower priorities appear first among sections with the same in-season status."
             type: number
             required: true
           - name: hideOutOfSeason
@@ -85,7 +85,106 @@ content:
             collapsed: true
             summary: "Homepage position {index}"
 
+  - name: farm-information
+    label: Farm information
+    type: file
+    path: src/data/general.json
+    format: json
+    operations: false
+    fields:
+      - { name: name, label: Farm name, type: string, required: true }
+      - name: hours
+        label: Displayed farm store hours
+        description: "This changes the hours label. The open/closed badge follows the daily schedule in the site code."
+        type: string
+        required: true
+      - { name: address_line_1, label: Street address, type: string, required: true }
+      - { name: address_line_2, label: "City, state and ZIP", type: string, required: true }
+      - { name: google_maps_url, component: google-maps-link }
+      - { name: google_maps_iframe, component: google-maps-embed }
+      - { name: apple_maps_url, component: apple-maps-link }
+      - { name: email, label: General email, type: string, required: true }
+      - name: phone
+        label: Phone
+        description: "Include the country code for the click-to-call link, for example +12025550123."
+        type: string
+        required: true
+      - { name: wholesale_email, label: Wholesale email, type: string }
+      - { name: CSA_email, label: CSA email, type: string }
+      - name: socials
+        label: Social links
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{handle}"
+        fields:
+          - name: icon
+            label: Platform
+            type: select
+            required: true
+            options:
+              values:
+                - { value: "mdi:facebook", label: Facebook }
+                - { value: "mdi:instagram", label: Instagram }
+                - { value: "akar-icons:tiktok-fill", label: TikTok }
+                - { value: "mdi:youtube", label: YouTube }
+          - { name: url, label: Profile URL, type: string, required: true }
+          - { name: handle, label: Display name or handle, type: string, required: true }
+      - name: homepage_exerpts
+        label: Rotating homepage phrases
+        type: string
+        list: true
+      - name: CSA_info
+        label: CSA details
+        type: object
+        fields:
+          - { name: display_items, label: Featured produce, type: string, list: true }
+          - name: num_members
+            label: Number of members
+            type: number
+            options:
+              min: 0
+          - { name: full_share_cost, label: Full share cost, type: string }
+          - { name: full_share_value, label: Full share value, type: string }
+          - { name: full_share_savings, label: Full share savings, type: string }
+          - { name: part_share_cost, label: Partial share cost, type: string }
+          - { name: part_share_value, label: Partial share value, type: string }
+          - { name: part_share_savings, label: Partial share savings, type: string }
+
+  - name: farmers-markets
+    label: Farmers markets
+    type: file
+    path: src/data/markets.json
+    format: json
+    operations: false
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+    fields:
+      - { name: name, label: Market name, type: string, required: true }
+      - { name: time, label: Day and hours, type: string, required: true }
+      - { name: location, label: Address or location, type: string, required: true }
+      - { name: website, label: Website, type: string }
+      - { name: google_maps_url, component: google-maps-link }
+      - { name: google_maps_iframe, component: google-maps-embed }
+      - { name: apple_maps_url, component: apple-maps-link }
+
 components:
+  google-maps-link:
+    label: Google Maps link
+    type: string
+
+  google-maps-embed:
+    label: Google Maps embed URL
+    description: "Paste the URL from the embed code's src attribute."
+    type: string
+
+  apple-maps-link:
+    label: Apple Maps link
+    type: string
+
   season-date:
     type: string
     required: true

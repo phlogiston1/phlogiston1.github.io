@@ -111,10 +111,6 @@
                 "/media/christmas-trees/9-e670c332d88a.webp"
             ],
 
-            "format": {
-                "background_image_url": "/media/trees_bkg.jpeg"
-            },
-
             "seasons": [{
                 "start": "11-25",
                 "end": "12-24"

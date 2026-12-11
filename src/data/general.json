@@ -1,0 +1,53 @@
+{
+    "name": "Gresczyk Farms",
+    "hours": "9AM-6PM",
+    "address_line_1": "860 Litchfield Turnpike",
+    "address_line_2": "New Hartford, CT 06057",
+    "google_maps_url": "https://maps.app.goo.gl/adPFmty6pzdcPm3F6",
+    "google_maps_iframe": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2972.958086126774!2d-73.00869052319858!3d41.829200668472886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e7a150e50fd6f1%3A0xe37bc5b357ecbdb5!2sGresczyk%20Farms!5e0!3m2!1sen!2sus!4v1796690420565!5m2!1sen!2sus",
+    "apple_maps_url": "",
+    "email": "gresczykfarms@gmail.com",
+    "phone": "+18604823925",
+    "wholesale_email": "gresczykfarms@gmail.com",
+    "CSA_email": "gresczykfarms@gmail.com",
+    "socials": [
+        {
+            "icon": "mdi:facebook",
+            "url": "https://www.facebook.com/Gresczyk/",
+            "handle": "Gresczyk Farms"
+        },
+        {
+            "icon": "mdi:instagram",
+            "url": "https://www.instagram.com/gresczykfarmsct/",
+            "handle": "@gresczykfarmsct"
+        },
+        {
+            "icon": "akar-icons:tiktok-fill",
+            "url": "https://www.tiktok.com/@gresczykfarm",
+            "handle": "@gresczykfarm"
+        }
+    ],
+    "homepage_exerpts": [
+        "Over 100 Acres",
+        "Family Owned and Operated",
+        "Farming Since 1979",
+        "600 Laying Chickens",
+        "Nine Greenhouses",
+        "Rooted in New Hartford",
+        "Three Farmers' Markets",
+        "Eggs From Our Own Hens",
+        "A Farm Store for All Seasons",
+        "Hundreds of Plant Varieties",
+        "Christmas Trees, Pumpkins, and Mums"
+    ],
+    "CSA_info": {
+        "display_items": ["squash", "broccoli", "peppers"],
+        "num_members": 100,
+        "full_share_cost": "$000",
+        "full_share_value": "$000",
+        "full_share_savings": "00%",
+        "part_share_cost": "$000",
+        "part_share_value": "$000",
+        "part_share_savings": "00%"
+    }
+}

@@ -22,6 +22,10 @@ function fingerprint(contents) {
   return createHash("sha256").update(contents).digest("hex").slice(0, 12);
 }
 
+function isBackgroundName(name) {
+  return name.toLowerCase().includes("background");
+}
+
 async function readIfPresent(path) {
   try {
     return await readFile(path);
@@ -50,11 +54,23 @@ async function optimizeFolder(id) {
   files.sort((a, b) => fileOrder.compare(a.name, b.name) || a.name.localeCompare(b.name, "en"));
 
   const urls = new Set();
+  let background;
+  let hasBackgroundInput = false;
+  let hasSlideshowInput = false;
   const inputs = files.filter((file) => !file.name.startsWith("."));
   for (const file of inputs) {
     const extension = extname(file.name);
+    const sourceName = basename(file.name, extension);
+    const isBackground = isBackgroundName(sourceName);
+    if (isBackground) hasBackgroundInput = true;
+    else hasSlideshowInput = true;
+
     if (!file.isFile() || !formats.has(extension.toLowerCase())) {
       console.warn(`Skipping unsupported input ${id}/${file.name}`);
+      continue;
+    }
+    if (isBackground && background) {
+      console.warn(`Skipping extra background ${id}/${file.name}. Using ${background.source}.`);
       continue;
     }
 
@@ -70,7 +86,7 @@ async function optimizeFolder(id) {
       continue;
     }
 
-    const stem = basename(file.name, extension).toLowerCase()
+    const stem = sourceName.toLowerCase()
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "image";
     // Fingerprint the output to distinguish similar names and bust browser caches.
     const name = `${stem}-${fingerprint(image)}.webp`;
@@ -78,10 +94,17 @@ async function optimizeFolder(id) {
     await mkdir(output, { recursive: true });
     const existing = await readIfPresent(destination);
     if (!existing?.equals(image)) await writeAtomically(destination, image);
-    urls.add(`/media/${id}/${name}`);
+    const url = `/media/${id}/${name}`;
+    if (isBackground) background = { url, source: file.name };
+    else urls.add(url);
   }
-  // A folder with unreadable inputs is different from an intentionally empty folder.
-  return inputs.length > 0 && urls.size === 0 ? null : [...urls];
+  return {
+    urls: [...urls],
+    background,
+    slideshowFailed: hasSlideshowInput && urls.size === 0,
+    backgroundFailed: hasBackgroundInput && !background,
+    failed: inputs.length > 0 && urls.size === 0 && !background,
+  };
 }
 
 function parseUrl(value) {
@@ -168,12 +191,13 @@ async function syncImages() {
       console.warn(`Skipping source folder ${folder.name}. Use a lowercase section ID with hyphens.`);
       continue;
     }
-    const urls = await optimizeFolder(folder.name);
-    optimized.set(folder.name, urls);
-    if (urls === null && sectionIds.has(folder.name) && process.env.GITHUB_ACTIONS === "true") {
+    const images = await optimizeFolder(folder.name);
+    optimized.set(folder.name, images);
+    if (images.failed && sectionIds.has(folder.name) && process.env.GITHUB_ACTIONS === "true") {
       throw new Error(`No photos in source_images/${folder.name}/ could be converted.`);
     }
-    const message = `${folder.name}: ${urls?.length ?? 0} optimized images`;
+    const message = `${folder.name}: ${images.urls.length} slideshow images`
+      + (images.background ? `, background ${images.background.source}` : "");
     if (sectionIds.has(folder.name)) console.log(message);
     else console.warn(`${message}. No matching entry in sections.json.`);
   }
@@ -185,28 +209,49 @@ async function syncImages() {
     if (path) keep.add(path);
   };
   for (const format of sectionFormats) keepUrl(format?.background_image_url);
-  for (const urls of optimized.values()) urls?.forEach(keepUrl);
+  for (const images of optimized.values()) {
+    images.urls.forEach(keepUrl);
+    keepUrl(images.background?.url);
+  }
 
+  const formattingOptions = { insertSpaces: true, tabSize: 4 };
   let updated = original;
   for (const [index, section] of sections.entries()) {
     const previous = section.image_urls ?? [];
-    let urls = optimized.get(section.id);
+    const images = optimized.get(section.id);
+    const importedBackground = images?.background?.url;
+    const output = join(mediaRoot, section.id);
+    let urls = images?.urls;
     if (!urls?.length) {
-      const output = join(mediaRoot, section.id);
-      const fallbacks = urls === null ? previous : previous.filter((value) => {
+      const fallbacks = images?.slideshowFailed || images?.failed ? previous : previous.filter((value) => {
         const path = publicImagePath(parseUrl(value));
         return !generated.has(path) || dirname(path) !== output;
       });
       const usable = await Promise.all(fallbacks.map(isUsableUrl));
-      urls = fallbacks.filter((_, index) => usable[index]);
+      urls = fallbacks.filter((url, index) => usable[index] && url !== importedBackground);
       console.warn(`${section.id}: no usable source photos. Kept ${urls.length} fallback image URLs.`);
     }
     urls.forEach(keepUrl);
-    keepUrl(section.format?.background_image_url);
-    if (section.image_urls !== undefined && JSON.stringify(urls) === JSON.stringify(previous)) continue;
-    updated = applyEdits(updated, modify(updated, ["sections", index, "image_urls"], urls, {
-      formattingOptions: { insertSpaces: true, tabSize: 4 },
-    }));
+    if (section.image_urls === undefined || JSON.stringify(urls) !== JSON.stringify(previous)) {
+      updated = applyEdits(updated, modify(updated, ["sections", index, "image_urls"], urls, { formattingOptions }));
+    }
+
+    const previousBackground = section.format?.background_image_url;
+    const path = publicImagePath(parseUrl(previousBackground));
+    const managedBackground = path && dirname(path) === output
+      && generatedName.test(basename(path)) && isBackgroundName(basename(path));
+    let background = importedBackground ?? previousBackground;
+    if (managedBackground && !importedBackground && !images?.backgroundFailed && !images?.failed) {
+      background = undefined;
+    }
+    if (background !== previousBackground) {
+      const formatPath = ["sections", index, "format"];
+      const edits = section.format == null
+        ? modify(updated, formatPath, { background_image_url: background }, { formattingOptions })
+        : modify(updated, [...formatPath, "background_image_url"], background, { formattingOptions });
+      updated = applyEdits(updated, edits);
+    }
+    keepUrl(background);
   }
 
   if (updated !== original) await writeAtomically(sectionsPath, updated, original);
@@ -214,7 +259,7 @@ async function syncImages() {
   // Publish all replacement files and URLs before removing any old output.
   for (const path of generated) {
     const id = basename(dirname(path));
-    if (keep.has(path) || optimized.get(id) === null) continue;
+    if (keep.has(path) || optimized.get(id)?.failed) continue;
     await rm(path, { force: true });
     console.log(`Removed old photo ${id}/${basename(path)}`);
   }

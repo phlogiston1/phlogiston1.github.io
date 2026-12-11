@@ -63,7 +63,15 @@ import "../styles/global.css";
       ".hero-video"
     ).forEach((video) => {
       const hero = video.closest(".hero");
-      const showSharpPoster = () => hero?.classList.add("poster-fallback");
+      const releaseSlideshows = () => {
+        if (video.hasAttribute("data-hero-video-ready")) return;
+        video.setAttribute("data-hero-video-ready", "");
+        video.dispatchEvent(new Event("hero-video-ready"));
+      };
+      const showSharpPoster = () => {
+        hero?.classList.add("poster-fallback");
+        releaseSlideshows();
+      };
 
       // Respect accessibility preferences.
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -100,8 +108,10 @@ import "../styles/global.css";
       video.muted = true;
       const posterTimer = window.setTimeout(showSharpPoster, 5_000);
 
+      video.addEventListener("loadeddata", releaseSlideshows, { once: true });
       video.addEventListener("playing", () => {
         window.clearTimeout(posterTimer);
+        releaseSlideshows();
         video.classList.add("loaded");
         hero?.classList.remove("poster-fallback");
 

@@ -11,10 +11,20 @@ import NiceButton from "./NiceButton.astro";
         <div class="market-container">
             <h1>{market.name}</h1>
             <div class="time">{market.time}</div>
-            <DirectionsButton location={market.location} location_name={market.name} apple_maps_url="" google_maps_url="" google_maps_iframe="" icon_size="1.3rem"/>
-            {/* <a class="link" href={market.website}>Learn More</a> */}
-            <div style="height:1rem"></div>
-            <NiceButton href={market.website} text="Learn More" color="var(--color-feature-accent)"/>
+            <DirectionsButton
+                location={market.location}
+                location_name={market.name}
+                apple_maps_url={market.apple_maps_url ?? ""}
+                google_maps_url={market.google_maps_url ?? ""}
+                google_maps_iframe={market.google_maps_iframe ?? ""}
+                icon_size="1.3rem"
+            />
+            {market.website && (
+                <>
+                    <div style="height:1rem"></div>
+                    <NiceButton href={market.website} text="Learn More" color="var(--color-feature-accent)"/>
+                </>
+            )}
         </div>
     ))}
 </div>

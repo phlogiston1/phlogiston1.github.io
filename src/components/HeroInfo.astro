@@ -10,80 +10,70 @@ import general from "../data/general.json"
 ---
 
 <div class="container">
-    <Image class="hero-logo" src={Logo} alt="Gresczyk Farms" />
-    <h1 class="hero-text">Gresczyk Farms</h1>
+    <Image class="hero-logo" src={Logo} alt={general.name} />
+    <h1 class="hero-text">{general.name}</h1>
     <ul class="info">
         <li class="hero-hours" tabindex="0">
             <Icon class="icon" name="basil:clock-outline" aria-hidden="true" />
             <span class="hours-labels">
-                <span class="hours-time">9AM-6PM</span>
+                <span class="hours-time">{general.hours}</span>
                 <span class="hours-status" data-farm-status></span>
             </span>
         </li>
         <!-- <li><Icon class="icon" name="basil:location-outline" />New Hartford, CT</li> -->
         <li>
-            <DirectionsButton 
-                location='New Hartford' 
-                location_name='Gresczyk Farms' 
-                apple_maps_url="", 
-                google_maps_url="https://maps.app.goo.gl/adPFmty6pzdcPm3F6", 
-                google_maps_iframe="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2972.958086126774!2d-73.00869052319858!3d41.829200668472886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e7a150e50fd6f1%3A0xe37bc5b357ecbdb5!2sGresczyk%20Farms!5e0!3m2!1sen!2sus!4v1796690420565!5m2!1sen!2sus"/>
+            <DirectionsButton
+                location={general.address_line_2}
+                location_name={general.name}
+                apple_maps_url={general.apple_maps_url ?? ""}
+                google_maps_url={general.google_maps_url ?? ""}
+                google_maps_iframe={general.google_maps_iframe ?? ""}/>
         </li>
     </ul>
-    <h2 class="hero-typewriter"></h2>
+    <h2 class="hero-typewriter" data-exerpts={JSON.stringify(general.homepage_exerpts)}></h2>
 </div>
 
 <script>
-var excerpts = [
-    "Over 100 Acres",
-    "Family Owned and Operated",
-    "Farming Since 1979",
-    "600 Laying Chickens",
-    "Nine Greenhouses",
-    "Rooted in New Hartford",
-    "Three Farmers' Markets",
-    "Eggs From Our Own Hens",
-    "A Farm Store for All Seasons",
-    "Hundreds of Plant Varieties",
-    "Christmas Trees, Pumpkins, and Mums"
-];
 
 let i = 0;
 let j = 0;
 let deleting = false;
 
+const typewriter = document.querySelector<HTMLElement>(".hero-typewriter");
+const excerpts: string[] = JSON.parse(typewriter?.dataset.exerpts || "[]");
 
-async function periodicTask() {
-    let nextDelay = Math.floor(Math.random() * (200 - 50 + 1)) + 50
-  try {
-    await new Promise(resolve => {
-        const typewriter = document.querySelector(".hero-typewriter");
-        if(typewriter) typewriter.innerHTML = excerpts[j].slice(0,i) + "|";
-        if(i >= excerpts[j].length) {
-            deleting = true;
-            nextDelay = 1200;
-        }
-        if (deleting) i--;
+if(typewriter && excerpts.length){
+    async function periodicTask() {
+        let nextDelay = Math.floor(Math.random() * (200 - 50 + 1)) + 50
+    try {
+        await new Promise(resolve => {
+            typewriter.textContent = excerpts[j].slice(0,i) + "|";
+            if(i >= excerpts[j].length) {
+                deleting = true;
+                nextDelay = 1200;
+            }
+            if (deleting) i--;
 
-        if (i < 0) {
-            deleting = false;
-            j++;
-            if (j >= excerpts.length) j = 0;
-            nextDelay = 100;
-        }
-        if (!deleting) i++;
-        if (deleting) nextDelay /= 2;
-        resolve(null);
-    });
-  } catch (error) {
-  } finally {
-    // Schedule the next run only after this one completes
-    // 5000ms = 5 seconds delay between the end of one and start of the next
-    setTimeout(periodicTask, nextDelay); 
-  }
+            if (i < 0) {
+                deleting = false;
+                j++;
+                if (j >= excerpts.length) j = 0;
+                nextDelay = 100;
+            }
+            if (!deleting) i++;
+            if (deleting) nextDelay /= 2;
+            resolve(null);
+        });
+    } catch (error) {
+    } finally {
+        // Schedule the next run only after this one completes
+        // 5000ms = 5 seconds delay between the end of one and start of the next
+        setTimeout(periodicTask, nextDelay);
+    }
+    }
+
+    periodicTask();
 }
-
-periodicTask();
 
 const farmStatusLabels = document.querySelectorAll("[data-farm-status]");
 if (farmStatusLabels.length) {
