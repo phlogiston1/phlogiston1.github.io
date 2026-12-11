@@ -1,0 +1,181 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"img">, "src"> {
+  src?: HTMLAttributes<"img">["src"] | readonly string[];
+  /** Time between slides, in milliseconds. */
+  delay?: number;
+}
+
+const { src, delay = 5000, ...imageAttributes } = Astro.props;
+const sources = typeof src === "string" || src == null ? [src] : src;
+const slideshow = sources.length > 1;
+---
+
+<img
+  {...imageAttributes}
+  src={sources[0]}
+  data-multi-img-sources={slideshow ? JSON.stringify(sources) : undefined}
+  data-multi-img-delay={slideshow ? delay : undefined}
+/>
+
+<script>
+  function sizeFrameFromImage(image: HTMLImageElement) {
+    const { naturalWidth, naturalHeight } = image;
+    if (!naturalWidth || !naturalHeight) return false;
+
+    const style = getComputedStyle(image);
+    const width = parseFloat(style.width);
+    const height = parseFloat(style.height);
+    const ratio = width > 0 && height > 0 ? width / height : naturalWidth / naturalHeight;
+
+    // Keep responsive CSS sizing and use the first slide for intrinsic sizing.
+    image.style.contain = "size";
+    image.style.containIntrinsicSize = `${naturalWidth}px ${naturalHeight}px`;
+    image.style.aspectRatio = String(ratio);
+
+    return true;
+  }
+
+  async function prepareOutgoingImage(image: HTMLImageElement) {
+    if (!image.naturalWidth) return;
+
+    const outgoing = new Image();
+    outgoing.crossOrigin = image.crossOrigin;
+    outgoing.referrerPolicy = image.referrerPolicy;
+    outgoing.alt = "";
+    outgoing.setAttribute("aria-hidden", "true");
+    outgoing.src = image.currentSrc;
+
+    try {
+      await outgoing.decode();
+    } catch {
+      return;
+    }
+
+    // Position the temporary layer beside the real image without wrapping it.
+    const style = getComputedStyle(image);
+    outgoing.style.cssText = `
+      all: initial;
+      display: block;
+      overflow: clip;
+      overflow-clip-margin: content-box;
+      pointer-events: none;
+    `;
+    outgoing.style.position = style.position === "fixed" ? "fixed" : "absolute";
+    outgoing.style.left = `${image.offsetLeft}px`;
+    outgoing.style.top = `${image.offsetTop}px`;
+
+    for (const property of [
+      "box-sizing", "width", "height", "padding", "border-radius",
+      "border-top", "border-right", "border-bottom", "border-left",
+      "object-fit", "object-position", "image-rendering", "filter", "clip-path",
+      "transform", "transform-origin", "translate", "rotate", "scale",
+      "visibility", "opacity", "z-index",
+    ]) {
+      outgoing.style.setProperty(property, style.getPropertyValue(property));
+    }
+
+    return outgoing;
+  }
+
+  async function playSlideshow(image: HTMLImageElement) {
+    const { multiImgSources, multiImgDelay } = image.dataset;
+    if (!multiImgSources) return;
+
+    const sources: string[] = JSON.parse(multiImgSources);
+    const requestedDelay = Number(multiImgDelay);
+    const delay = Number.isFinite(requestedDelay) && requestedDelay > 0
+      ? Math.min(requestedDelay, 2_147_483_647)
+      : 5000;
+
+    // A lazy first slide can still be pending after the window load event.
+    if (!image.complete) {
+      await new Promise<void>((resolve) => {
+        const listeners = new AbortController();
+        const settle = () => {
+          listeners.abort();
+          resolve();
+        };
+        image.addEventListener("load", settle, { signal: listeners.signal });
+        image.addEventListener("error", settle, { signal: listeners.signal });
+      });
+    }
+    if (!image.isConnected) return;
+
+    let frameSized = sizeFrameFromImage(image);
+    const firstObjectFit = image.style.objectFit;
+    const firstSrcset = image.getAttribute("srcset");
+    const slides = sources.map((src, index) => {
+      if (index === 0) return Promise.resolve(image.naturalWidth > 0);
+
+      const preload = new Image();
+      preload.crossOrigin = image.crossOrigin;
+      preload.referrerPolicy = image.referrerPolicy;
+      preload.fetchPriority = "low";
+      preload.src = src;
+      return preload.decode().then(() => true, () => false);
+    });
+
+    const fadeDuration = Math.min(700, delay / 2);
+    let currentIndex = 0;
+    let nextTransition = performance.now() + delay;
+    nextTransition += (Math.random() - 0.5) * 1000;
+    while (image.isConnected) {
+      await new Promise<void>((resolve) => {
+        window.setTimeout(resolve, Math.max(0, Math.ceil(nextTransition - performance.now())));
+      });
+
+      let nextIndex = (currentIndex + 1) % sources.length;
+      while (nextIndex !== currentIndex && !(await slides[nextIndex])) {
+        nextIndex = (nextIndex + 1) % sources.length;
+      }
+      if (!image.isConnected || nextIndex === currentIndex) return;
+
+      const outgoing = await prepareOutgoingImage(image);
+      if (!image.isConnected) return;
+      if (outgoing) image.after(outgoing);
+
+      if (firstSrcset !== null) {
+        if (nextIndex === 0) image.srcset = firstSrcset;
+        else image.removeAttribute("srcset");
+      }
+      image.style.objectFit = nextIndex === 0 ? firstObjectFit : "cover";
+      image.src = sources[nextIndex];
+      currentIndex = nextIndex;
+      nextTransition = performance.now() + delay;
+      nextTransition += (Math.random() - 0.5) * 1000;
+
+
+      if (outgoing || !frameSized) {
+        try {
+          await image.decode();
+          if (!frameSized) frameSized = sizeFrameFromImage(image);
+          // The old slide stays on top until the new slide is ready to show.
+          await outgoing?.animate(
+            { opacity: [Number(outgoing.style.opacity), 0] },
+            { duration: fadeDuration, easing: "ease-in-out", fill: "forwards" },
+          ).finished;
+        } catch {
+          // A source change or canceled animation can interrupt the fade.
+        } finally {
+          outgoing?.remove();
+        }
+      }
+    }
+  }
+
+  function startSlideshows() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    document
+      .querySelectorAll<HTMLImageElement>("img[data-multi-img-sources]")
+      .forEach((image) => void playSlideshow(image));
+  }
+
+  if (document.readyState === "complete") {
+    startSlideshows();
+  } else {
+    window.addEventListener("load", startSlideshows, { once: true });
+  }
+</script>

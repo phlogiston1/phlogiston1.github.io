@@ -14,7 +14,7 @@ interface Format {
 interface Props {
   id?: string;
   title?: string;
-  image_url?: string | null;
+  image_urls?: readonly string[];
   format?: Format;
   show_in_season?: boolean
   show_near_season?: boolean
@@ -22,11 +22,13 @@ interface Props {
 
 import "../styles/global.css";
 import "@fontsource-variable/bricolage-grotesque";
+import MultiImg from "../components/MultiImg.astro";
 import SlantDivider from "../components/SlantDivider.astro";
 
 type DividerVariant = ComponentProps<typeof SlantDivider>["variant"];
 
 const format = Astro.props.format || {};
+const { image_urls = [] } = Astro.props;
 
 const inset_image = format.divider || format.inset || format.bottom_divider;
 
@@ -48,11 +50,11 @@ const section_content_style = format.background_image_url ? `background-color: r
     {Astro.props.show_in_season && <div class="season-marker">In Season!</div>}
     {Astro.props.show_near_season && <div class="near-marker">Starting Soon!</div>}
     <div class:list={["section-content", { "section-content-reversed": format.reverse_direction }]} style={section_content_style}>
-      {Astro.props.image_url && (inset_image ? (
-        <img src={Astro.props.image_url} class="inset_image" alt=""/>
+      {image_urls.length > 0 && (inset_image ? (
+        <MultiImg src={image_urls} class="inset_image" alt="" />
       ) : (
         <div class="full-image-frame">
-          <img src={Astro.props.image_url} class="full_image" alt="" />
+          <MultiImg src={image_urls} class="full_image" alt="" />
         </div>
       ))}
       <div class="section-text">
@@ -168,8 +170,9 @@ const section_content_style = format.background_image_url ? `background-color: r
 
   .section h1 {
     font-size: 2rem;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+    /* text-decoration: underline;
+    text-underline-offset: 0.25em; */
+    border-bottom: 2px solid rgba(255,255,255,0.25);
     margin-block: 1rem;
     font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
   }
@@ -184,12 +187,19 @@ const section_content_style = format.background_image_url ? `background-color: r
     padding: 3rem;
   }
 
+  .section:not(.reversed) .section-text ={
+        padding-left: 0rem;
+  }
+
+  .section.reversed .section-text{
+        padding-right: 0rem;
+  }
+
   .inset_image{
     height:min-content;
     width:25vw;
     border-radius: 10px;
-    margin-top:2rem;
-    margin-bottom:2rem;
+    margin:2rem;
   }
 
   @media (max-width: 768px) {
@@ -201,19 +211,19 @@ const section_content_style = format.background_image_url ? `background-color: r
 
   @media (min-width: 768px) {
     .section.reversed .inset_image {
-      margin-right: 2rem;
+      /* margin-right: 1.5rem; */
     }
 
     .section:not(.reversed) .inset_image {
       /* margin-left: 0; */
-      margin-left: 2rem;
+      /* margin-left: 1.5rem; */
     }
 
     .section:not(.inset).reversed .inset_image {
-      margin-right: 6rem;
+      margin-right: 8rem;
     }
     .section:not(.inset):not(.reversed) .inset_image {
-      margin-left: 6rem;
+      margin-left: 8rem;
     }
   }
 

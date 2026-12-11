@@ -31,8 +31,8 @@ const calendar = new Intl.DateTimeFormat("en-US", {
 const { year, month, day } = Object.fromEntries(
   calendar.formatToParts(new Date()).map(({ type, value }) => [type, Number(value)]),
 );
-// const today = Date.UTC(year, month - 1, day);
-const today = Date.UTC(2026,8,1);
+const today = Date.UTC(year, month - 1, day);
+// const today = Date.UTC(2026,8,1);
 const tenDays = 10 * 24 * 60 * 60 * 1000;
 
 function dateInYear(monthDay: string, year: number) {
@@ -118,7 +118,7 @@ const sections_sorted = sections.sections
       <Section
         id={section.id}
         title={section.title}
-        image_url={section.image_url}
+        image_urls={section.image_urls}
         format={formats[index]}
         show_in_season={inSeason}
         show_near_season={nearSeason}
@@ -127,7 +127,6 @@ const sections_sorted = sections.sections
         {section.id == "farmers-markets" && <MarketDetails />}
         {section.id == "farm-store" && (
           <>
-            <ProductMarquee section="farm_store" />
             <div style="display:block;margin-top:1rem;">
               <OverlayButton text="Products"><ProductList section="farm_store" /></OverlayButton>
             </div>

@@ -80,4 +80,21 @@ Footer:
 
 ordering strategy:
 
-sections.json: contains each section, date range, and 
+`src/data/sections.json` stores each section's date ranges and its `image_urls` array. List images in slideshow order, or use `[]` for a section without a slideshow image.
+
+
+# TODO:
+- Fix (delete) marquee
+- Better / more consistent formatting for sections
+- Better sections on mobile
+- Figure out facebook embed?
+- Better formatting of hours/location on mobile
+- CSA graphic
+  - Horizontal list of items included
+  - num community members served
+  - full share cost / value / savings
+  - partial share cost / value / savings
+- Photo slideshows
+- Fill in directions links to farmers markets
+- Make directions buttons secondary color
+- add easter egg hunt section

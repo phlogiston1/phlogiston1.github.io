@@ -5,7 +5,17 @@
             "title": "Farm Store",
             "content": "Our New Hartford farm store is open year-round. Stop in for eggs from our hens, vegetables from our fields, and fruit as it comes into season. We also stock food from around Connecticut, so you can pick up cheese and a loaf of bread for lunch, pierogies for an easy supper, or a pie to take along when someone else is cooking.",
 
-            "image_url": "media/placeholder.jpeg",
+            "image_urls": [
+                "media/images/farm store/1.jpg",
+                "media/images/farm store/2.jpg",
+                "media/images/farm store/3.jpg",
+                "media/images/farm store/4.jpg",
+                "media/images/farm store/5.jpg",
+                "media/images/farm store/6.jpg",
+                "media/images/farm store/7.jpeg",
+                "media/images/farm store/8.jpg",
+                "media/images/farm store/9.jpeg"
+            ],
 
             "seasons": [{
                 "start": "01-01",
@@ -19,7 +29,10 @@
             "title": "Farmers Markets",
             "content": "Find our stand at the farmers’ markets in Bristol, Collinsville, and Southington. In summer, our tables fill with sweet corn, cucumbers, tomatoes, and peppers both mild and hot. As the days grow cooler, make room in your market bag for winter squash. We bring eggs from our hens, too, so you can go home with everything for a market-day omelet.",
 
-            "image_url": "media/placeholder2.jpeg",
+            "image_urls": [
+                "media/images/markets/1.jpg",
+                "media/images/markets/2.jpeg"
+            ],
 
             "seasons": [{
                 "start": "05-15",
@@ -32,7 +45,23 @@
             "id": "garden-center",
             "title": "Garden Center",
             "content": "We start vegetables from seed in our New Hartford greenhouses, and you can take home the same field-ready plants we grow on the farm. Choose tomatoes and peppers for a backyard plot, or start small with a pot of basil by the kitchen door. Beyond the vegetable benches, you’ll find flowering annuals, perennials, and mixed hanging baskets ready for the porch.",
-            "image_url": "media/placeholder3.jpeg",
+            "image_urls": [
+                "media/images/garden center/0.jpg",
+                "media/images/garden center/1.jpg",
+                "media/images/garden center/2.jpg",
+                "media/images/garden center/3.jpg",
+                "media/images/garden center/4.jpg",
+                "media/images/garden center/5.jpg",
+                "media/images/garden center/6.jpg",
+                "media/images/garden center/7.jpg",
+                "media/images/garden center/8.jpeg",
+                "media/images/garden center/9.jpeg",
+                "media/images/garden center/10.jpg",
+                "media/images/garden center/11.jpg",
+                "media/images/garden center/12.jpg",
+                "media/images/garden center/13.jpg",
+                "media/images/garden center/14.jpeg"
+            ],
 
             "seasons": [{
                 "start": "04-01",
@@ -45,7 +74,18 @@
             "id": "pumpkins",
             "title": "Pumpkins",
             "content": "Around mid-September, thousands of pumpkins fill the space around our farm store. Take a walk through the display and you’ll see how much character a pumpkin can have. A tall one leaves room for a toothy grin, a squat one sits neatly on a step, and a few mismatched favorites look right at home beside a pot of fall mums.",
-            "image_url": "media/placeholder4.avif",
+            "image_urls": [
+                "media/images/pumpkins/1.jpg",
+                "media/images/pumpkins/10.jpg",
+                "media/images/pumpkins/3.jpg",
+                "media/images/pumpkins/4.jpg",
+                "media/images/pumpkins/5.jpg",
+                "media/images/pumpkins/6.jpg",
+                "media/images/pumpkins/7.jpg",
+                "media/images/pumpkins/8.jpg",
+                "media/images/pumpkins/9.jpg",
+                "media/images/pumpkins/11.jpg"
+            ],
 
             "seasons": [{
                 "start": "09-15",
@@ -58,6 +98,8 @@
             "id": "christmas-trees",
             "title": "Christmas Trees",
             "content": "Come November, we hang Christmas trees from the greenhouse ceiling so their branches fall open and you can see each tree from every side. Bring your measurements and take your time choosing one that fits your home. Once you’ve found your tree, our crew will trim the trunk, wrap the branches, and tie it to your car for the ride home.",
+
+            "image_urls": [],
 
             "format": {
                 "background_image_url": "media/trees_bkg.jpeg"
@@ -74,7 +116,7 @@
             "id": "mums",
             "title": "Mums",
             "content": "As summer flowers begin to fade, fall mums bring fresh color to the garden center. A single pot can fill the spot where a summer planter stood. Set a matching pair on either side of your door, or group a few with pumpkins of different heights. Our mum and pumpkin seasons overlap, so you can choose them together at the farm.",
-            "image_url": "media/placeholder4.avif",
+            "image_urls": ["media/placeholder4.avif"],
 
             "seasons": [{
                 "start": "08-20",
@@ -87,7 +129,7 @@
             "id": "wholesale",
             "title": "Wholesale",
             "content": "We supply restaurants, farm stands, and stores with seasonal produce and plants. Sweet corn, cucumbers, summer squash, and a wide selection of sweet and hot peppers are among our main-season offerings. Whether you’re planning a menu or stocking a produce display, contact Henry Gresczyk to ask what’s available, discuss quantities and pricing, and arrange farm pickup or delivery.",
-            "image_url": "media/placeholder4.avif",
+            "image_urls": ["media/placeholder4.avif"],
 
             "seasons": [{
                 "start": "06-01",
@@ -100,7 +142,7 @@
             "id": "csa",
             "title": "CSA",
             "content": "Our community-supported agriculture program gives you a weekly share of the harvest. Choose a full or partial share and cook your way through the growing season, from garlic scapes and tender greens to summer tomatoes and fall squash. Before pickup, we email you the week’s list so you can plan dinner around what’s coming from the farm.",
-            "image_url": "media/placeholder4.avif",
+            "image_urls": ["media/placeholder4.avif"],
 
             "seasons": [{
                 "start": "06-01",
@@ -113,7 +155,7 @@
             "id": "fall-festival",
             "title": "Fall Festival",
             "content": "Our Fall Festival turns the greenhouse into a holiday market just as Thanksgiving draws near. Bring the family to browse local vendors, pick out something for your holiday table, or get a head start on gifts. Make an afternoon of it with lunch from a food truck, live music, and a visit to the kids’ corner with the youngest shoppers.",
-            "image_url": "media/placeholder4.avif",
+            "image_urls": ["media/placeholder4.avif"],
 
             "seasons": [{
                 "start": "09-20",
