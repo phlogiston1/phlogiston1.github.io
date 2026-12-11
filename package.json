@@ -13,7 +13,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.1",
     "@iconify-json/akar-icons": "^1.2.7",
     "@iconify-json/ant-design": "^1.2.9",
     "@iconify-json/basil": "^1.2.4",

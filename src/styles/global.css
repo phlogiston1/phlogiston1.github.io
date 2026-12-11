@@ -1,4 +1,15 @@
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/fraunces";
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+}
+
+h1, h2, h3, h4, h5, h6, [role="heading"] {
+  font-family: var(--font-serif);
+}
 
 :root {
   color-scheme: dark;
@@ -27,7 +38,6 @@
   backdrop-filter: blur(10px);
   border-radius: 1rem;
   border: 1px solid rgba(255,255,255,0.15);
-  font-family: system-ui, sans-serif;
   font-size: 0.94rem;
 }
 

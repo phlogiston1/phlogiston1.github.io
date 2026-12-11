@@ -1,5 +1,4 @@
 ---
-import "@fontsource-variable/bricolage-grotesque";
 import "../styles/global.css";
 import NiceButton from "./NiceButton.astro";
 
@@ -116,7 +115,6 @@ const {
     inset-inline: 0;
     z-index: 20;
     color: #ffffff;
-    font-family: system-ui, sans-serif;
 
     box-shadow: 0 0 10px var(--fade-color, rgba(0,0,0,0));
   }
@@ -153,9 +151,8 @@ const {
   :is(a, summary):focus-visible { outline: 3px solid #9a500d; outline-offset: 2px; }
   .brand {
     margin-inline-end: auto;
-  font: 600 clamp(1.15rem, 2.2vw, 1.8rem) / 1.05
-    "Bricolage Grotesque Variable", system-ui, sans-serif;
-  letter-spacing: -0.025em;
+    font: 600 clamp(1.15rem, 2.2vw, 1.8rem) / 1.05 var(--font-serif);
+    letter-spacing: -0.025em;
   }
   ul { list-style: none; margin: 0; }
   ul:not(.farm-dropdown) { padding: 0; }

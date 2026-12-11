@@ -225,7 +225,7 @@ import "../styles/global.css";
   .hero-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.6);
     mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 100%);
     -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 100%);
   }
@@ -284,7 +284,7 @@ import "../styles/global.css";
     const viewportHeight = window.innerHeight;
     if (heroOverlay) {
       const scrollY = window.scrollY;
-      const opacity = Math.min(0.7 + (scrollY / viewportHeight) * 0.2, 0.9);
+      const opacity = Math.min(0.6 + (scrollY / viewportHeight) * 0.2, 0.8);
       heroOverlay.style.backgroundColor = `rgba(0, 0, 0, ${opacity})`;
     }
 

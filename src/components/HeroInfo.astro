@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Logo from "../assets/gresczyk-farms-white-symbol.png";
 import DirectionsButton from './DirectionsButton.astro';
-import "@fontsource-variable/bricolage-grotesque";
 import { Icon } from 'astro-icon/components'
 import "../styles/global.css";
 
@@ -229,22 +228,21 @@ if (hours && hoursToggle && hoursWeek && todayHoursLabel && hoursStatus) {
     }
 
     .hero-text {
-        font-size: clamp(1.5rem, 4vw, 3rem);
+        font-size: clamp(1.5rem, 70vw, 4rem);
         font-weight: 600;
+        line-height: 1.05;
         text-align: center;
-        font: 600 clamp(1.5rem, 70vw, 4rem) / 1.05
-            "Bricolage Grotesque Variable", system-ui, sans-serif;
-            letter-spacing: -0.025em;
+        letter-spacing: -0.025em;
     }
 
     .hero-typewriter {
         min-height: 1rem;
         opacity: 0.5;
-        font-weight: 600;
+        font-size: 1.3rem;
+        font-weight: 100;
+        line-height: 1.05;
         text-align: center;
-        font: 100 1.3rem / 1.05
-            "Bricolage Grotesque Variable", system-ui, sans-serif;
-            letter-spacing: -0.025em;
+        letter-spacing: -0.025em;
     }
 
     .container {
