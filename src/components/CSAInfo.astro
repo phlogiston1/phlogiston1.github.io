@@ -1,0 +1,208 @@
+---
+import general from "../data/general.json"
+import "../styles/global.css"
+import NiceButton from "./NiceButton.astro";
+---
+
+<div class="display-items-viewport">
+    <div class="display-items" role="region" aria-label="CSA produce" tabindex="0">
+        {general.CSA_info.display_items.map(item_name => (
+            <span class="item">{item_name}</span><span class="sep">•</span>
+        ))}
+    </div>
+</div>
+<div class="container">
+    <div class="info">
+        <div class="members"><span class="members-label mobile-only">Join</span><span class="num-members">{general.CSA_info.num_members}</span><span class="members-label">members<span class="mobile-only">:</span></span></div>
+        <div class="shares">
+            <div class="share-value">
+                <div class="type">FULL SHARE</div>
+                <div class="cost">Pay {general.CSA_info.full_share_cost} for {general.CSA_info.full_share_value} worth of produce</div>
+                <div class="savings">Save {general.CSA_info.full_share_savings}</div>
+            </div>
+            <div class="share-value">
+                <div class="type">PARTIAL SHARE</div>
+                <div class="cost">Pay {general.CSA_info.part_share_cost} for {general.CSA_info.part_share_value} worth of produce</div>
+                <div class="savings">Save {general.CSA_info.part_share_savings}</div>
+            </div>
+        </div>
+    </div>
+    <div class="signup"><NiceButton wide={true} href="" color="var(--color-feature-accent)" text="Sign Up"/></div>
+</div>
+
+<style>
+    .display-items-viewport{
+        contain: inline-size;
+    }
+    .display-items{
+        padding:0.5rem;
+        display:flex;
+        align-items: center;
+        justify-content: safe center;
+        color: var(--color-accent);
+        border-bottom: 2px solid var(--color-accent);
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+    }
+    .display-items > span {
+        flex: none;
+    }
+    .sep{
+        margin-inline:0.5rem;
+    }
+    .sep:last-of-type{
+        display:none;
+    }
+    .signup{
+        width:30%;
+        margin-top:1rem;
+    }
+    .container{
+        align-items:center;
+        display:flex;
+        flex-direction: column;
+    }
+    .members{
+        width:100%;
+        font-size: clamp(1.5rem, 5vw, 4rem);
+        flex: 0.33 1 0;
+        display:flex;
+        flex-direction:column;
+        align-items: center;
+        background-color: var(--color-accent);
+        color: var(--color-surface);
+        margin:1rem;
+        padding:1rem;
+        border-radius:1rem;
+    }
+    .members-label{
+        font-size:1rem;
+    }
+    .info{
+        display:flex;
+        flex-direction:row;
+    }
+    .shares{
+        display:flex;
+        flex-direction:column;
+        flex-grow:1;
+        align-self:center;
+        min-inline-size: 0;
+    }
+    .share-value{
+        display:flex;
+        flex-direction:row;
+        /* width:100%; */
+        /* flex-grow:1; */
+        align-items: center;
+        justify-content: center;
+        margin:0.5rem;
+        font-size:clamp(0.8rem, 1.5vw, 1.5rem);
+    }
+
+    .type,.cost,.savings{
+        --chevron-size: 1rem;
+        padding:0.5rem;
+        justify-content: center;
+        display: flex;
+        overflow-wrap: anywhere;
+        white-space: nowrap;
+    }
+
+    .type{
+        /* font-size:2rem; */
+        padding-inline:2rem;
+        font-weight: 600;
+        min-width:25%;
+        background-color: var(--color-feature-accent);
+        color: var(--color-feature-surface);
+    }
+
+    .cost{
+        flex-grow:1;
+        min-inline-size: 0;
+        background-color: var(--color-feature-surface);
+        padding-inline:2rem;
+        font-weight:200;
+    }
+
+    .savings{
+        background-color: var(--color-accent);
+        color: var(--color-surface);
+        padding-inline:2rem;
+        font-weight:600;
+        min-width:25%;
+    }
+
+    @media (width > 768px) {
+        .type,.cost,.savings{
+            clip-path: polygon(0% 0%, calc(100% - var(--chevron-size)) 0%, 100% 50%, calc(100% - var(--chevron-size)) 100%, 0% 100%, var(--chevron-size) 50%);
+        }
+
+        .cost {
+            transform:translateX(calc(var(--chevron-size)*-1));
+        }
+
+        .savings {
+            transform:translateX(calc(var(--chevron-size)*-2));
+        }
+
+        .mobile-only{
+            display:none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        /* .members{
+            display:none;
+        } */
+        .info{
+            flex-direction:column;
+            align-items: center;
+        }
+        .members{
+             align-items: center;
+            flex-direction: row;
+            width:fit-content;
+            max-width:100%;
+            background:none;
+            color:white;
+            margin:0;
+            padding-bottom:0;
+         }
+         .members-label{
+            font-size:inherit;
+            margin-inline:0.5rem;
+         }
+        .type,.cost,.savings{
+            width:100%;
+        }
+        .share-value{
+            flex-direction:column;
+            border: 2px solid var(--color-accent);
+            border-radius:2rem;
+            overflow:hidden;
+            font-size:clamp(0.8rem, 5vw, 1.5rem);
+        }
+        .type{
+            background-color: var(--color-accent);
+            /* border-radius:2rem 2rem 0 0; */
+            /* border-bottom: 2px solid var(--color-feature-accent) */
+        }
+        .cost{
+            background:none;
+        }
+        .savings{
+            background: var(--color-surface);
+            border-radius:0 0 2rem 2rem;
+            color:var(--color-accent);
+        }
+        
+    }
+    @media (max-width: 500px) {
+        .signup{
+            width:90%;
+        }
+    }
+</style>

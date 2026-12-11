@@ -13,6 +13,7 @@ import OverlayButton from "../layouts/OverlayButton.astro";
 import ProductList from "../components/ProductList.astro"
 import ProductMarquee from "../components/ProductMarquee.astro";
 import products from "../data/products.json"
+import CSAInfo from "../components/CSAInfo.astro";
 
 
 
@@ -112,10 +113,27 @@ const sections_sorted = sections.sections
       >
         {section.content}
         {section.id == "farmers-markets" && <MarketDetails />}
+
         {section.id == "farm-store" && (
           <>
             <div style="display:block;margin-top:1rem;">
               <OverlayButton text="Products"><ProductList section="farm_store" /></OverlayButton>
+            </div>
+          </>
+        )}
+
+        {section.id == "garden-center" && (
+          <>
+            <div style="display:block;margin-top:1rem;">
+              <OverlayButton text="Our Plants"><ProductList section="garden_center" /></OverlayButton>
+            </div>
+          </>
+        )}
+
+        {section.id == "mums" && (
+          <>
+            <div style="display:block;margin-top:1rem;">
+              <OverlayButton text="Mum Pricing"><ProductList section="mums" /></OverlayButton>
             </div>
           </>
         )}
@@ -137,6 +155,8 @@ const sections_sorted = sections.sections
             </div>
           </>
         )}
+
+        {section.id == "csa" && <CSAInfo/>}
       </Section>
     ))}
     <Footer/>

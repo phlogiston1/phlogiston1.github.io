@@ -49,8 +49,8 @@
         "Christmas Trees, Pumpkins, and Mums"
     ],
     "CSA_info": {
-        "display_items": ["squash", "broccoli", "peppers"],
-        "num_members": 100,
+        "display_items": ["squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers","squash", "broccoli", "peppers"],
+        "num_members": "000",
         "full_share_cost": "$000",
         "full_share_value": "$000",
         "full_share_savings": "00%",

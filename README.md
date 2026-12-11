@@ -110,3 +110,5 @@ ordering strategy:
 - Make directions buttons secondary color
 - add easter egg hunt section
 - add check to not load image slideshows before background video is loaded
+- add the other directory buttons
+- wholesale contact button

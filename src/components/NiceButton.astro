@@ -3,6 +3,7 @@ interface Props {
     text: string,
     href: string,
     color?: string,
+    wide?: boolean
 }
 
 const {
@@ -14,7 +15,7 @@ const {
 const style = "background-color: " + color;
 ---
 
-<a class="button" href={href} style={style}><span class="expanding-underline">{text}</span></a>
+<a class={Astro.props.wide ? "button wide" : "button"} href={href} style={style}><span class="expanding-underline">{text}</span></a>
 
 <style>
 .button{
@@ -25,6 +26,11 @@ const style = "background-color: " + color;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
+}
+.wide{
+  display:flex;
+  width:100%;
+  justify-content: center;
 }
 .button:hover{
     box-shadow: 0 0 1rem black;
