@@ -39,16 +39,17 @@ const {
       <summary><span class="menu-expanding-underline">Menu</span></summary>
       <div class="farm-dropdown mobile-dropdown">
         {in_season.length > 0 && (
-          <p class="season-divider">In Season</p>
+          <p class="season-divider">In Season:</p>
           <ul aria-label="In season">
             {in_season.map(({ label, href }) => (
               <li><a href={href}><span class="menu-expanding-underline">{label}</span></a></li>
             ))}
           </ul>
         )}
+        <div style="width:100%;border-bottom:1px solid rgba(255,255,255,0.3)"></div>
         {out_of_season.length > 0 && (
           <>
-            <p class="season-divider">Out of Season</p>
+            <p class="season-divider">Out of Season:</p>
             <ul aria-label="Out of season">
               {out_of_season.map(({ label, href }) => (
                 <li><a href={href}><span class="menu-expanding-underline">{label}</span></a></li>
@@ -195,7 +196,8 @@ const {
   .season-divider {
     padding: .5rem .35rem .25rem;
     font-size: .875rem;
-    font-weight: 600;
+    font-weight: 200;
+    color:rgba(255,255,255,0.6)
   }
   .mobile-dropdown ul + .season-divider {
     margin-block-start: .5rem;
