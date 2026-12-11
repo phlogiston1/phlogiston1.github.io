@@ -7,8 +7,8 @@ interface Format {
   background_image_url?: string | null;
   reverse_direction?: boolean | null;
   inset?: boolean | null;
-  divider?: DividerVariant | null;
-  bottom_divider?: DividerVariant | null;
+  divider?: DividerVariant | "none" | null;
+  bottom_divider?: DividerVariant | "none" | null;
 }
 
 interface Props {
@@ -30,7 +30,9 @@ type DividerVariant = ComponentProps<typeof SlantDivider>["variant"];
 const format = Astro.props.format || {};
 const { image_urls = [] } = Astro.props;
 
-const inset_image = format.divider || format.inset || format.bottom_divider;
+const divider = format.divider === "none" ? null : format.divider;
+const bottom_divider = format.bottom_divider === "none" ? null : format.bottom_divider;
+const inset_image = divider || format.inset || bottom_divider;
 
 const background_color = format.background_color || "var(--color-background, #000000)";
 const color = format.color || "var(--color-text, #ffffff)";
@@ -45,7 +47,7 @@ const section_content_style = format.background_image_url ? `background-color: r
 
 ---
 <div id={Astro.props.id}>
-  {format.divider && !format.background_image_url && <SlantDivider variant={format.divider} background_color={background_color} />}
+  {divider && !format.background_image_url && <SlantDivider variant={divider} background_color={background_color} />}
 
   <div class={section_class} style={section_style}>
     {Astro.props.show_in_season && <div class="season-marker">In Season!</div>}
@@ -65,7 +67,7 @@ const section_content_style = format.background_image_url ? `background-color: r
     </div>
   </div>
 
-  {format.bottom_divider && !format.background_image_url && <SlantDivider variant={format.bottom_divider} placement="bottom" background_color={background_color} />}
+  {bottom_divider && !format.background_image_url && <SlantDivider variant={bottom_divider} placement="bottom" background_color={background_color} />}
   <!-- {Astro.props.bottom_divider && !Astro.props.background_image_url && <div style="background:none; height: clamp(1rem, 4vw, 2rem);"></div>} -->
 </div>
 

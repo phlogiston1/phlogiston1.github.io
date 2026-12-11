@@ -43,11 +43,12 @@ function dateInYear(monthDay: string, year: number) {
 
 const sections_sorted = sections.sections
   .map((section) => {
+    const seasons = section.seasons ?? [];
     let latestStart = -Infinity;
     let nextStart = Infinity;
 
-    for (const { start, end } of section.seasons) {
-      const spansNewYear = end < start;
+    for (const { start, end } of seasons) {
+      const spansNewYear = dateInYear(end, 2000) < dateInYear(start, 2000);
 
       for (const startYear of [year - 1, year, year + 1]) {
         const starts = dateInYear(start, startYear);
@@ -58,7 +59,7 @@ const sections_sorted = sections.sections
       }
     }
 
-    const inSeason = section.seasons.length === 0 || latestStart !== -Infinity;
+    const inSeason = seasons.length === 0 || latestStart !== -Infinity;
     return {
       section,
       inSeason,
@@ -73,20 +74,6 @@ const sections_sorted = sections.sections
     if (a.distanceFromStart !== b.distanceFromStart) return a.distanceFromStart - b.distanceFromStart;
     return 0;
   });
-
-  let formats = sections.formats;
-  /**
-   * This allows overriding specific parts of the default format for a position, within the section definition.
-   */
-  sections_sorted.map((sect, i) => {
-    if (sect.section.format) {
-      Object.keys(sect.section.format).forEach(key => {
-      if (sect.section.format[key] !== undefined) {
-        formats[i][key] = sect.section.format[key];
-      }
-    });
-    }
-  })
 
   const in_season: { label: string; href: string }[] = [];
   const out_of_season: typeof in_season = [];
@@ -119,7 +106,7 @@ const sections_sorted = sections.sections
         id={section.id}
         title={section.title}
         image_urls={section.image_urls}
-        format={formats[index]}
+        format={{ ...sections.formats?.[index], ...section.format }}
         show_in_season={inSeason}
         show_near_season={nearSeason}
       >

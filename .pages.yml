@@ -1,0 +1,140 @@
+media:
+  - name: section-photos
+    label: Section photo originals
+    input: source_images
+    output: /source_images
+    categories: [image]
+  - name: public-images
+    label: Published images
+    input: public/media
+    output: /media
+    categories: [image]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: homepage-sections
+    label: Homepage sections
+    type: file
+    path: src/data/sections.json
+    format: json
+    operations: false
+    fields:
+      - name: sections
+        label: Sections
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: id
+            label: Section ID
+            description: "Use a unique ID that matches the folder in Section photo originals. Keep existing IDs to preserve links."
+            type: string
+            required: true
+            pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: content
+            label: Section text
+            type: text
+            required: true
+          - name: image_urls
+            type: string
+            list: true
+            hidden: true
+          - name: seasons
+            label: Seasons
+            description: "Enter repeating dates as month and day, for example 05-15. Leave this list empty for a year-round section."
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{start} to {end}"
+            fields:
+              - name: start
+                label: Start
+                component: season-date
+              - name: end
+                label: End
+                component: season-date
+          - name: priority
+            label: Display priority
+            description: "Lower numbers appear first among sections with the same in-season status."
+            type: number
+            required: true
+          - name: hideOutOfSeason
+            label: Hide outside the listed seasons
+            type: boolean
+          - name: format
+            label: Formatting overrides
+            description: "Set values here to override this section's layout preset."
+            component: section-format
+      - name: formats
+        label: Layout presets by position
+        description: "Presets apply in display order after the homepage sorts and filters the sections."
+        component: section-format
+        list:
+          collapsible:
+            collapsed: true
+            summary: "Homepage position {index}"
+
+components:
+  season-date:
+    type: string
+    required: true
+    pattern:
+      regex: "^(0?[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+      message: "Enter a month and day, such as 05-15."
+
+  section-format:
+    type: object
+    fields:
+      - name: color
+        label: Text color
+        description: "Enter a CSS color, such as #ffffff."
+        type: string
+      - name: background_color
+        label: Background color
+        description: "Enter a CSS color, such as rgba(28, 28, 41, 1)."
+        type: string
+      - name: background_image_url
+        label: Background image
+        type: image
+        options:
+          media: public-images
+      - name: reverse_direction
+        label: Reverse image and text
+        type: boolean
+        default: null
+      - name: inset
+        label: Inset section
+        type: boolean
+        default: null
+      - name: divider
+        label: Top divider
+        component: divider-style
+      - name: bottom_divider
+        label: Bottom divider
+        component: divider-style
+
+  divider-style:
+    type: select
+    options:
+      values:
+        - { value: none, label: No divider }
+        - { value: left-to-right, label: Slant left to right }
+        - { value: right-to-left, label: Slant right to left }
+        - { value: peak, label: Peak (default) }
+        - { value: peak-left, label: Peak left }
+        - { value: peak-center, label: Peak center }
+        - { value: peak-right, label: Peak right }
+        - { value: inverse-peak-left, label: Inverse peak left }
+        - { value: inverse-peak-center, label: Inverse peak center }
+        - { value: inverse-peak-right, label: Inverse peak right }

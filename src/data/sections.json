@@ -112,7 +112,7 @@
             ],
 
             "format": {
-                "background_image_url": "media/trees_bkg.jpeg"
+                "background_image_url": "/media/trees_bkg.jpeg"
             },
 
             "seasons": [{
