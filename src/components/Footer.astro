@@ -12,6 +12,9 @@ Contents:
 import Section from "../layouts/Section.astro";
 import { Icon } from "astro-icon/components";
 import general from "../data/general.json"
+import { farmHours, farmWeekday } from "../data/farm-hours";
+
+const today = farmWeekday.format(new Date());
 ---
 
 <Section format={{"background_color": "rgba(0,0,0,0)"}}>
@@ -29,7 +32,19 @@ import general from "../data/general.json"
         <p>{general.address_line_1}</p>
         <p>{general.address_line_2}</p>
     </div>
-    <div class=""></div>
+    <div class="hours">
+        <h2 id="footer-hours-heading">Farm Store Hours</h2>
+        <table aria-labelledby="footer-hours-heading">
+            <tbody>
+                {farmHours.map(({ day, label, hours }) => (
+                    <tr data-hours-day={day} aria-current={day === today ? "date" : undefined}>
+                        <th scope="row">{label}</th>
+                        <td>{hours}</td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
 </div>
 </Section>
 
@@ -40,8 +55,10 @@ import general from "../data/general.json"
     .container{
         display:flex;
         flex-direction: row;
+        flex-wrap: wrap;
         gap:2rem;
         justify-content: center;
+        font-size: 1rem;
     }
 
     @media (max-width: 768px) {
@@ -49,7 +66,7 @@ import general from "../data/general.json"
             flex-direction: column;
         }
     }
-    .socials, .contact{
+    .socials, .contact, .hours{
         display:flex;
         flex-direction: column;
         /* border:2px solid rgba(255,255,255,0.1); */
@@ -60,11 +77,9 @@ import general from "../data/general.json"
         text-align: center;
         width:100%;
         border-bottom:2px solid rgba(255,255,255,0.25);
-        font-size:1rem;
         font-weight:700;
     }
     .social-link{
-        font-size:1rem;
         font-weight: 500;
         margin:0.5rem;
         display:flex;
@@ -82,7 +97,26 @@ import general from "../data/general.json"
         margin-right:0.5rem;
     }
     p {
-        font-size:1rem;
         font-weight: 500;
+    }
+
+    .hours table {
+        margin-block-start: 0.5rem;
+    }
+
+    .hours th,
+    .hours td {
+        padding-block: 0.15rem;
+        font-weight: 500;
+    }
+
+    .hours th {
+        padding-inline-end: 1rem;
+        text-align: start;
+    }
+
+    .hours td {
+        text-align: end;
+        overflow-wrap: anywhere;
     }
 </style>

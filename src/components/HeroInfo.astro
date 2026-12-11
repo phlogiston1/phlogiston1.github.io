@@ -7,26 +7,10 @@ import { Icon } from 'astro-icon/components'
 import "../styles/global.css";
 
 import general from "../data/general.json"
+import { farmHours, farmWeekday } from "../data/farm-hours";
 
-const weekdays = [
-    ["Mon", "Monday"],
-    ["Tue", "Tuesday"],
-    ["Wed", "Wednesday"],
-    ["Thu", "Thursday"],
-    ["Fri", "Friday"],
-    ["Sat", "Saturday"],
-    ["Sun", "Sunday"],
-] as const;
-const week = weekdays.map(([day, label]) => ({
-    day,
-    label,
-    hours: (typeof general.hours === "string" ? general.hours : general.hours?.[day])?.trim() || "Hours unavailable",
-}));
-const today = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York",
-    weekday: "short",
-}).format(new Date());
-const todayHours = week.find(({ day }) => day === today)?.hours;
+const today = farmWeekday.format(new Date());
+const todayHours = farmHours.find(({ day }) => day === today)?.hours;
 ---
 
 <div class="container">
@@ -47,7 +31,7 @@ const todayHours = week.find(({ day }) => day === today)?.hours;
                     <table>
                         <caption class="sr-only">Weekly farm store hours</caption>
                         <tbody>
-                            {week.map(({ day, label, hours }) => (
+                            {farmHours.map(({ day, label, hours }) => (
                                 <tr data-hours-day={day} aria-current={day === today ? "date" : undefined}>
                                     <th scope="row">{label}</th>
                                     <td>{hours}</td>
@@ -176,6 +160,7 @@ if (hours && hoursToggle && hoursWeek && todayHoursLabel && hoursStatus) {
         const label = row.cells[1].textContent ?? "";
         return { row, label, periods: parseOpeningPeriods(label) };
     });
+    const scheduleRows = document.querySelectorAll<HTMLTableRowElement>("[data-hours-day]");
     const farmClock = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/New_York",
         weekday: "short",
@@ -189,9 +174,11 @@ if (hours && hoursToggle && hoursWeek && todayHoursLabel && hoursStatus) {
         const todayIndex = days.findIndex(({ row }) => row.dataset.hoursDay === clock.weekday);
         if (todayIndex < 0) return;
 
-        hours.querySelector("[aria-current]")?.removeAttribute("aria-current");
+        for (const row of scheduleRows) {
+            if (row.dataset.hoursDay === clock.weekday) row.setAttribute("aria-current", "date");
+            else row.removeAttribute("aria-current");
+        }
         const today = days[todayIndex];
-        today.row.setAttribute("aria-current", "date");
         todayHoursLabel.textContent = today.label;
 
         const minutes = Number(clock.hour) * 60 + Number(clock.minute);

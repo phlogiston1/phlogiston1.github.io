@@ -26,7 +26,11 @@
   color: var(--color-text, #f2f3ef);
   backdrop-filter: blur(10px);
   border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.15);
   font-family: system-ui, sans-serif;
   font-size: 0.94rem;
 }
 
+[data-hours-day]:not([aria-current="date"]) {
+  opacity: 0.7;
+}
