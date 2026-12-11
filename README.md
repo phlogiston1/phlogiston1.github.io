@@ -1,5 +1,14 @@
 # Notes (for now):
 - For new homepage background video: run "format_hero_video.sh [new video path]"
+- Sync images with "npm run images:sync"
+
+## Update section photos
+
+1. Open `source_images/<section-id>/`. Drag in the photos to display and remove the originals you want to replace. Slides follow filename order (`2.jpg` before `10.jpg`).
+2. Run `npm run images:sync` to preview the changes locally. The script regenerates the WebP files and slideshow URLs and removes unused generated copies.
+3. Commit the changes in `source_images/` and push them to `main`. GitHub Pages runs the importer before building and deploying.
+
+Emptying a source folder removes its generated slideshow. If a folder contains photos and none can be converted, the importer keeps available fallback images locally and stops the GitHub Pages build.
 
 ## Fonts:
 For Gresczyk Farms, I’d choose **Fraunces for the farm name and headlines, paired with DM Sans for navigation and everyday information**. Fraunces gives “Gresczyk Farms” the warmth of a painted farm sign. DM Sans keeps “Garden center,” “Plan a visit,” and market hours easy to scan on a phone. [Preview the farm name in Fraunces](https://fonts.google.com/specimen/Fraunces?preview.text=Gresczyk%20Farms) · [Preview the menu in DM Sans](https://fonts.google.com/specimen/DM+Sans?preview.text=Garden%20center%20%C2%B7%20Markets%20%C2%B7%20Plan%20a%20visit) [Google Fonts](https://fonts.google.com/specimen/Fraunces?utm_source=chatgpt.com)
@@ -94,7 +103,8 @@ ordering strategy:
   - num community members served
   - full share cost / value / savings
   - partial share cost / value / savings
-- Photo slideshows
+- More real images
 - Fill in directions links to farmers markets
 - Make directions buttons secondary color
 - add easter egg hunt section
+- add check to not load image slideshows before background video is loaded

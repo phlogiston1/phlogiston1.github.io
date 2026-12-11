@@ -14,7 +14,7 @@ interface Format {
 interface Props {
   id?: string;
   title?: string;
-  image_urls?: readonly string[];
+  image_urls?: string[];
   format?: Format;
   show_in_season?: boolean
   show_near_season?: boolean
@@ -42,6 +42,7 @@ const section_style = `color: ${color};` + (format.background_image_url
 const section_class = "section" + (format.inset ? " inset" : "") + (format.reverse_direction ? " reversed" : "");
 
 const section_content_style = format.background_image_url ? `background-color: rgba(0,0,0,0.8);` : "";
+
 ---
 <div id={Astro.props.id}>
   {format.divider && !format.background_image_url && <SlantDivider variant={format.divider} background_color={background_color} />}
@@ -115,6 +116,7 @@ const section_content_style = format.background_image_url ? `background-color: r
     padding-left:0.25rem;
     padding-right:0.25rem;
     z-index:1;
+    display:none;
   }
 
   .near-marker{
@@ -146,15 +148,12 @@ const section_content_style = format.background_image_url ? `background-color: r
 
   @media (min-width: 768px) {
     .inset {
-      margin-inline:2rem;
+      margin-inline:4vw;
       border-radius: 24px;
       margin-block:4rem;
       box-shadow:0 0 40px solid black
     }
-    .section:not(.inset) .section-text{
-      margin-left:5rem;
-      margin-right:5rem;
-    }
+
   }
 
   @media (max-width: 768px) {
@@ -170,8 +169,6 @@ const section_content_style = format.background_image_url ? `background-color: r
 
   .section h1 {
     font-size: 2rem;
-    /* text-decoration: underline;
-    text-underline-offset: 0.25em; */
     border-bottom: 2px solid rgba(255,255,255,0.25);
     margin-block: 1rem;
     font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
@@ -184,22 +181,22 @@ const section_content_style = format.background_image_url ? `background-color: r
 
   .section-text {
     flex: 1;
-    padding: 3rem;
+    margin:1rem;
   }
 
-  .section:not(.reversed) .section-text ={
+  /* .section:not(.reversed) .section-text ={
         padding-left: 0rem;
   }
 
   .section.reversed .section-text{
         padding-right: 0rem;
-  }
+  } */
 
   .inset_image{
     height:min-content;
     width:25vw;
     border-radius: 10px;
-    margin:2rem;
+    margin-block:1rem;
   }
 
   @media (max-width: 768px) {
@@ -210,20 +207,23 @@ const section_content_style = format.background_image_url ? `background-color: r
 
 
   @media (min-width: 768px) {
-    .section.reversed .inset_image {
-      /* margin-right: 1.5rem; */
+
+    .section.reversed .section-text {
+      margin-right: 3rem;
+    }
+    .section:not(.reversed) .section-text {
+      margin-left: 3rem;
     }
 
-    .section:not(.reversed) .inset_image {
-      /* margin-left: 0; */
-      /* margin-left: 1.5rem; */
+    .section:not(.inset):has(.inset_image) .section-content{
+      margin-inline:8vw;
+    }
+    .section:not(:has(.inset_image)) .section-text {
+      margin-inline:8vw;
     }
 
-    .section:not(.inset).reversed .inset_image {
-      margin-right: 8rem;
-    }
-    .section:not(.inset):not(.reversed) .inset_image {
-      margin-left: 8rem;
+    .section.inset .section-text {
+      margin-inline:4vw;
     }
   }
 
