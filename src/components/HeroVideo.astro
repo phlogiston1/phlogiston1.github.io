@@ -236,6 +236,10 @@ import "../styles/global.css";
     text-align: center;
   }
 
+  .hero-content:has(:global(.hero-hours[open])) {
+    z-index: 6;
+  }
+
   .video-toggle {
     position: absolute;
     bottom: 1rem;

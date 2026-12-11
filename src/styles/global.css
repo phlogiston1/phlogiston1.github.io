@@ -14,3 +14,19 @@
   --color-feature-accent: #c398c6;
 }
 
+.farm-dropdown {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  max-height: 65vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+  color: var(--color-text, #f2f3ef);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.94rem;
+}
+

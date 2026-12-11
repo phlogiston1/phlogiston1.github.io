@@ -25,7 +25,7 @@ const {
         <li class="desktop-out-of-season">
           <details data-farm-menu>
             <summary><span class="menu-expanding-underline">Out of Season</span></summary>
-            <ul class="dropdown desktop-dropdown">
+            <ul class="farm-dropdown desktop-dropdown">
               {out_of_season.map(({ label, href }) => (
                 <li><a href={href}><span class="menu-expanding-underline">{label}</span></a></li>
               ))}
@@ -37,7 +37,7 @@ const {
     <NiceButton text="CSA Signup" href={visitHref}/>
     <details class="mobile-menu" data-farm-menu>
       <summary><span class="menu-expanding-underline">Menu</span></summary>
-      <div class="dropdown mobile-dropdown">
+      <div class="farm-dropdown mobile-dropdown">
         {in_season.length > 0 && (
           <p class="season-divider">In Season</p>
           <ul aria-label="In season">
@@ -62,71 +62,35 @@ const {
 </header>
 
 <script>
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const collapsed = 'inset(0 0 100%)'
-  const revealed = 'inset(0)'
+  import { animateDropdown } from "../scripts/dropdown"
 
   for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-farm-menu]')) {
     const summary = menu.querySelector('summary')
-    const dropdown = menu.querySelector<HTMLElement>('.dropdown')
-    if (!summary || !dropdown) continue
+    const panel = menu.querySelector<HTMLElement>('.farm-dropdown')
+    if (!summary || !panel) continue
 
-    let expanded = menu.open
-    let animation: Animation | undefined
-
-    const setExpanded = (open: boolean) => {
-      if (expanded === open) return
-      expanded = open
-
-      const from = animation
-        ? getComputedStyle(dropdown).clipPath
-        : menu.open ? revealed : collapsed
-      animation?.cancel()
-      animation = undefined
-
-      if (reducedMotion.matches || typeof dropdown.animate !== 'function') {
-        menu.open = open
-        return
-      }
-
-      if (open) menu.open = true
-
-      const next = dropdown.animate(
-        [{ clipPath: from }, { clipPath: open ? revealed : collapsed }],
-        { duration: 240, easing: open ? 'ease-out' : 'ease-in', fill: 'both' },
-      )
-      animation = next
-
-      void next.finished.then(() => {
-        if (animation !== next) return
-        menu.open = open
-        animation = undefined
-        next.cancel()
-      }, () => {
-        // A new toggle may cancel an animation before it finishes.
-      })
-    }
+    const dropdown = animateDropdown(menu, panel)
 
     summary.addEventListener('click', (event) => {
       event.preventDefault()
-      setExpanded(!expanded)
+      dropdown.setExpanded(!dropdown.expanded)
     })
 
     menu.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('a[href]')) setExpanded(false)
+      if (event.target instanceof Element && event.target.closest('a[href]')) dropdown.setExpanded(false)
     })
 
     document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !expanded) return
+      if (event.key !== 'Escape' || !dropdown.expanded) return
       if (menu.contains(document.activeElement)) summary.focus()
-      setExpanded(false)
+      dropdown.setExpanded(false)
     })
 
     document.addEventListener('click', (event) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) setExpanded(false)
+      if (event.target instanceof Node && !menu.contains(event.target)) dropdown.setExpanded(false)
     })
     menu.addEventListener('focusout', (event) => {
-      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) setExpanded(false)
+      if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) dropdown.setExpanded(false)
     })
   }
 
@@ -192,7 +156,8 @@ const {
     "Bricolage Grotesque Variable", system-ui, sans-serif;
   letter-spacing: -0.025em;
   }
-  ul { list-style: none; margin: 0; padding: 0; }
+  ul { list-style: none; margin: 0; }
+  ul:not(.farm-dropdown) { padding: 0; }
   .desktop {
     display: flex;
     flex-wrap: wrap;
@@ -219,29 +184,14 @@ const {
     transform: rotate(45deg);
   }
   details[open] summary::after { transform: rotate(225deg); margin-top: .2rem; }
-  .dropdown {
-    position: absolute;
-    top: 100%;
-    left:0;
-    max-height: 65vh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: .5rem 1rem;
-    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,1));
-    color: var(--color-text, #f2f3ef);
-    /* border: 1px solid var(--dropdown-border); */
-    /* box-shadow: 0 .7rem 1rem rgb(0 0 0 / 35%); */
-    backdrop-filter: blur(10px);
-    border-radius:0 0 1rem 1rem;
-  }
   .desktop-dropdown {
     inset-inline-end: 0;
     min-inline-size: 12rem;
     /* border-radius: .4rem; */
   }
   .mobile-dropdown { inset-inline: 0; }
-  .dropdown a { display: flex; padding-inline: .35rem; }
-  .dropdown a:focus-visible { outline-color: var(--color-accent, #85c982); }
+  .farm-dropdown a { display: flex; padding-inline: .35rem; }
+  .farm-dropdown a:focus-visible { outline-color: var(--color-accent, #85c982); }
   .season-divider {
     padding: .5rem .35rem .25rem;
     font-size: .875rem;
@@ -273,12 +223,12 @@ const {
     transition: transform 0.3s ease-in-out;
   }
 
-  :is(summary, .dropdown a) > .menu-expanding-underline::after {
+  :is(summary, .farm-dropdown a) > .menu-expanding-underline::after {
     bottom: -0.2rem;
   }
 
   .menu-expanding-underline:is(:hover, :focus-visible)::after,
-  :is(summary, .dropdown a):is(:hover, :focus-visible) > .menu-expanding-underline::after {
+  :is(summary, .farm-dropdown a):is(:hover, :focus-visible) > .menu-expanding-underline::after {
     transform: scaleX(1);
   }
 

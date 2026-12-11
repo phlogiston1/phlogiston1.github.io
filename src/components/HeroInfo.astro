@@ -7,18 +7,56 @@ import { Icon } from 'astro-icon/components'
 import "../styles/global.css";
 
 import general from "../data/general.json"
+
+const weekdays = [
+    ["Mon", "Monday"],
+    ["Tue", "Tuesday"],
+    ["Wed", "Wednesday"],
+    ["Thu", "Thursday"],
+    ["Fri", "Friday"],
+    ["Sat", "Saturday"],
+    ["Sun", "Sunday"],
+] as const;
+const week = weekdays.map(([day, label]) => ({
+    day,
+    label,
+    hours: (typeof general.hours === "string" ? general.hours : general.hours?.[day])?.trim() || "Hours unavailable",
+}));
+const today = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "short",
+}).format(new Date());
+const todayHours = week.find(({ day }) => day === today)?.hours;
 ---
 
 <div class="container">
     <Image class="hero-logo" src={Logo} alt={general.name} />
     <h1 class="hero-text">{general.name}</h1>
     <ul class="info">
-        <li class="hero-hours" tabindex="0">
-            <Icon class="icon" name="basil:clock-outline" aria-hidden="true" />
-            <span class="hours-labels">
-                <span class="hours-time">{general.hours}</span>
-                <span class="hours-status" data-farm-status></span>
-            </span>
+        <li>
+            <details class="hero-hours">
+                <summary class="hours-toggle">
+                    <Icon class="icon" name="basil:clock-outline" aria-hidden="true" />
+                    <span class="sr-only">Farm store hours today</span>
+                    <span class="hours-labels">
+                        <span class="hours-time" data-today-hours>{todayHours}</span>
+                        <span class="hours-status" data-hours-status aria-hidden="true"></span>
+                    </span>
+                </summary>
+                <div class="farm-dropdown hours-week" tabindex="0">
+                    <table>
+                        <caption class="sr-only">Weekly farm store hours</caption>
+                        <tbody>
+                            {week.map(({ day, label, hours }) => (
+                                <tr data-hours-day={day} aria-current={day === today ? "date" : undefined}>
+                                    <th scope="row">{label}</th>
+                                    <td>{hours}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </details>
         </li>
         <!-- <li><Icon class="icon" name="basil:location-outline" />New Hartford, CT</li> -->
         <li>
@@ -34,6 +72,7 @@ import general from "../data/general.json"
 </div>
 
 <script>
+import { animateDropdown } from "../scripts/dropdown";
 
 let i = 0;
 let j = 0;
@@ -75,27 +114,124 @@ if(typewriter && excerpts.length){
     periodicTask();
 }
 
-const farmStatusLabels = document.querySelectorAll("[data-farm-status]");
-if (farmStatusLabels.length) {
+const hours = document.querySelector<HTMLDetailsElement>(".hero-hours");
+const hoursToggle = hours?.querySelector("summary");
+const hoursWeek = hours?.querySelector<HTMLElement>(".hours-week");
+const todayHoursLabel = hours?.querySelector("[data-today-hours]");
+const hoursStatus = hours?.querySelector("[data-hours-status]");
+
+function minutesAfterMidnight(value: string) {
+    const match = value.trim().match(/^(\d{1,2})(?::([0-5]\d))?\s*(?:([ap])\.?m\.?)?$/i);
+    if (!match) return;
+
+    const [, rawHour, rawMinute, period] = match;
+    const hour = Number(rawHour);
+    const minute = Number(rawMinute ?? 0);
+    if (!period) {
+        if (rawMinute && (hour < 24 || (hour === 24 && minute === 0))) return hour * 60 + minute;
+        return;
+    }
+    if (hour >= 1 && hour <= 12) {
+        return (hour % 12 + (period.toLowerCase() === "p" ? 12 : 0)) * 60 + minute;
+    }
+}
+
+function parseOpeningPeriods(value: string) {
+    if (/^closed$/i.test(value.trim())) return [];
+    if (/^(?:open )?24 hours$/i.test(value.trim())) return [{ start: 0, end: 1440 }];
+
+    const periods: { start: number; end: number }[] = [];
+    for (const range of value.split(/[,;]/)) {
+        const parts = range.split(/\s*(?:[-–—]|\bto\b)\s*/i);
+        if (parts.length !== 2) return;
+        const start = minutesAfterMidnight(parts[0]);
+        const end = minutesAfterMidnight(parts[1]);
+        if (start === undefined || end === undefined || start === 1440) return;
+        periods.push({ start, end });
+    }
+    return periods;
+}
+
+if (hours && hoursToggle && hoursWeek && todayHoursLabel && hoursStatus) {
+    const dropdown = animateDropdown(hours, hoursWeek);
+    const hero = hours.closest(".hero");
+    const fitHoursWeek = () => {
+        const bottom = Math.min(window.innerHeight, hero?.getBoundingClientRect().bottom ?? window.innerHeight);
+        const available = bottom - hoursToggle.getBoundingClientRect().bottom;
+        hoursWeek.style.setProperty("--hours-week-space", `${Math.max(0, available - 8)}px`);
+    };
+    const syncStatusLabel = () => {
+        const showStatus = dropdown.expanded && !!hoursStatus.textContent;
+        todayHoursLabel.setAttribute("aria-hidden", String(showStatus));
+        hoursStatus.setAttribute("aria-hidden", String(!showStatus));
+    };
+    const setHoursExpanded = (open: boolean) => {
+        if (open) fitHoursWeek();
+        dropdown.setExpanded(open);
+        hours.toggleAttribute("data-hours-expanded", open);
+        syncStatusLabel();
+    };
+
+    const days = Array.from(hours.querySelectorAll<HTMLTableRowElement>("[data-hours-day]"), (row) => {
+        const label = row.cells[1].textContent ?? "";
+        return { row, label, periods: parseOpeningPeriods(label) };
+    });
     const farmClock = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/New_York",
+        weekday: "short",
         hour: "numeric",
+        minute: "numeric",
         hourCycle: "h23",
     });
 
-    function updateFarmStatus() {
-        const now = new Date();
-        const hour = Number(farmClock.format(now));
-        const status = hour >= 9 && hour < 18 ? "Open Now" : "Now Closed";
+    const updateToday = () => {
+        const clock = Object.fromEntries(farmClock.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+        const todayIndex = days.findIndex(({ row }) => row.dataset.hoursDay === clock.weekday);
+        if (todayIndex < 0) return;
 
-        for (const label of farmStatusLabels) {
-            label.textContent = status;
-        }
+        hours.querySelector("[aria-current]")?.removeAttribute("aria-current");
+        const today = days[todayIndex];
+        today.row.setAttribute("aria-current", "date");
+        todayHoursLabel.textContent = today.label;
 
-        window.setTimeout(updateFarmStatus, 60_000 - (now.getTime() % 60_000));
-    }
+        const minutes = Number(clock.hour) * 60 + Number(clock.minute);
+        const yesterday = days[(todayIndex + days.length - 1) % days.length];
+        const openFromYesterday = yesterday.periods?.some(({ start, end }) => end < start && minutes < end);
+        const openToday = today.periods?.some(({ start, end }) => minutes >= start && (end < start || minutes < end));
+        hoursStatus.textContent = openToday || openFromYesterday ? "Open Now" : today.periods ? "Now Closed" : "";
+        syncStatusLabel();
+    };
+    updateToday();
+    window.setInterval(updateToday, 60_000);
+    document.addEventListener("visibilitychange", updateToday);
 
-    updateFarmStatus();
+    hours.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") setHoursExpanded(true);
+    });
+    hours.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse" && !hours.querySelector(":focus-visible")) setHoursExpanded(false);
+    });
+    hoursToggle.addEventListener("focus", () => {
+        if (hoursToggle.matches(":focus-visible")) setHoursExpanded(true);
+    });
+    hoursToggle.addEventListener("click", (event) => {
+        event.preventDefault();
+        setHoursExpanded(!dropdown.expanded);
+    });
+    window.addEventListener("resize", () => {
+        if (dropdown.expanded) fitHoursWeek();
+    });
+    hours.addEventListener("focusout", (event) => {
+        if (event.relatedTarget instanceof Node && !hours.contains(event.relatedTarget)) setHoursExpanded(false);
+    });
+    document.addEventListener("click", (event) => {
+        if (event.target instanceof Node && !hours.contains(event.target)) setHoursExpanded(false);
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !dropdown.expanded) return;
+        if (hours.contains(document.activeElement)) hoursToggle.focus();
+        setHoursExpanded(false);
+    });
 }
 </script>
 
@@ -149,11 +285,24 @@ if (farmStatusLabels.length) {
         color: #a2a3a0;
     }
 
+    .hero-hours {
+        position: relative;
+    }
+
+    .hours-toggle {
+        list-style: none;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .hours-toggle::-webkit-details-marker {
+        display: none;
+    }
+
     .hours-labels {
         display: inline-grid;
         overflow: hidden;
         vertical-align: middle;
-        white-space: nowrap;
     }
 
     .hours-labels > span {
@@ -165,17 +314,56 @@ if (farmStatusLabels.length) {
         transform: translateY(100%);
     }
 
-    .hero-hours:is(:hover, :focus-visible):has(.hours-status:not(:empty)) .hours-time {
+    .hero-hours[data-hours-expanded] .hours-labels:has(.hours-status:not(:empty)) .hours-time {
         transform: translateY(-100%);
     }
 
-    .hero-hours:is(:hover, :focus-visible) .hours-status {
+    .hero-hours[data-hours-expanded] .hours-status {
         transform: translateY(0);
     }
 
-    .hero-hours:focus-visible {
+    .hours-week {
+        z-index: 2;
+        inline-size: 14rem;
+        max-inline-size: calc(100vw - 4rem);
+        max-block-size: min(65vh, var(--hours-week-space, 35svh));
+    }
+
+    .hours-week table {
+        width: 100%;
+    }
+
+    .hours-week th,
+    .hours-week td {
+        padding-block: 0.2rem;
+    }
+
+    .hours-week th {
+        padding-inline-end: 0.75rem;
+        font-weight: inherit;
+        text-align: start;
+    }
+
+    .hours-week td {
+        text-align: end;
+        overflow-wrap: anywhere;
+    }
+
+    .hours-week [aria-current] {
+        color: var(--color-text, #fff);
+        font-weight: 600;
+    }
+
+    .hours-toggle:focus-visible,
+    .hours-week:focus-visible {
         outline: 2px solid var(--color-accent, #85c982);
         outline-offset: 2px;
+    }
+
+    @media (max-width: 480px) {
+        .info {
+            gap: 1rem;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

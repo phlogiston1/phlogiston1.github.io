@@ -1,8 +1,16 @@
 {
     "name": "Gresczyk Farms",
-    "hours": "9AM-6PM",
+    "hours": {
+        "Mon": "9AM-6PM",
+        "Tue": "9AM-6PM",
+        "Wed": "9AM-6PM",
+        "Thu": "9AM-6PM",
+        "Fri": "9AM-6PM",
+        "Sat": "9AM-6PM",
+        "Sun": "9AM-6PM"
+    },
     "address_line_1": "860 Litchfield Turnpike",
-    "address_line_2": "New Hartford, CT 06057",
+    "address_line_2": "New Hartford, CT",
     "google_maps_url": "https://maps.app.goo.gl/adPFmty6pzdcPm3F6",
     "google_maps_iframe": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2972.958086126774!2d-73.00869052319858!3d41.829200668472886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e7a150e50fd6f1%3A0xe37bc5b357ecbdb5!2sGresczyk%20Farms!5e0!3m2!1sen!2sus!4v1796690420565!5m2!1sen!2sus",
     "apple_maps_url": "",

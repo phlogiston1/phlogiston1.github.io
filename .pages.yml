@@ -94,10 +94,18 @@ content:
     fields:
       - { name: name, label: Farm name, type: string, required: true }
       - name: hours
-        label: Displayed farm store hours
-        description: "This changes the hours label. The open/closed badge follows the daily schedule in the site code."
-        type: string
+        label: Weekly farm store hours
+        description: "Enter each day's hours as they should appear, for example 9AM–6PM or Closed."
+        type: object
         required: true
+        fields:
+          - { name: Mon, label: Monday, type: string, required: true }
+          - { name: Tue, label: Tuesday, type: string, required: true }
+          - { name: Wed, label: Wednesday, type: string, required: true }
+          - { name: Thu, label: Thursday, type: string, required: true }
+          - { name: Fri, label: Friday, type: string, required: true }
+          - { name: Sat, label: Saturday, type: string, required: true }
+          - { name: Sun, label: Sunday, type: string, required: true }
       - { name: address_line_1, label: Street address, type: string, required: true }
       - { name: address_line_2, label: "City, state and ZIP", type: string, required: true }
       - { name: google_maps_url, component: google-maps-link }
