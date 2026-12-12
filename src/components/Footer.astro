@@ -19,19 +19,6 @@ const today = farmWeekday.format(new Date());
 
 <Section format={{"background_color": "rgba(0,0,0,0)"}}>
 <div class="container">
-    <div class="socials">
-        <h2>Our Socials</h2>
-        {(general.socials ?? []).map(social => (
-            <a href={social.url} class="social-link"><Icon class="social-icon" name={social.icon} />{social.handle}</a>
-        ))}
-    </div>
-    <div class="contact">
-        <h2>Get In Touch!</h2>
-        <a href=`mailto:${general.email}` class="social-link"><Icon class="contact-icon" name="mdi:email" />{general.email}</a>
-        <a href={`tel:${general.phone}`} class="social-link"><Icon class="contact-icon" name="mdi:phone" />{general.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3')}</a>
-        <p>{general.address_line_1}</p>
-        <p>{general.address_line_2}</p>
-    </div>
     <div class="hours">
         <h2 id="footer-hours-heading">Farm Store Hours</h2>
         <table aria-labelledby="footer-hours-heading">
@@ -44,6 +31,19 @@ const today = farmWeekday.format(new Date());
                 ))}
             </tbody>
         </table>
+    </div>
+    <div class="socials">
+        <h2>Our Socials</h2>
+        {(general.socials ?? []).map(social => (
+            <a href={social.url} class="social-link"><Icon class="social-icon" name={social.icon} />{social.handle}</a>
+        ))}
+    </div>
+    <div class="contact">
+        <h2>Get In Touch!</h2>
+        <a href=`mailto:${general.email}` class="social-link"><Icon class="contact-icon" name="mdi:email" />{general.email}</a>
+        <a href={`tel:${general.phone}`} class="social-link"><Icon class="contact-icon" name="mdi:phone" />{general.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3')}</a>
+        <p>{general.address_line_1}</p>
+        <p>{general.address_line_2}</p>
     </div>
 </div>
 </Section>

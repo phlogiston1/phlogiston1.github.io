@@ -1,0 +1,37 @@
+---
+import { Icon } from "astro-icon/components";
+import general from "../data/general.json"
+---
+
+<div class="darn-link-hover-broken">
+    <p class="container">
+        <a href={`mailto:${general.wholesale_email}`}>
+            <p><Icon name="mdi:email" class="icon"/>Email {general.wholesale_email}</p>
+            <p class="footer">for more information</p>
+        </a>
+    </p>
+</div>
+
+<style>
+    p{
+        font-size:1.5rem;
+    }
+    .darn-link-hover-broken{
+        color: rgb(150,150,150);
+    }
+    .darn-link-hover-broken:hover{
+        color: rgb(255,255,255);
+    }
+
+    .icon{
+        display:inline;
+        font-size:2rem;
+        margin-right:0.5rem;
+    }
+    .footer{
+        font-size:1rem;
+    }
+    .container{
+        margin-top:2rem;
+    }
+</style>
