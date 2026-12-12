@@ -112,3 +112,7 @@ ordering strategy:
 - add check to not load image slideshows before background video is loaded
 - add the other directory buttons
 - wholesale contact button
+
+
+CSA Info to include:
+- 

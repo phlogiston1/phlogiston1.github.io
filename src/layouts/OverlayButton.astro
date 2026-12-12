@@ -8,26 +8,20 @@ interface Props {
   color?: string;
   text_color?: string;
   background_color?: string;
+  wide?: boolean;
 }
 
 const {
   text,
   title = text,
-  color = "var(--color-accent, #85c982)",
-  text_color = "var(--color-surface, #242626)",
-    background_color = "var(--color-background, #ffffff)",
+  color,
+  text_color,
+  wide,
 } = Astro.props;
 ---
 
-<overlay-button>
-  <button
-    class="overlay-trigger"
-    type="button"
-    aria-haspopup="dialog"
-    style={{ "--button-color": color, "--button-text-color": text_color }}
-  >
-    {text}
-  </button>
+<overlay-button class:list={{ wide }}>
+  <NiceButton text={text} color={color} text_color={text_color} wide={wide} aria-haspopup="dialog" />
 
   <template>
     <dialog class="overlay-dialog" aria-label={title}>
@@ -95,27 +89,15 @@ const {
     display: inline-block;
   }
 
-  .overlay-trigger{
-    min-height: 44px;
-    padding: 0.5rem 0.9rem;
-    border: 0;
-    border-radius: 0.3rem;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
+  overlay-button.wide {
+    display: block;
+    width: 100%;
   }
 
-  .overlay-trigger {
-    background-color: var(--button-color);
-    color: var(--button-text-color);
-  }
-
-  .overlay-trigger:hover,
   .overlay-dismiss:hover {
     filter:brightness(1.2);
   }
 
-  .overlay-trigger:focus-visible,
   .overlay-dismiss:focus-visible {
     outline: 2px solid var(--color-accent, #85c982);
     outline-offset: 2px;

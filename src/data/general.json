@@ -51,11 +51,21 @@
     "CSA_info": {
         "display_items": ["squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers","squash", "broccoli", "peppers"],
         "num_members": "000",
-        "full_share_cost": "$000",
-        "full_share_value": "$000",
-        "full_share_savings": "00%",
-        "part_share_cost": "$000",
-        "part_share_value": "$000",
-        "part_share_savings": "00%"
+        "shares": [
+            {
+                "type": "Full Share",
+                "color": "#85c982",
+                "weekly_produce_value": "$34",
+                "weeks": "18",
+                "total_cost": "$600"
+            },
+            {
+                "type": "Partial Share",
+                "color": "#c398c6",
+                "weekly_produce_value": "$23",
+                "weeks": "18",
+                "total_cost": "$400"
+            }
+        ]
     }
 }
