@@ -50,22 +50,56 @@
     ],
     "CSA_info": {
         "display_items": ["squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers", "squash", "broccoli", "peppers","squash", "broccoli", "peppers"],
-        "num_members": "000",
-        "shares": [
+        "num_members": "100",
+        "share_tabs":[
             {
-                "type": "Full Share",
-                "color": "#85c982",
-                "weekly_produce_value": "$34",
-                "weeks": "18",
-                "total_cost": "$600"
+                "title": "New Hartford",
+                "start-date": "June 22nd",
+                "end-date": "October 9th",
+                "shares": [
+                    {
+                        "type": "Full Share",
+                        "color": "#85c982",
+                        "weekly_produce_value": "$34",
+                        "weeks": "18",
+                        "total_cost": 600
+                    },
+                    {
+                        "type": "Partial Share",
+                        "color": "#c398c6",
+                        "weekly_produce_value": "$23",
+                        "weeks": "18",
+                        "total_cost": 400
+                    }
+                ]
             },
             {
-                "type": "Partial Share",
-                "color": "#c398c6",
-                "weekly_produce_value": "$23",
-                "weeks": "18",
-                "total_cost": "$400"
+                "title": "Southington",
+                "start-date": "June 26th",
+                "end-date": "September 25th",
+                "shares": [
+                    {
+                        "type": "Full Share",
+                        "color": "#85c982",
+                        "weekly_produce_value": "$34",
+                        "weeks": "14",
+                        "total_cost": 466.67
+                    },
+                    {
+                        "type": "Partial Share",
+                        "color": "#c398c6",
+                        "weekly_produce_value": "$23",
+                        "weeks": "14",
+                        "total_cost": 311.11
+                    }
+                ]
             }
-        ]
+        ],
+        "discounts": {
+            "january": 0.95,
+            "february": 0.96,
+            "march": 0.97,
+            "april": 0.98
+        }
     }
 }

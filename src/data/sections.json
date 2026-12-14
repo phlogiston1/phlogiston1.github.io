@@ -167,8 +167,8 @@
             "image_urls": [],
 
             "seasons": [{
-                "start": "06-01",
-                "end": "10-31"
+                "start": "01-01",
+                "end": "06-26"
             }],
             "priority": 0,
             "hideOutOfSeason": false
@@ -193,6 +193,23 @@
             }],
             "priority": 9,
             "hideOutOfSeason": false
+        },
+        {
+            "id": "egg-hunt",
+            "title": "Spring Fling & Easter Egg Hunt",
+            "content": "Bring the family to our New Hartford garden center for our Spring Fling and Easter egg hunt. In past years, kids have hunted for eggs among the pansies and decorated pots in the greenhouse. While you’re here, browse the vendors, grab a bite from one of the food trucks, and pick out a few spring flowers to take home.",
+            "image_urls": [
+                "/media/egg-hunt/1-1a9062baa147.webp",
+                "/media/egg-hunt/2-657de04db5c8.webp",
+                "/media/egg-hunt/3-4600e6f498b4.webp"
+            ],
+
+            "seasons": [{
+                "start": "03-15",
+                "end": "04-30"
+            }],
+            "priority": 10,
+            "hideOutOfSeason": false
         }
     ],
     "formats":[
@@ -207,7 +224,7 @@
         },
         {
             "color": null,
-            "background_color": "rgba(50,50,50,0.7)",
+            "background_color": "rgba(50,50,50,0.6)",
             "background_image_url": null,
             "reverse_direction": true,
             "inset": false,
@@ -216,7 +233,7 @@
         },
         {
             "color": null,
-            "background_color": "rgba(28,28,41,1)",
+            "background_color": "#343c47",
             "background_image_url": null,
             "reverse_direction": false,
             "inset": false,
@@ -226,7 +243,7 @@
 
         {
             "color": null,
-            "background_color": null,
+            "background_color": "rgba(28,28,41,1)",
             "background_image_url": null,
             "reverse_direction": true,
             "inset": true,
@@ -238,7 +255,7 @@
             "color": null,
             "background_color": null,
             "background_image_url": null,
-            "reverse_direction": true,
+            "reverse_direction": false,
             "inset": false,
             "divider": "left-to-right",
             "bottom_divider": "right-to-left"
@@ -254,9 +271,9 @@
         },
         {
             "color": null,
-            "background_color": null,
+            "background_color": "#343c47",
             "background_image_url": null,
-            "reverse_direction": true,
+            "reverse_direction": false,
             "inset": false,
             "divider": "left-to-right",
             "bottom_divider": "right-to-left"
@@ -274,9 +291,18 @@
             "color": null,
             "background_color": null,
             "background_image_url": null,
-            "reverse_direction": true,
+            "reverse_direction": false,
             "inset": false,
             "divider": "inverse-peak-center",
+            "bottom_divider": "peak-center"
+        },
+        {
+            "color": null,
+            "background_color": "#343c4799",
+            "background_image_url": null,
+            "reverse_direction": true,
+            "inset": false,
+            "divider": null,
             "bottom_divider": "peak-center"
         }
     ]

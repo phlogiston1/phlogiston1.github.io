@@ -1,12 +1,15 @@
 ---
 import general from "../data/general.json"
+import { getCsaPricing } from "../data/csa-pricing";
 import OverlayButton from "../layouts/OverlayButton.astro";
 import "../styles/global.css"
 import NiceButton from "./NiceButton.astro";
 
-const { display_items, num_members, shares } = general.CSA_info;
+const { display_items, num_members, share_tabs, discounts } = general.CSA_info;
+const { formatPrice, discountLabel } = getCsaPricing(discounts);
 ---
 
+<!-- Showcase some choice offerings -->
 <div class="display-items-viewport">
     <div class="display-items" role="region" aria-label="CSA produce" tabindex="0">
         {display_items.map(item_name => (
@@ -14,28 +17,208 @@ const { display_items, num_members, shares } = general.CSA_info;
         ))}
     </div>
 </div>
-<div class="container">
+
+
+<csa-share-tabs class="container" data-discounts={JSON.stringify(discounts)}>
+    <!-- FUN GRAPHIC -->
     <div class="info">
-        <div class="members"><span class="members-label mobile-only">Join</span><span class="num-members">{num_members}</span><span class="members-label">members<span class="mobile-only">:</span></span></div>
-        <div class="shares">
-            {shares.map(share => (
-                <div class="share-summary" style={`border-color:${share.color}`}>
-                    <div class="type" style={`background-color:${share.color}`}>{share.type}</div>
-                    <div class="weekly-value">Worth at least {share.weekly_produce_value}/week for {share.weeks} weeks</div>
-                    <div class="cost" style={`background-color:${share.color}`}><span><strong>{share.total_cost}</strong></span></div>
+        <div class="members"><span class="members-label">join</span><span class="num-members">{num_members}</span><span class="members-label">members</span></div>
+        {share_tabs.length > 1 && (
+            <div class="tab-strip" hidden>
+                <p class="tab-label" id="csa-tab-label">{share_tabs.length === 2 ? "Pickup Locations:" : "Pickup Locations:"}</p>
+                <div class="tab-list" role="tablist" aria-labelledby="csa-tab-label" style={{ "--tab-count": share_tabs.length }}>
+                    {share_tabs.map((tab, index) => (
+                        <button
+                            class="tab"
+                            id={`csa-tab-${index}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={index === 0 ? "true" : "false"}
+                            aria-controls={`csa-panel-${index}`}
+                            tabindex={index === 0 ? 0 : -1}
+                        >
+                            {tab.title}
+                        </button>
+                    ))}
                 </div>
-            ))}
-        </div>
+            </div>
+        )}
+        {share_tabs.map((tab, index) => (
+            <section class="share-panel" id={`csa-panel-${index}`} aria-label={tab.title}>
+                <p class="share-dates">
+                    <strong class="share-location">{tab.title}</strong>
+                    <span>{tab["start-date"]} – {tab["end-date"]}</span>
+                </p>
+                <div class="share-rows">
+                    {tab.shares.map(share => (
+                        <div class="share-summary" style={{ "--share-color": share.color }}>
+                            <div class="type"><span class="share-text">{share.type}</span></div>
+                            <div class="weekly-value">
+                                <span class="share-text">
+                                    <span class="weekly-line">
+                                        Worth at least <span class="share-accent">{share.weekly_produce_value}/week</span> for <span class="share-accent animated-value"><span data-animate-value>{share.weeks}</span></span> weeks
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="cost" data-base-price={share.total_cost}>
+                                <span class="share-text">
+                                    <span class="price-summary">
+                                        <strong class="animated-value"><span data-animate-value>{formatPrice(share.total_cost)}</span></strong>
+                                        <small class="discount-note" hidden={!discountLabel}>{discountLabel}</small>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        ))}
     </div>
+
+    {
+/*
+"How It Works" contents: 
+
+ 1. Sign up between [start - end]
+ 2. Choose your pickup day
+        [available days]
+ 2.
+
+*/
+    }
+
+    <!-- ACTION BUTTONS & Popup Content -->
     <div class="buttons">
-        <div class="signup"> 
-            <OverlayButton wide={true} text="How It Works"></OverlayButton>
+        <div class="signup">
+            <OverlayButton wide={true} text="How It Works">
+
+            </OverlayButton>
         </div>
         <div class="signup"> 
             <NiceButton wide={true} href="" color="var(--color-feature-accent)" text="Sign Up"/>
         </div>
     </div>
-</div>
+</csa-share-tabs>
+
+<script>
+    import { getCsaPricing } from "../data/csa-pricing";
+
+    function animateShareText(previousPanel: HTMLElement, nextPanel: HTMLElement) {
+        const labelSelector = "[data-animate-value]:not(.outgoing-text)";
+        const previousLabels = previousPanel.querySelectorAll<HTMLElement>(labelSelector);
+        const animations: Animation[] = [];
+        const timing = { duration: 320, easing: "ease-out" };
+
+        nextPanel.querySelectorAll<HTMLElement>(labelSelector).forEach((label, index) => {
+            const previousLabel = previousLabels[index];
+            if (previousLabel?.textContent === label.textContent) return;
+
+            if (previousLabel) {
+                const outgoing = previousLabel.cloneNode(true) as HTMLElement;
+                outgoing.classList.add("outgoing-text");
+                outgoing.setAttribute("aria-hidden", "true");
+                label.after(outgoing);
+
+                const exit = outgoing.animate(
+                    [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
+                    { ...timing, fill: "forwards" },
+                );
+                const removeOutgoing = () => outgoing.remove();
+                void exit.finished.then(removeOutgoing, removeOutgoing);
+                animations.push(exit);
+            }
+
+            animations.push(label.animate(
+                [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
+                timing,
+            ));
+        });
+
+        return animations;
+    }
+
+    class CsaShareTabs extends HTMLElement {
+        connectedCallback() {
+            const { formatPrice, discountLabel } = getCsaPricing(JSON.parse(this.dataset.discounts ?? "{}"));
+            this.querySelectorAll<HTMLElement>("[data-base-price]").forEach((cost) => {
+                const amount = cost.querySelector("[data-animate-value]:not(.outgoing-text)");
+                const note = cost.querySelector<HTMLElement>(".discount-note");
+                if (!amount || !note) return;
+
+                amount.textContent = formatPrice(cost.dataset.basePrice ?? "");
+                note.textContent = discountLabel;
+                note.hidden = !discountLabel;
+            });
+
+            const strip = this.querySelector<HTMLElement>(".tab-strip");
+            const tabList = strip?.querySelector<HTMLElement>(".tab-list");
+            if (!strip?.hidden || !tabList) return;
+
+            const tabs = Array.from(tabList.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+            const panels = Array.from(this.querySelectorAll<HTMLElement>(".share-panel"));
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            let activeIndex = 0;
+            let textAnimations: Animation[] = [];
+
+            const selectTab = (index: number) => {
+                if (index === activeIndex) return;
+
+                textAnimations.forEach(animation => animation.cancel());
+                const previousPanel = panels[activeIndex];
+                const nextPanel = panels[index];
+
+                tabs[activeIndex].setAttribute("aria-selected", "false");
+                tabs[activeIndex].tabIndex = -1;
+                previousPanel.hidden = true;
+
+                tabs[index].setAttribute("aria-selected", "true");
+                tabs[index].tabIndex = 0;
+                nextPanel.hidden = false;
+                textAnimations = reducedMotion.matches ? [] : animateShareText(previousPanel, nextPanel);
+                tabList.style.setProperty("--active-tab", String(index));
+                activeIndex = index;
+            };
+
+            tabs.forEach((tab, index) => {
+                const panel = panels[index];
+                panel.setAttribute("role", "tabpanel");
+                panel.setAttribute("aria-labelledby", tab.id);
+                panel.tabIndex = 0;
+                panel.hidden = index !== activeIndex;
+                tab.addEventListener("click", () => selectTab(index));
+
+                tab.addEventListener("keydown", (event) => {
+                    let nextIndex: number;
+                    switch (event.key) {
+                        case "ArrowLeft":
+                            nextIndex = (index + tabs.length - 1) % tabs.length;
+                            break;
+                        case "ArrowRight":
+                            nextIndex = (index + 1) % tabs.length;
+                            break;
+                        case "Home":
+                            nextIndex = 0;
+                            break;
+                        case "End":
+                            nextIndex = tabs.length - 1;
+                            break;
+                        default:
+                            return;
+                    }
+
+                    event.preventDefault();
+                    selectTab(nextIndex);
+                    tabs[nextIndex].focus();
+                });
+            });
+
+            this.setAttribute("data-tabs-ready", "");
+            strip.hidden = false;
+        }
+    }
+
+    customElements.define("csa-share-tabs", CsaShareTabs);
+</script>
 
 <style>
     .display-items-viewport{
@@ -69,6 +252,63 @@ const { display_items, num_members, shares } = general.CSA_info;
         display:flex;
         flex-direction: column;
     }
+    .tab-strip{
+        max-inline-size:100%;
+        justify-self:center;
+        overflow-x:auto;
+    }
+    .tab-strip:not([hidden]){
+        display:flex;
+        align-items:center;
+        gap:0.625rem;
+    }
+    .tab-label{
+        font-size:0.9rem;
+        font-weight:600;
+        line-height:1.2;
+        text-align:start;
+    }
+    .tab-list{
+        --tab-inset:0.25rem;
+        position:relative;
+        isolation:isolate;
+        display:grid;
+        flex:none;
+        grid-template-columns:repeat(var(--tab-count), minmax(0, 1fr));
+        inline-size:max-content;
+        padding:var(--tab-inset);
+        border-radius:999px;
+        background:var(--color-surface);
+        box-shadow:inset 0 0 0 1px rgb(255 255 255 / 15%);
+    }
+    .tab-list::before{
+        content:"";
+        position:absolute;
+        inset-block:var(--tab-inset);
+        inset-inline-start:var(--tab-inset);
+        inline-size:calc((100% - 2 * var(--tab-inset)) / var(--tab-count));
+        border-radius:999px;
+        background:var(--color-accent);
+        transform:translateX(calc(var(--active-tab, 0) * 100%));
+        pointer-events:none;
+    }
+    .tab{
+        position:relative;
+        min-block-size:2.25rem;
+        padding-inline:0.875rem;
+        border-radius:999px;
+        font-size:0.9rem;
+        font-weight:600;
+        white-space:nowrap;
+        cursor:pointer;
+    }
+    .tab[aria-selected="true"]{
+        color:var(--color-surface);
+    }
+    .tab:focus-visible{
+        outline:2px solid currentColor;
+        outline-offset:-2px;
+    }
     .members{
         font-size: clamp(1.5rem, 5vw, 4rem);
         display:flex;
@@ -77,42 +317,89 @@ const { display_items, num_members, shares } = general.CSA_info;
         justify-content: center;
         background-color: var(--color-accent);
         color: var(--color-surface);
-        padding:1rem;
+        padding:0.5rem;
+        padding-inline:1.5rem;
         border-radius:1rem;
+        line-height: 75%;
     }
     .members-label{
         font-size:1rem;
     }
     .info{
         width:100%;
-        display:flex;
-        gap:1rem;
+        display:grid;
+        gap:0.75rem 1rem;
     }
-    .shares{
+    .share-panel:not([hidden]){
         display:grid;
         gap:0.75rem;
-        flex:1;
+        min-inline-size:0;
+    }
+    .share-rows{
         align-self:center;
-        min-inline-size: 0;
+        display:grid;
+        gap:0.75rem;
+    }
+    .share-dates{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:0.25rem 0.75rem;
+        font-size:0.95rem;
+        text-align:center;
+    }
+    [data-tabs-ready] .share-location{
+        display:none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .tab-list::before{
+            transition:transform 260ms ease;
+        }
     }
     .share-summary{
         display:grid;
-        grid-template-columns:minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 0.9fr);
+        grid-template-columns:minmax(0, 1fr) minmax(max-content, 1.7fr) minmax(0, 0.9fr);
         font-size:clamp(0.8rem, 1.5vw, 1.5rem);
     }
 
     .share-summary > div{
+        display:grid;
+        overflow:clip;
+    }
+    .share-text{
         display:grid;
         place-items:center;
         padding:0.5rem 0.75rem;
         text-align:center;
         overflow-wrap: anywhere;
     }
+    .weekly-line{
+        white-space:nowrap;
+        font-variant-numeric:tabular-nums;
+    }
+    .share-accent{
+        color:var(--share-color, var(--color-accent));
+    }
+    .animated-value{
+        position:relative;
+        display:inline-grid;
+        overflow:visible clip;
+        white-space:nowrap;
+        font-variant-numeric:tabular-nums;
+    }
+    .outgoing-text{
+        position:absolute;
+        inset:0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        pointer-events:none;
+    }
 
     .type{
         font-weight: 600;
         text-transform:uppercase;
-        background-color: var(--color-feature-accent);
+        background-color: var(--share-color, var(--color-feature-accent));
         color: var(--color-feature-surface);
     }
 
@@ -121,13 +408,73 @@ const { display_items, num_members, shares } = general.CSA_info;
     }
 
     .cost{
-        background-color: var(--color-accent);
+        container-type:inline-size;
+        background-color: var(--share-color, var(--color-accent));
         color: var(--color-surface);
+    }
+    .price-summary{
+        display:grid;
+        inline-size:100%;
+        grid-template-rows:1fr auto 1fr;
+        justify-items:center;
+    }
+    .price-summary > .animated-value{
+        grid-row:2;
+    }
+    .discount-note{
+        grid-row:3;
+        font-size:0.65rem;
+        line-height:1.15;
+    }
+    @container (width >= 14rem) {
+        .price-summary{
+            grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr);
+            grid-template-rows:auto;
+            align-items:center;
+            column-gap:0.35rem;
+        }
+        .price-summary > .animated-value{
+            grid-area:1 / 2;
+        }
+        .discount-note{
+            grid-area:1 / 3;
+            justify-self:start;
+            text-align:start;
+        }
     }
 
     @media (width > 768px) {
         .info{
             margin-block-start:1rem;
+            grid-template-columns:auto minmax(0, 1fr);
+        }
+        .info:not(:has(.tab-strip[hidden])){
+            grid-template-areas:
+                ". panel"
+                "members panel";
+        }
+        .info:has(.tab-strip:not([hidden])){
+            grid-template-areas:
+                "tabs tabs"
+                ". panel"
+                "members panel";
+        }
+        .tab-strip{
+            grid-area:tabs;
+        }
+        .members{
+            grid-column:1;
+            align-self:center;
+        }
+        .share-panel{
+            grid-column:2;
+        }
+        .info:not(:has(.tab-strip[hidden])) > .members{
+            grid-area:members;
+        }
+        .info:not(:has(.tab-strip[hidden])) > .share-panel:not([hidden]){
+            grid-area:panel;
+            grid-template-rows:subgrid;
         }
 
         .share-summary{
@@ -135,8 +482,11 @@ const { display_items, num_members, shares } = general.CSA_info;
         }
 
         .share-summary > div{
-            padding-inline:calc(var(--chevron-size) + 0.375rem);
             clip-path:polygon(0 0, calc(100% - var(--chevron-size)) 0, 100% 50%, calc(100% - var(--chevron-size)) 100%, 0 100%, var(--chevron-size) 50%);
+        }
+
+        .share-text{
+            padding-inline:calc(var(--chevron-size) + 0.375rem);
         }
 
         .share-summary > div + div{
@@ -159,8 +509,8 @@ const { display_items, num_members, shares } = general.CSA_info;
 
     @media (max-width: 768px) {
         .info{
-            flex-direction:column;
-            align-items: center;
+            grid-template-columns:minmax(0, 1fr);
+            justify-items:center;
         }
         .members{
             flex-direction: row;
@@ -169,27 +519,30 @@ const { display_items, num_members, shares } = general.CSA_info;
             background:none;
             color:white;
             padding-bottom:0;
+                        display:none;
         }
         .members-label{
             font-size:inherit;
             margin-inline:0.5rem;
         }
-        .shares{
+        .share-panel{
             width:min(100%, 32rem);
         }
         .share-summary{
             grid-template-columns:minmax(0, 1fr);
-            border: 2px solid;
+            border: 2px solid var(--share-color, var(--color-accent));
             border-radius:2rem;
             overflow:hidden;
             font-size:clamp(1rem, 4vw, 1.25rem);
         }
         .type{
-            background-color: var(--color-accent);
             color: var(--color-surface);
         }
         .weekly-value{
             background:transparent;
+        }
+        .weekly-line{
+            font-size:clamp(0.875rem, 3.75vw, 1em);
         }
 
         .buttons {
@@ -197,6 +550,9 @@ const { display_items, num_members, shares } = general.CSA_info;
         }
     }
     @media (max-width: 500px) {
+        .tab{
+            padding-inline:0.625rem;
+        }
         .signup{
             width:90%;
         }
@@ -205,6 +561,15 @@ const { display_items, num_members, shares } = general.CSA_info;
             flex-direction: column;
             margin-top:2rem;
             gap:1rem;
+        }
+    }
+    @media (max-width: 360px) {
+        .tab-strip:not([hidden]){
+            gap:0.5rem;
+        }
+        .tab{
+            padding-inline:0.375rem;
+            font-size:0.85rem;
         }
     }
 </style>

@@ -148,17 +148,43 @@ content:
         type: object
         fields:
           - { name: display_items, label: Featured produce, type: string, list: true }
-          - name: num_members
-            label: Number of members
-            type: number
-            options:
-              min: 0
-          - { name: full_share_cost, label: Full share cost, type: string }
-          - { name: full_share_value, label: Full share value, type: string }
-          - { name: full_share_savings, label: Full share savings, type: string }
-          - { name: part_share_cost, label: Partial share cost, type: string }
-          - { name: part_share_value, label: Partial share value, type: string }
-          - { name: part_share_savings, label: Partial share savings, type: string }
+          - { name: num_members, label: Number of members, type: string }
+          - name: share_tabs
+            label: Pickup locations
+            description: "The first location is selected when the page opens."
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Location name, type: string, required: true }
+              - { name: start-date, label: Start date, type: string, required: true }
+              - { name: end-date, label: End date, type: string, required: true }
+              - name: shares
+                label: Share options
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: "{type}"
+                fields:
+                  - { name: type, label: Share type, type: string, required: true }
+                  - { name: color, label: Share color, type: string, description: "Enter a CSS color, such as #85c982." }
+                  - { name: weekly_produce_value, label: Weekly produce value, type: string, required: true, description: "Include the dollar sign, for example $34." }
+                  - { name: weeks, label: Number of weeks, type: string, required: true }
+                  - { name: total_cost, label: Total cost before discounts, type: number, required: true, description: "Enter the amount in dollars, for example 600 or 466.67." }
+          - name: discounts
+            label: Early payment discounts
+            description: "Enter the fraction of the total price charged each month. For example, 0.95 gives a 5% discount."
+            type: object
+            fields:
+              - { name: january, label: January, type: number, options: { min: 0, max: 1 } }
+              - { name: february, label: February, type: number, options: { min: 0, max: 1 } }
+              - { name: march, label: March, type: number, options: { min: 0, max: 1 } }
+              - { name: april, label: April, type: number, options: { min: 0, max: 1 } }
 
   - name: farmers-markets
     label: Farmers markets

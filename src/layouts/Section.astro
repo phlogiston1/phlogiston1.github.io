@@ -161,6 +161,10 @@ const section_content_style = format.background_image_url ? `background-color: r
     .section-content {
       flex-direction: column;
       text-align: center;
+        }
+
+    .section-content > :is(.inset_image, .full-image-frame) {
+      order: 1;
     }
   }
 
@@ -197,7 +201,11 @@ const section_content_style = format.background_image_url ? `background-color: r
     height:min-content;
     width:25vw;
     border-radius: 10px;
-    margin-block:1rem;
+    margin-block:2rem;
+  }
+
+  .inset .inset_image {
+    margin: 2rem;
   }
 
   @media (max-width: 768px) {
