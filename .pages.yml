@@ -163,6 +163,7 @@ content:
               - { name: pickup_spot, label: Where to pick up, type: string, required: true }
               - name: pickup_hours
                 label: Weekly pickup schedule
+                description: "Edit the days and hours shown in the CSA How It Works popup."
                 type: object
                 list:
                   min: 1
@@ -185,6 +186,49 @@ content:
                   - { name: weekly_produce_value, label: Weekly produce value, type: string, required: true, description: "Include the dollar sign, for example $34." }
                   - { name: weeks, label: Number of weeks, type: string, required: true }
                   - { name: total_cost, label: Total cost before discounts, type: number, required: true, description: "Enter the amount in dollars, for example 600 or 466.67." }
+          - name: season_report
+            label: Season report graphic
+            description: "Historical data shown at the bottom of the CSA How It Works popup."
+            type: object
+            required: true
+            fields:
+              - { name: title, label: Graphic title, type: string, required: true }
+              - { name: weeks, label: Total weeks in the report, type: number, required: true, options: { min: 1, max: 52 } }
+              - { name: notice_title, label: Disclaimer heading, type: string, required: true }
+              - { name: notice, label: Disclaimer, type: text, required: true, description: 'Use {weeks} to insert the total weeks automatically.' }
+              - { name: value_title, label: Price comparison heading, type: string, required: true }
+              - { name: retail_value_label, label: Retail value label, type: string, required: true }
+              - { name: cost_label, label: Share cost label, type: string, required: true }
+              - { name: above_cost_label, label: Above cost label, type: string, required: true }
+              - { name: below_cost_label, label: Below cost label, type: string, required: true }
+              - { name: value_note, label: Price comparison note, type: text, required: true, description: 'Use {weeks} to insert the total weeks automatically.' }
+              - name: shares
+                label: Share prices and retail values
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"
+                fields:
+                  - { name: name, label: Share name, type: string, required: true }
+                  - { name: fee, label: Share price in dollars, type: number, required: true, options: { min: 0 } }
+                  - { name: value, label: Estimated retail value in dollars, type: number, required: true, options: { min: 0 } }
+              - { name: distribution_title, label: Food-group chart heading, type: string, required: true }
+              - { name: distribution_note, label: Food-group chart note, type: text, required: true }
+              - name: groups
+                label: Food groups
+                type: object
+                list:
+                  min: 1
+                  collapsible:
+                    collapsed: true
+                    summary: "{name}"
+                fields:
+                  - { name: name, label: Food-group name, type: string, required: true }
+                  - { name: count, label: Weeks included, type: number, required: true, options: { min: 0, max: 52 }, description: "Enter a whole number up to the total weeks in the report." }
+                  - { name: color, label: Chart color, type: string, required: true, description: "Use a light hex color, such as #a8db91." }
+              - { name: highlight, label: Harvest highlight, type: text }
           - name: discounts
             label: Early payment discounts
             description: "Enter the fraction of the total price charged each month. For example, 0.95 gives a 5% discount."

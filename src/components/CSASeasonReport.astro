@@ -1,66 +1,64 @@
 ---
 import { Icon } from "astro-icon/components";
+import general from "../data/general.json";
 
-// 2026 CSA Season Report, pp. 1, 6 and 8. Keep these historical fees independent of live pricing.
-const shares = [
-    { name: "Full share", fee: 600, value: 812.50 },
-    { name: "Partial share", fee: 400, value: 493.50 },
-];
-const maxValue = Math.max(...shares.map(share => share.value));
-const weeks = 18;
-const groups = [
-    { name: "Roots & tubers", count: 16, color: "#ffb46d" },
-    { name: "Greens & brassicas", count: 14, color: "#a8db91" },
-    { name: "Fruit", count: 13, color: "#f5a0bc" },
-    { name: "Squash & cucumbers", count: 12, color: "#b9d776" },
-    { name: "Tomatoes & tomatillos", count: 11, color: "#ff8b70" },
-    { name: "Corn", count: 11, color: "#ffdb77" },
-    { name: "Onions, garlic & herbs", count: 11, color: "#e6b6eb" },
-    { name: "Peppers & eggplant", count: 9, color: "#c6a4ec" },
-    { name: "Legumes & celery", count: 6, color: "#73d4ac" },
-    { name: "Eggs, sauces & popcorn", count: 3, color: "#ffe5b5" },
-];
+const report = general.CSA_info.season_report;
+const weeks = Math.max(1, Math.floor(report?.weeks ?? 1));
+const maxAmount = Math.max(1, ...(report?.shares ?? []).flatMap(({ fee, value }) => [fee, value]));
+const currency = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    trailingZeroDisplay: "stripIfInteger",
+});
 ---
 
-<section class="season" aria-labelledby="season-title">
+{report && <section class="season" aria-labelledby="season-title" style={{ "--weeks": weeks }}>
     <header>
         <Icon name="mdi:sprout" aria-hidden="true" />
-        <h3 id="season-title">The 2026 harvest</h3>
+        <h3 id="season-title">{report.title}</h3>
     </header>
-    <p class="notice"><strong>Every season is different.</strong> These 18 weeks are an example. We can’t guarantee the same items, quantities, or value in this year’s CSA.</p>
+    <p class="notice"><strong>{report.notice_title}</strong> {report.notice.replaceAll("{weeks}", String(weeks))}</p>
 
-    <h4>Share price vs. estimated retail value</h4>
-    {shares.map(({ name, fee, value }) => (
-        <div class="share">
-            <div class="labels"><strong>{name}</strong><span><b>${value.toFixed(2)}</b> retail value</span></div>
-            <div class="bar" aria-hidden="true" style={{ width: `${value / maxValue * 100}%` }}>
-                <div style={{ width: `${fee / value * 100}%` }}></div>
+    <h4>{report.value_title}</h4>
+    {report.shares.map(({ name, fee, value }) => {
+        const difference = value - fee;
+        const belowCost = difference < 0;
+        const barTotal = Math.max(value, fee);
+        return (
+            <div class="share">
+                <div class="labels"><strong>{name}</strong><span><b>${value.toFixed(2)}</b> {report.retail_value_label}</span></div>
+                <div class:list={["bar", { shortfall: belowCost }]} aria-hidden="true" style={{ width: `${barTotal / maxAmount * 100}%` }}>
+                    <div style={{ width: `${Math.min(fee, value) / (barTotal || 1) * 100}%` }}></div>
+                </div>
+                <div class="key">
+                    <span>{currency.format(fee)} {report.cost_label}</span>
+                    {difference !== 0 && <span>${Math.abs(difference).toFixed(2)} {belowCost ? report.below_cost_label : report.above_cost_label}</span>}
+                </div>
             </div>
-            <div class="key">
-                <span>${fee} cost</span>
-                <span>${(value - fee).toFixed(2)} above cost</span>
-            </div>
-        </div>
-    ))}
-    <p class="source">Estimated retail value uses the listed prices of individual items across all 18 pickups.</p>
+        );
+    })}
+    <p class="source">{report.value_note.replaceAll("{weeks}", String(weeks))}</p>
 
-    <h4>How often did each food group appear?</h4>
-    <p>Each colored mark counts one week when at least one share size included that group.</p>
+    <h4>{report.distribution_title}</h4>
+    <p>{report.distribution_note}</p>
     <dl>
-        {groups.map(({ name, count, color }) => (
-            <div class="row" style={{ "--crop": color }}>
-                <dt>{name}</dt>
-                <dd>
-                    <span class="marks" aria-hidden="true">
-                        {Array.from({ length: weeks }, (_, i) => <i class:list={{ filled: i < count }} />)}
-                    </span>
-                    <span class="count">{count}<span class="sr-only"> of 18 weeks</span></span>
-                </dd>
-            </div>
-        ))}
+        {report.groups.map(({ name, count, color }) => {
+            const weeksPresent = Math.min(weeks, Math.max(0, Math.floor(count)));
+            return (
+                <div class="row" style={{ "--crop": color }}>
+                    <dt>{name}</dt>
+                    <dd>
+                        <span class="marks" aria-hidden="true">
+                            {Array.from({ length: weeks }, (_, i) => <i class:list={{ filled: i < weeksPresent }} />)}
+                        </span>
+                        <span class="count">{weeksPresent}<span class="sr-only"> of {weeks} weeks</span></span>
+                    </dd>
+                </div>
+            );
+        })}
     </dl>
-    <p class="highlight">Tomatoes and corn each appeared in <strong>11 weeks</strong>. Winter squash was in every share for the <strong>last 7 weeks</strong>.</p>
-</section>
+    {report.highlight && <p class="highlight">{report.highlight}</p>}
+</section>}
 
 <style>
     .season {
@@ -127,6 +125,8 @@ const groups = [
         background: var(--leaf);
         border-right: 2px solid #182b24;
     }
+    .bar.shortfall { background: repeating-linear-gradient(135deg, var(--leaf) 0 2px, transparent 2px 5px); }
+    .share:has(.shortfall) .key span + span::before { display: none; }
     .key {
         gap: 0.25rem 1rem;
         font-size: 0.9rem;
@@ -158,8 +158,8 @@ const groups = [
     .marks {
         display: grid;
         flex: 1;
-        grid-template-columns: repeat(18, 1fr);
-        gap: 3px;
+        grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+        gap: min(3px, 0.65cqi);
     }
     i {
         background: #35483f;
@@ -174,7 +174,6 @@ const groups = [
         color: var(--crop);
     }
     .highlight { color: #cfe4ce; }
-    .highlight strong { color: var(--gold); }
     @container (width < 27rem) {
         .row { display: block; margin-top: 0.7rem; }
         dt { width: auto; }

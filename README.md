@@ -101,6 +101,7 @@ ordering strategy:
 - CSA signup popup
 - CSA info popup
 - unfix january as the discount thingy
+- fix menu dropdown overflow
 
 
 CSA Info to include:
