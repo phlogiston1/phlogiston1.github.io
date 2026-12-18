@@ -1,0 +1,233 @@
+---
+import { Icon } from "astro-icon/components";
+import general from "../data/general.json";
+import CSASeasonReport from "./CSASeasonReport.astro";
+
+const { share_tabs } = general.CSA_info;
+const email = general.CSA_email || general.email;
+---
+
+<ol class="steps" role="list">
+    <li>
+        <h3>Choose your pickup day</h3>
+        <p>Sign up for a full or partial share and choose your weekly pickup day and location.</p>
+        <div class="locations">
+            {share_tabs.map(location => (
+                <div class="location">
+                    <div>
+                        <h4><Icon name="mdi:map-marker-outline" aria-hidden="true" />{location.title}</h4>
+                        <p>{location.pickup_spot}</p>
+                    </div>
+                    <dl>
+                        {location.pickup_hours.map(({ day, hours }) => (
+                            <div><dt>{day}</dt><dd>{hours}</dd></div>
+                        ))}
+                    </dl>
+                </div>
+            ))}
+        </div>
+    </li>
+    <li>
+        <h3>Pay for your share</h3>
+        <p>Submit your signup form first so we can match your payment to your share. We offer early payment discounts from <strong>January through April</strong>.</p>
+    </li>
+    <li>
+        <h3>Get the weekly harvest list</h3>
+        <p>Check your inbox by <strong>3 pm the day before pickup</strong> for a list of what’s in your share, notes from our grower, and recipes for the week.</p>
+    </li>
+    <li>
+        <h3>Pick up your share</h3>
+        <p>Bring your CSA bag on your chosen day. You can <strong>swap up to two items</strong> for other Gresczyk-grown produce of equal value. We allow extra swaps for food allergies.</p>
+        <details>
+            <summary>What if I miss a pickup? <Icon name="mdi:chevron-down" aria-hidden="true" /></summary>
+            <p>Email <a href={`mailto:${email}`}>{email}</a> by <strong>7 am on pickup day</strong> to change your day or location, or have a friend pick up for you. If you miss pickup without letting us know by then, you lose that week’s share.</p>
+            <p><strong>Away all week?</strong> Email us by the same deadline to get a double share the following week, arrange two pickups in one week, take store credit, or donate your share.</p>
+        </details>
+    </li>
+</ol>
+
+<section class="benefits">
+    <h3>Member perks</h3>
+    <ul role="list">
+        <li>
+            <Icon name="mdi:storefront-outline" aria-hidden="true" />
+            <div><strong>5% off all Farm Store items</strong>Mention your membership at checkout.</div>
+        </li>
+        <li>
+            <Icon name="mdi:tag-heart-outline" aria-hidden="true" />
+            <div><strong>Weekly special</strong>Save on a featured Farm Store item with a members-only discount.</div>
+        </li>
+        <li>
+            <Icon name="mdi:shopping-outline" aria-hidden="true" />
+            <div><strong>Reusable CSA bag</strong>Bring it back each week for your harvest.</div>
+        </li>
+        <li>
+            <Icon name="mdi:calendar-star-outline" aria-hidden="true" />
+            <div><strong>Members-only events</strong>Join us at the farm for special events just for CSA members.</div>
+        </li>
+    </ul>
+</section>
+
+<CSASeasonReport />
+
+<style>
+    .steps, .benefits {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #dcdfd9;
+    }
+    .steps {
+        --stamp: 2.25rem;
+        counter-reset: step;
+    }
+    .steps > li {
+        --ink: #a8db91;
+        position: relative;
+        padding-inline-start: calc(var(--stamp) + 1rem);
+        counter-increment: step;
+    }
+    .steps > li:nth-child(2) { --ink: #ffc27d; }
+    .steps > li:nth-child(3) { --ink: #dfb1e2; }
+    .steps > li:nth-child(4) { --ink: #ffab92; }
+    .steps > li::before {
+        content: counter(step);
+        position: absolute;
+        inset: 0 auto auto 0;
+        display: grid;
+        place-items: center;
+        width: var(--stamp);
+        aspect-ratio: 1;
+        background: var(--ink);
+        border-radius: 50% 50% 50% 15%;
+        color: var(--color-background);
+        font: 700 1.25rem var(--font-serif);
+    }
+    .steps > li:not(:last-child) {
+        padding-bottom: 1.4rem;
+    }
+    .steps > li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        inset: calc(var(--stamp) + 0.4rem) auto 0.4rem calc(var(--stamp) / 2);
+        border-left: 2px dashed #515853;
+    }
+    h3 {
+        display: flex;
+        align-items: center;
+        min-height: var(--stamp);
+        margin-bottom: 0.25rem;
+        color: var(--color-text);
+        font: 600 1.35rem/1.15 var(--font-serif);
+        letter-spacing: -0.025em;
+    }
+    .steps strong {
+        color: var(--ink);
+    }
+    .locations {
+        margin-top: 0.85rem;
+        padding: 0 1rem;
+        background: #18231f;
+        border-radius: 1rem;
+        font-size: 0.93rem;
+    }
+    .location {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: 0.65rem 1.5rem;
+        padding-block: 0.9rem;
+    }
+    .location + .location {
+        border-top: 1px solid #3c5044;
+    }
+    h4, summary {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        font: 700 1rem/1.35 var(--font-sans);
+        color: #a8db91;
+    }
+    h4 + p {
+        margin-top: 0.25rem;
+        color: #b9c9bf;
+        text-wrap: balance;
+    }
+    dl > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 0.5rem;
+        font-variant-numeric: tabular-nums;
+    }
+    dl > div + div {
+        margin-top: 0.25rem;
+    }
+    dd {
+        font-weight: 650;
+        color: var(--color-text);
+    }
+    details {
+        margin-top: 0.65rem;
+        padding-inline: 0.9rem;
+        border: 1px solid #515853;
+        border-radius: 0.85rem;
+    }
+    summary {
+        min-height: 2.875rem;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover, summary:focus-visible { color: white; }
+    summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+    summary :global(svg) { flex: none; font-size: 1.5rem; }
+    details[open] :global(svg) { transform: rotate(180deg); }
+    details p { padding-bottom: 0.9rem; }
+    a {
+        color: var(--color-accent);
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+    }
+    .benefits {
+        margin-top: 1.5rem;
+        border-radius: 1.35rem;
+        padding: 1.25rem;
+        background: #392f3d;
+        color: #e3dbe4;
+    }
+    .benefits h3 {
+        font-size: 1.55rem;
+        color: #efc4ed;
+    }
+    ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: 1rem 1.5rem;
+        margin-top: 1rem;
+    }
+    ul li {
+        display: flex;
+        gap: 0.65rem;
+        font-size: 0.93rem;
+    }
+    ul :global(svg) {
+        flex: none;
+        font-size: 1.6rem;
+        color: #efc4ed;
+    }
+    ul strong {
+        display: block;
+        color: #fff7ff;
+        font-size: 1rem;
+    }
+    @media (max-width: 540px) {
+        .steps { --stamp: 2rem; }
+        .steps > li { padding-inline-start: 0; }
+        .steps > li::after { display: none; }
+        .steps h3 {
+            padding-inline-start: calc(var(--stamp) + 0.75rem);
+            margin-bottom: 0.55rem;
+            font-size: 1.22rem;
+        }
+        .benefits { padding: 1rem; }
+    }
+</style>

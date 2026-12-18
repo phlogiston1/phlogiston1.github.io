@@ -95,24 +95,23 @@ ordering strategy:
 
 
 # TODO:
-- Fix (delete) marquee
-- Better / more consistent formatting for sections
-- Better sections on mobile
-- Figure out facebook embed?
-- Better formatting of hours/location on mobile
-- CSA graphic
-  - Horizontal list of items included
-  - num community members served
-  - full share cost / value / savings
-  - partial share cost / value / savings
 - More real images
 - Fill in directions links to farmers markets
-- Make directions buttons secondary color
-- add easter egg hunt section
-- add check to not load image slideshows before background video is loaded
-- add the other directory buttons
-- wholesale contact button
+- Keep wholesale contact button from wrapping
+- CSA signup popup
+- CSA info popup
+- unfix january as the discount thingy
 
 
 CSA Info to include:
-- 
+1. Steps:
+  1. Sign up and choose a pickup day [incl list of pickup days]
+  2. Pay
+  3. Check your email each week for the CSA list incl. what is included, interesting information and recipes
+  4. Pick up on your chosen day. [incl info on what to do if you miss a week] [also include the ability to swap]
+2. Other benefits
+   1. 5% off all farm store items
+   2. weekly special item in farm store, discounted only for members
+   3. Reusable CSA bag
+   4. Exclusive farm events for members
+3. Data on last year

@@ -160,6 +160,15 @@ content:
                 summary: "{title}"
             fields:
               - { name: title, label: Location name, type: string, required: true }
+              - { name: pickup_spot, label: Where to pick up, type: string, required: true }
+              - name: pickup_hours
+                label: Weekly pickup schedule
+                type: object
+                list:
+                  min: 1
+                fields:
+                  - { name: day, label: Day, type: string, required: true }
+                  - { name: hours, label: Pickup hours, type: string, required: true }
               - { name: start-date, label: Start date, type: string, required: true }
               - { name: end-date, label: End date, type: string, required: true }
               - name: shares

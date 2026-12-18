@@ -17,7 +17,7 @@
     "email": "gresczykfarms@gmail.com",
     "phone": "+18604823925",
     "wholesale_email": "gresczykfarms@gmail.com",
-    "CSA_email": "gresczykfarms@gmail.com",
+    "CSA_email": "csa@gresczykfarms.com",
     "socials": [
         {
             "icon": "mdi:facebook",
@@ -54,6 +54,14 @@
         "share_tabs":[
             {
                 "title": "New Hartford",
+                "pickup_spot": "Greenhouse to the right of the Farm Store",
+                "pickup_hours": [
+                    { "day": "Monday", "hours": "11 am – 7 pm" },
+                    { "day": "Tuesday", "hours": "11 am – 2 pm" },
+                    { "day": "Wednesday", "hours": "3 pm – 7 pm" },
+                    { "day": "Friday", "hours": "11 am – 7 pm" },
+                    { "day": "Saturday", "hours": "10 am – noon" }
+                ],
                 "start-date": "June 22nd",
                 "end-date": "October 9th",
                 "shares": [
@@ -75,6 +83,10 @@
             },
             {
                 "title": "Southington",
+                "pickup_spot": "Farmers Market booth on the Green",
+                "pickup_hours": [
+                    { "day": "Friday", "hours": "3 pm – 6 pm" }
+                ],
                 "start-date": "June 26th",
                 "end-date": "September 25th",
                 "shares": [

@@ -16,12 +16,12 @@ const percent = new Intl.NumberFormat("en-US", {
 type DiscountSchedule = Readonly<Partial<Record<string, number>>>;
 
 export function getCsaPricing(discounts?: DiscountSchedule | null, date = new Date()) {
-    const month = farmMonth.format(date).toLowerCase();
+    const month = "january"; //farmMonth.format(date).toLowerCase();
     const factor = discounts?.[month] ?? 1;
     const multiplier = factor >= 0 && factor <= 1 ? factor : 1;
 
     return {
-        discountLabel: multiplier < 1 ? `(-${percent.format(1 - multiplier)} early payment discount)` : "",
+        discountPercent: multiplier < 1 ? `-${percent.format(1 - multiplier)}` : "",
         formatPrice(price: number | string) {
             const dollars = typeof price === "number" ? price : Number(price.replace(/[$,]/g, ""));
             if (!Number.isFinite(dollars)) return String(price);

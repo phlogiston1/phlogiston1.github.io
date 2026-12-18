@@ -1,0 +1,184 @@
+---
+import { Icon } from "astro-icon/components";
+
+// 2026 CSA Season Report, pp. 1, 6 and 8. Keep these historical fees independent of live pricing.
+const shares = [
+    { name: "Full share", fee: 600, value: 812.50 },
+    { name: "Partial share", fee: 400, value: 493.50 },
+];
+const maxValue = Math.max(...shares.map(share => share.value));
+const weeks = 18;
+const groups = [
+    { name: "Roots & tubers", count: 16, color: "#ffb46d" },
+    { name: "Greens & brassicas", count: 14, color: "#a8db91" },
+    { name: "Fruit", count: 13, color: "#f5a0bc" },
+    { name: "Squash & cucumbers", count: 12, color: "#b9d776" },
+    { name: "Tomatoes & tomatillos", count: 11, color: "#ff8b70" },
+    { name: "Corn", count: 11, color: "#ffdb77" },
+    { name: "Onions, garlic & herbs", count: 11, color: "#e6b6eb" },
+    { name: "Peppers & eggplant", count: 9, color: "#c6a4ec" },
+    { name: "Legumes & celery", count: 6, color: "#73d4ac" },
+    { name: "Eggs, sauces & popcorn", count: 3, color: "#ffe5b5" },
+];
+---
+
+<section class="season" aria-labelledby="season-title">
+    <header>
+        <Icon name="mdi:sprout" aria-hidden="true" />
+        <h3 id="season-title">The 2026 harvest</h3>
+    </header>
+    <p class="notice"><strong>Every season is different.</strong> These 18 weeks are an example. We can’t guarantee the same items, quantities, or value in this year’s CSA.</p>
+
+    <h4>Share price vs. estimated retail value</h4>
+    {shares.map(({ name, fee, value }) => (
+        <div class="share">
+            <div class="labels"><strong>{name}</strong><span><b>${value.toFixed(2)}</b> retail value</span></div>
+            <div class="bar" aria-hidden="true" style={{ width: `${value / maxValue * 100}%` }}>
+                <div style={{ width: `${fee / value * 100}%` }}></div>
+            </div>
+            <div class="key">
+                <span>${fee} cost</span>
+                <span>${(value - fee).toFixed(2)} above cost</span>
+            </div>
+        </div>
+    ))}
+    <p class="source">Estimated retail value uses the listed prices of individual items across all 18 pickups.</p>
+
+    <h4>How often did each food group appear?</h4>
+    <p>Each colored mark counts one week when at least one share size included that group.</p>
+    <dl>
+        {groups.map(({ name, count, color }) => (
+            <div class="row" style={{ "--crop": color }}>
+                <dt>{name}</dt>
+                <dd>
+                    <span class="marks" aria-hidden="true">
+                        {Array.from({ length: weeks }, (_, i) => <i class:list={{ filled: i < count }} />)}
+                    </span>
+                    <span class="count">{count}<span class="sr-only"> of 18 weeks</span></span>
+                </dd>
+            </div>
+        ))}
+    </dl>
+    <p class="highlight">Tomatoes and corn each appeared in <strong>11 weeks</strong>. Winter squash was in every share for the <strong>last 7 weeks</strong>.</p>
+</section>
+
+<style>
+    .season {
+        --leaf: #a8db91;
+        --gold: #ffcf80;
+        container-type: inline-size;
+        margin-top: 1.5rem;
+        padding: clamp(1rem, 4vw, 1.5rem);
+        background: #182b24;
+        border-radius: 1.35rem;
+        color: #e0ebe2;
+        font: 400 0.96rem/1.45 var(--font-sans);
+        font-variant-numeric: tabular-nums;
+    }
+    header, .labels, .key, .row, dd {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    header {
+        color: var(--leaf);
+        font-size: 2rem;
+    }
+    header :global(svg) { flex: none; }
+    h3, h4 {
+        font-weight: 650;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+    }
+    h3 { font-size: clamp(1.5rem, 6cqi, 2rem); }
+    h4 {
+        margin: 1.4rem 0 0.5rem;
+        color: #faf9ef;
+        font-size: 1.24rem;
+    }
+    .notice {
+        margin-top: 0.9rem;
+        padding: 0.8rem 1rem;
+        background: #ffebc9;
+        color: #462f19;
+        border-radius: 0.85rem;
+    }
+    .notice strong { display: block; }
+    .share { margin-top: 1rem; }
+    .labels, .key {
+        flex-wrap: wrap;
+        row-gap: 0;
+    }
+    .labels { justify-content: space-between; }
+    .labels b {
+        color: var(--leaf);
+        font: 650 1.45rem var(--font-serif);
+    }
+    .bar {
+        height: 0.95rem;
+        margin: 0.35rem 0 0.45rem;
+        border-radius: 1rem;
+        background: var(--gold);
+        overflow: hidden;
+    }
+    .bar div {
+        height: 100%;
+        background: var(--leaf);
+        border-right: 2px solid #182b24;
+    }
+    .key {
+        gap: 0.25rem 1rem;
+        font-size: 0.9rem;
+    }
+    .key span::before {
+        content: "";
+        display: inline-block;
+        width: 0.65rem;
+        aspect-ratio: 1;
+        margin-right: 0.35rem;
+        background: var(--leaf);
+        border-radius: 50%;
+    }
+    .key span + span::before { background: var(--gold); }
+    .source {
+        margin-top: 0.8rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 1px solid #40554a;
+        color: #b8cabc;
+        font-size: 0.85rem;
+    }
+    dl { margin-block: 1rem; }
+    .row {
+        margin-top: 0.5rem;
+        font-size: 0.92rem;
+    }
+    dt { width: 11rem; }
+    dd { flex: 1; }
+    .marks {
+        display: grid;
+        flex: 1;
+        grid-template-columns: repeat(18, 1fr);
+        gap: 3px;
+    }
+    i {
+        background: #35483f;
+        height: 0.8rem;
+        border-radius: 0.45rem 0.1rem;
+    }
+    .filled { background: var(--crop); }
+    .count {
+        text-align: right;
+        width: 1.5rem;
+        font-weight: 700;
+        color: var(--crop);
+    }
+    .highlight { color: #cfe4ce; }
+    .highlight strong { color: var(--gold); }
+    @container (width < 27rem) {
+        .row { display: block; margin-top: 0.7rem; }
+        dt { width: auto; }
+        .labels { flex-direction: column; align-items: start; }
+        .key { gap: 0.25rem 0.75rem; }
+    }
+</style>
