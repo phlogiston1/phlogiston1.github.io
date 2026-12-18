@@ -1,309 +1,354 @@
 {
-    "sections": [
+  "sections": [
+    {
+      "id": "farm-store",
+      "title": "Farm Store",
+      "content": "Our New Hartford farm store is open year-round. Stop in for eggs from our hens, vegetables from our fields, and fruit as it comes into season. We also stock food from around Connecticut, so you can pick up cheese and a loaf of bread for lunch, pierogies for an easy supper, or a pie to take along when someone else is cooking. Testing pages CMS EDIT asdfasdfasdf",
+      "image_urls": [
+        "/media/farm-store/1-14ee79ed3f43.webp",
+        "/media/farm-store/2-45ca7e553672.webp",
+        "/media/farm-store/3-f3c0ea93bf23.webp",
+        "/media/farm-store/4-8d1b22a9f21b.webp",
+        "/media/farm-store/5-add8d5086571.webp",
+        "/media/farm-store/6-26415cfab231.webp",
+        "/media/farm-store/7-8cde2ca41020.webp",
+        "/media/farm-store/8-1beba94f215c.webp",
+        "/media/farm-store/9-b074a91b6f64.webp"
+      ],
+      "seasons": [
         {
-            "id": "farm-store",
-            "title": "Farm Store",
-            "content": "Our New Hartford farm store is open year-round. Stop in for eggs from our hens, vegetables from our fields, and fruit as it comes into season. We also stock food from around Connecticut, so you can pick up cheese and a loaf of bread for lunch, pierogies for an easy supper, or a pie to take along when someone else is cooking.",
-
-            "image_urls": [
-                "/media/farm-store/1-14ee79ed3f43.webp",
-                "/media/farm-store/2-45ca7e553672.webp",
-                "/media/farm-store/3-f3c0ea93bf23.webp",
-                "/media/farm-store/4-8d1b22a9f21b.webp",
-                "/media/farm-store/5-add8d5086571.webp",
-                "/media/farm-store/6-26415cfab231.webp",
-                "/media/farm-store/7-8cde2ca41020.webp",
-                "/media/farm-store/8-1beba94f215c.webp",
-                "/media/farm-store/9-b074a91b6f64.webp"
-            ],
-
-            "seasons": [{
-                "start": "01-01",
-                "end": "12-31"
-            }],
-            "priority": 1,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "farmers-markets",
-            "title": "Farmers Markets",
-            "content": "Find our stand at the farmers’ markets in Bristol, Collinsville, and Southington. In summer, our tables fill with sweet corn, cucumbers, tomatoes, and peppers both mild and hot. As the days grow cooler, make room in your market bag for winter squash. We bring eggs from our hens, too, so you can go home with everything for a market-day omelet.",
-
-            "image_urls": [
-                "/media/farmers-markets/1-94721b7dd06c.webp",
-                "/media/farmers-markets/2-ab901f5a2d20.webp"
-            ],
-
-            "seasons": [{
-                "start": "05-15",
-                "end": "10-31"
-            }],
-            "priority": 2,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "garden-center",
-            "title": "Garden Center",
-            "content": "We start vegetables from seed in our New Hartford greenhouses, and you can take home the same field-ready plants we grow on the farm. Choose tomatoes and peppers for a backyard plot, or start small with a pot of basil by the kitchen door. Beyond the vegetable benches, you’ll find flowering annuals, perennials, and mixed hanging baskets ready for the porch.",
-            "image_urls": [
-                "/media/garden-center/0-25788060b4de.webp",
-                "/media/garden-center/1-bda93bb91389.webp",
-                "/media/garden-center/2-5e4a4dc23360.webp",
-                "/media/garden-center/3-720e55c13197.webp",
-                "/media/garden-center/4-38f640d486c7.webp",
-                "/media/garden-center/5-959865e67e02.webp",
-                "/media/garden-center/6-fd3e15f03593.webp",
-                "/media/garden-center/7-234474ddf8bc.webp",
-                "/media/garden-center/8-9cfd346d5aec.webp",
-                "/media/garden-center/9-a17d59ab42eb.webp",
-                "/media/garden-center/10-27bcb523bcc8.webp",
-                "/media/garden-center/11-5382df72232e.webp",
-                "/media/garden-center/12-bb593b73a1b0.webp",
-                "/media/garden-center/13-914f047ae179.webp",
-                "/media/garden-center/14-002d6e9a9b25.webp"
-            ],
-
-            "seasons": [{
-                "start": "04-01",
-                "end": "07-15"
-            }],
-            "priority": 3,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "pumpkins",
-            "title": "Pumpkins",
-            "content": "Around mid-September, thousands of pumpkins fill the space around our farm store. Take a walk through the display and you’ll see how much character a pumpkin can have. A tall one leaves room for a toothy grin, a squat one sits neatly on a step, and a few mismatched favorites look right at home beside a pot of fall mums.",
-            "image_urls": [
-                "/media/pumpkins/1-89805265de1e.webp",
-                "/media/pumpkins/3-6c05256bb60e.webp",
-                "/media/pumpkins/4-ae15b63e3a84.webp",
-                "/media/pumpkins/5-1e1ce00841d3.webp",
-                "/media/pumpkins/6-04326d82675a.webp",
-                "/media/pumpkins/7-d0dec860f6ac.webp",
-                "/media/pumpkins/8-5d9bb3136ca0.webp",
-                "/media/pumpkins/9-4c0ce9a432b9.webp",
-                "/media/pumpkins/10-0b1bff7c85bf.webp",
-                "/media/pumpkins/11-e7637d383b83.webp"
-            ],
-
-            "seasons": [{
-                "start": "09-15",
-                "end": "10-31"
-            }],
-            "priority": 4,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "christmas-trees",
-            "title": "Christmas Trees",
-            "content": "Come November, we hang Christmas trees from the greenhouse ceiling so their branches fall open and you can see each tree from every side. Bring your measurements and take your time choosing one that fits your home. Once you’ve found your tree, our crew will trim the trunk, wrap the branches, and tie it to your car for the ride home.",
-
-            "image_urls": [
-                "/media/christmas-trees/1-1956dbc64066.webp",
-                "/media/christmas-trees/2-481f69fea76a.webp",
-                "/media/christmas-trees/3-456b226ffff1.webp",
-                "/media/christmas-trees/4-e62cd6b9b717.webp",
-                "/media/christmas-trees/5-be5a0fe23f0d.webp",
-                "/media/christmas-trees/6-3a373b5a0f2a.webp",
-                "/media/christmas-trees/7-676e6cdde7bf.webp",
-                "/media/christmas-trees/8-468187b4ea86.webp",
-                "/media/christmas-trees/9-e670c332d88a.webp"
-            ],
-
-            "seasons": [{
-                "start": "11-25",
-                "end": "12-24"
-            }],
-            "priority": 5,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "mums",
-            "title": "Mums",
-            "content": "As summer flowers begin to fade, fall mums bring fresh color to the garden center. A single pot can fill the spot where a summer planter stood. Set a matching pair on either side of your door, or group a few with pumpkins of different heights. Our mum and pumpkin seasons overlap, so you can choose them together at the farm.",
-            "image_urls": [
-                "/media/mums/1-9cf7ffa1e705.webp",
-                "/media/mums/2-2b8f904f102e.webp",
-                "/media/mums/3-e806abe4a26d.webp",
-                "/media/mums/4-0b1189c48ba6.webp",
-                "/media/mums/5-f26b1cac6c1d.webp",
-                "/media/mums/6-836f0d55f179.webp",
-                "/media/mums/7-4ac5cdd1d96f.webp"
-            ],
-
-            "seasons": [{
-                "start": "08-20",
-                "end": "10-15"
-            }],
-            "priority": 6,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "wholesale",
-            "title": "Wholesale",
-            "content": "We supply restaurants, farm stands, and stores with seasonal produce and plants. Sweet corn, cucumbers, summer squash, and a wide selection of sweet and hot peppers are among our main-season offerings. Whether you’re planning a menu or stocking a produce display, contact Henry Gresczyk to ask what’s available, discuss quantities and pricing, and arrange farm pickup or delivery.",
-            "image_urls": [
-                "/media/wholesale/1-9620cf1c625b.webp",
-                "/media/wholesale/2-3d2300fbc3ed.webp",
-                "/media/wholesale/3-1b79b786c23d.webp",
-                "/media/wholesale/4-0542266d5038.webp",
-                "/media/wholesale/5-68ef034a20d3.webp",
-                "/media/wholesale/6-6c2fbef76f19.webp",
-                "/media/wholesale/7-4c435971d123.webp"
-            ],
-
-            "seasons": [{
-                "start": "06-01",
-                "end": "9-31"
-            }],
-            "priority": 7,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "csa",
-            "title": "CSA",
-            "content": "Our community-supported agriculture program gives you a weekly share of the harvest. Choose a full or partial share and cook your way through the growing season, from garlic scapes and tender greens to summer tomatoes and fall squash. Before pickup, we email you the week’s list so you can plan dinner around what’s coming from the farm.",
-            "image_urls": [],
-
-            "seasons": [{
-                "start": "01-01",
-                "end": "06-26"
-            }],
-            "priority": 0,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "fall-festival",
-            "title": "Fall Festival",
-            "content": "Our Fall Festival turns the greenhouse into a holiday market just as Thanksgiving draws near. Bring the family to browse local vendors, pick out something for your holiday table, or get a head start on gifts. Make an afternoon of it with lunch from a food truck, live music, and a visit to the kids’ corner with the youngest shoppers.",
-            "image_urls": [
-                "/media/fall-festival/1-6746ec783d5e.webp",
-                "/media/fall-festival/2-2c55ef97f0e2.webp",
-                "/media/fall-festival/3-e1b8449b5141.webp",
-                "/media/fall-festival/4-f018449cbd8c.webp",
-                "/media/fall-festival/5-ccf1b93ec84a.webp",
-                "/media/fall-festival/6-3ccb888c3f92.webp",
-                "/media/fall-festival/7-629029c343f0.webp"
-            ],
-
-            "seasons": [{
-                "start": "09-20",
-                "end": "10-31"
-            }],
-            "priority": 9,
-            "hideOutOfSeason": false
-        },
-        {
-            "id": "egg-hunt",
-            "title": "Spring Fling & Easter Egg Hunt",
-            "content": "Bring the family to our New Hartford garden center for our Spring Fling and Easter egg hunt. In past years, kids have hunted for eggs among the pansies and decorated pots in the greenhouse. While you’re here, browse the vendors, grab a bite from one of the food trucks, and pick out a few spring flowers to take home.",
-            "image_urls": [
-                "/media/egg-hunt/1-1a9062baa147.webp",
-                "/media/egg-hunt/2-657de04db5c8.webp",
-                "/media/egg-hunt/3-4600e6f498b4.webp"
-            ],
-
-            "seasons": [{
-                "start": "03-15",
-                "end": "04-30"
-            }],
-            "priority": 10,
-            "hideOutOfSeason": false
+          "start": "01-01",
+          "end": "12-31"
         }
-    ],
-    "formats":[
+      ],
+      "priority": 1,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "farmers-markets",
+      "title": "Farmers Markets",
+      "content": "Find our stand at the farmers’ markets in Bristol, Collinsville, and Southington. In summer, our tables fill with sweet corn, cucumbers, tomatoes, and peppers both mild and hot. As the days grow cooler, make room in your market bag for winter squash. We bring eggs from our hens, too, so you can go home with everything for a market-day omelet.",
+      "image_urls": [
+        "/media/farmers-markets/1-94721b7dd06c.webp",
+        "/media/farmers-markets/2-ab901f5a2d20.webp"
+      ],
+      "seasons": [
         {
-            "color": null,
-            "background_color": null,
-            "background_image_url": null,
-            "reverse_direction": false,
-            "inset": false,
-            "divider": "peak-center",
-            "bottom_divider": "inverse-peak-center"
-        },
-        {
-            "color": null,
-            "background_color": "rgba(50,50,50,0.6)",
-            "background_image_url": null,
-            "reverse_direction": true,
-            "inset": false,
-            "divider": null,
-            "bottom_divider": null
-        },
-        {
-            "color": null,
-            "background_color": "#343c47",
-            "background_image_url": null,
-            "reverse_direction": false,
-            "inset": false,
-            "divider": "inverse-peak-center",
-            "bottom_divider": "peak-center"
-        },
-
-        {
-            "color": null,
-            "background_color": "rgba(28,28,41,1)",
-            "background_image_url": null,
-            "reverse_direction": true,
-            "inset": true,
-            "divider": null,
-            "bottom_divider": null
-        },
-
-        {
-            "color": null,
-            "background_color": null,
-            "background_image_url": null,
-            "reverse_direction": false,
-            "inset": false,
-            "divider": "left-to-right",
-            "bottom_divider": "right-to-left"
-        },
-        {
-            "color": null,
-            "background_color": "rgba(28,28,41,1)",
-            "background_image_url": null,
-            "reverse_direction": true,
-            "inset": false,
-            "divider": null,
-            "bottom_divider": null
-        },
-        {
-            "color": null,
-            "background_color": "#343c47",
-            "background_image_url": null,
-            "reverse_direction": false,
-            "inset": false,
-            "divider": "left-to-right",
-            "bottom_divider": "right-to-left"
-        },
-        {
-            "color": null,
-            "background_color": null,
-            "background_image_url": null,
-            "reverse_direction": true,
-            "inset": true,
-            "divider": null,
-            "bottom_divider": null
-        },
-        {
-            "color": null,
-            "background_color": null,
-            "background_image_url": null,
-            "reverse_direction": false,
-            "inset": false,
-            "divider": "inverse-peak-center",
-            "bottom_divider": "peak-center"
-        },
-        {
-            "color": null,
-            "background_color": "#343c4799",
-            "background_image_url": null,
-            "reverse_direction": true,
-            "inset": false,
-            "divider": null,
-            "bottom_divider": "peak-center"
+          "start": "05-15",
+          "end": "10-31"
         }
-    ]
+      ],
+      "priority": 2,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "garden-center",
+      "title": "Garden Center",
+      "content": "We start vegetables from seed in our New Hartford greenhouses, and you can take home the same field-ready plants we grow on the farm. Choose tomatoes and peppers for a backyard plot, or start small with a pot of basil by the kitchen door. Beyond the vegetable benches, you’ll find flowering annuals, perennials, and mixed hanging baskets ready for the porch.",
+      "image_urls": [
+        "/media/garden-center/0-25788060b4de.webp",
+        "/media/garden-center/1-bda93bb91389.webp",
+        "/media/garden-center/2-5e4a4dc23360.webp",
+        "/media/garden-center/3-720e55c13197.webp",
+        "/media/garden-center/4-38f640d486c7.webp",
+        "/media/garden-center/5-959865e67e02.webp",
+        "/media/garden-center/6-fd3e15f03593.webp",
+        "/media/garden-center/7-234474ddf8bc.webp",
+        "/media/garden-center/8-9cfd346d5aec.webp",
+        "/media/garden-center/9-a17d59ab42eb.webp",
+        "/media/garden-center/10-27bcb523bcc8.webp",
+        "/media/garden-center/11-5382df72232e.webp",
+        "/media/garden-center/12-bb593b73a1b0.webp",
+        "/media/garden-center/13-914f047ae179.webp",
+        "/media/garden-center/14-002d6e9a9b25.webp"
+      ],
+      "seasons": [
+        {
+          "start": "04-01",
+          "end": "07-15"
+        }
+      ],
+      "priority": 3,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "pumpkins",
+      "title": "Pumpkins",
+      "content": "Around mid-September, thousands of pumpkins fill the space around our farm store. Take a walk through the display and you’ll see how much character a pumpkin can have. A tall one leaves room for a toothy grin, a squat one sits neatly on a step, and a few mismatched favorites look right at home beside a pot of fall mums.",
+      "image_urls": [
+        "/media/pumpkins/1-89805265de1e.webp",
+        "/media/pumpkins/3-6c05256bb60e.webp",
+        "/media/pumpkins/4-ae15b63e3a84.webp",
+        "/media/pumpkins/5-1e1ce00841d3.webp",
+        "/media/pumpkins/6-04326d82675a.webp",
+        "/media/pumpkins/7-d0dec860f6ac.webp",
+        "/media/pumpkins/8-5d9bb3136ca0.webp",
+        "/media/pumpkins/9-4c0ce9a432b9.webp",
+        "/media/pumpkins/10-0b1bff7c85bf.webp",
+        "/media/pumpkins/11-e7637d383b83.webp"
+      ],
+      "seasons": [
+        {
+          "start": "09-15",
+          "end": "10-31"
+        }
+      ],
+      "priority": 4,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "christmas-trees",
+      "title": "Christmas Trees",
+      "content": "Come November, we hang Christmas trees from the greenhouse ceiling so their branches fall open and you can see each tree from every side. Bring your measurements and take your time choosing one that fits your home. Once you’ve found your tree, our crew will trim the trunk, wrap the branches, and tie it to your car for the ride home.",
+      "image_urls": [
+        "/media/christmas-trees/1-1956dbc64066.webp",
+        "/media/christmas-trees/2-481f69fea76a.webp",
+        "/media/christmas-trees/3-456b226ffff1.webp",
+        "/media/christmas-trees/4-e62cd6b9b717.webp",
+        "/media/christmas-trees/5-be5a0fe23f0d.webp",
+        "/media/christmas-trees/6-3a373b5a0f2a.webp",
+        "/media/christmas-trees/7-676e6cdde7bf.webp",
+        "/media/christmas-trees/8-468187b4ea86.webp",
+        "/media/christmas-trees/9-e670c332d88a.webp"
+      ],
+      "seasons": [
+        {
+          "start": "11-25",
+          "end": "12-24"
+        }
+      ],
+      "priority": 5,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "mums",
+      "title": "Mums",
+      "content": "As summer flowers begin to fade, fall mums bring fresh color to the garden center. A single pot can fill the spot where a summer planter stood. Set a matching pair on either side of your door, or group a few with pumpkins of different heights. Our mum and pumpkin seasons overlap, so you can choose them together at the farm.",
+      "image_urls": [
+        "/media/mums/1-9cf7ffa1e705.webp",
+        "/media/mums/2-2b8f904f102e.webp",
+        "/media/mums/3-e806abe4a26d.webp",
+        "/media/mums/4-0b1189c48ba6.webp",
+        "/media/mums/5-f26b1cac6c1d.webp",
+        "/media/mums/6-836f0d55f179.webp",
+        "/media/mums/7-4ac5cdd1d96f.webp"
+      ],
+      "seasons": [
+        {
+          "start": "08-20",
+          "end": "10-15"
+        }
+      ],
+      "priority": 6,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "wholesale",
+      "title": "Wholesale",
+      "content": "We supply restaurants, farm stands, and stores with seasonal produce and plants. Sweet corn, cucumbers, summer squash, and a wide selection of sweet and hot peppers are among our main-season offerings. Whether you’re planning a menu or stocking a produce display, contact Henry Gresczyk to ask what’s available, discuss quantities and pricing, and arrange farm pickup or delivery.",
+      "image_urls": [
+        "/media/wholesale/1-9620cf1c625b.webp",
+        "/media/wholesale/2-3d2300fbc3ed.webp",
+        "/media/wholesale/3-1b79b786c23d.webp",
+        "/media/wholesale/4-0542266d5038.webp",
+        "/media/wholesale/5-68ef034a20d3.webp",
+        "/media/wholesale/6-6c2fbef76f19.webp",
+        "/media/wholesale/7-4c435971d123.webp"
+      ],
+      "seasons": [
+        {
+          "start": "06-01",
+          "end": "9-31"
+        }
+      ],
+      "priority": 7,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "csa",
+      "title": "CSA",
+      "content": "Our community-supported agriculture program gives you a weekly share of the harvest. Choose a full or partial share and cook your way through the growing season, from garlic scapes and tender greens to summer tomatoes and fall squash. Before pickup, we email you the week’s list so you can plan dinner around what’s coming from the farm.",
+      "image_urls": [],
+      "seasons": [
+        {
+          "start": "01-01",
+          "end": "06-26"
+        }
+      ],
+      "priority": 0,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "fall-festival",
+      "title": "Fall Festival",
+      "content": "Our Fall Festival turns the greenhouse into a holiday market just as Thanksgiving draws near. Bring the family to browse local vendors, pick out something for your holiday table, or get a head start on gifts. Make an afternoon of it with lunch from a food truck, live music, and a visit to the kids’ corner with the youngest shoppers.",
+      "image_urls": [
+        "/media/fall-festival/1-6746ec783d5e.webp",
+        "/media/fall-festival/2-2c55ef97f0e2.webp",
+        "/media/fall-festival/3-e1b8449b5141.webp",
+        "/media/fall-festival/4-f018449cbd8c.webp",
+        "/media/fall-festival/5-ccf1b93ec84a.webp",
+        "/media/fall-festival/6-3ccb888c3f92.webp",
+        "/media/fall-festival/7-629029c343f0.webp"
+      ],
+      "seasons": [
+        {
+          "start": "09-20",
+          "end": "10-31"
+        }
+      ],
+      "priority": 9,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    },
+    {
+      "id": "egg-hunt",
+      "title": "Spring Fling & Easter Egg Hunt",
+      "content": "Bring the family to our New Hartford garden center for our Spring Fling and Easter egg hunt. In past years, kids have hunted for eggs among the pansies and decorated pots in the greenhouse. While you’re here, browse the vendors, grab a bite from one of the food trucks, and pick out a few spring flowers to take home.",
+      "image_urls": [
+        "/media/egg-hunt/1-1a9062baa147.webp",
+        "/media/egg-hunt/2-657de04db5c8.webp",
+        "/media/egg-hunt/3-4600e6f498b4.webp"
+      ],
+      "seasons": [
+        {
+          "start": "03-15",
+          "end": "04-30"
+        }
+      ],
+      "priority": 10,
+      "hideOutOfSeason": false,
+      "format": {
+        "reverse_direction": null,
+        "inset": null
+      }
+    }
+  ],
+  "formats": [
+    {
+      "color": null,
+      "background_color": null,
+      "background_image_url": null,
+      "reverse_direction": false,
+      "inset": false,
+      "divider": "peak-center",
+      "bottom_divider": "inverse-peak-center"
+    },
+    {
+      "color": null,
+      "background_color": "rgba(50,50,50,0.6)",
+      "background_image_url": null,
+      "reverse_direction": true,
+      "inset": false,
+      "divider": null,
+      "bottom_divider": null
+    },
+    {
+      "color": null,
+      "background_color": "#343c47",
+      "background_image_url": null,
+      "reverse_direction": false,
+      "inset": false,
+      "divider": "inverse-peak-center",
+      "bottom_divider": "peak-center"
+    },
+    {
+      "color": null,
+      "background_color": "rgba(28,28,41,1)",
+      "background_image_url": null,
+      "reverse_direction": true,
+      "inset": true,
+      "divider": null,
+      "bottom_divider": null
+    },
+    {
+      "color": null,
+      "background_color": null,
+      "background_image_url": null,
+      "reverse_direction": false,
+      "inset": false,
+      "divider": "left-to-right",
+      "bottom_divider": "right-to-left"
+    },
+    {
+      "color": null,
+      "background_color": "rgba(28,28,41,1)",
+      "background_image_url": null,
+      "reverse_direction": true,
+      "inset": false,
+      "divider": null,
+      "bottom_divider": null
+    },
+    {
+      "color": null,
+      "background_color": "#343c47",
+      "background_image_url": null,
+      "reverse_direction": false,
+      "inset": false,
+      "divider": "left-to-right",
+      "bottom_divider": "right-to-left"
+    },
+    {
+      "color": null,
+      "background_color": null,
+      "background_image_url": null,
+      "reverse_direction": true,
+      "inset": true,
+      "divider": null,
+      "bottom_divider": null
+    },
+    {
+      "color": null,
+      "background_color": null,
+      "background_image_url": null,
+      "reverse_direction": false,
+      "inset": false,
+      "divider": "inverse-peak-center",
+      "bottom_divider": "peak-center"
+    },
+    {
+      "color": null,
+      "background_color": "#343c4799",
+      "background_image_url": null,
+      "reverse_direction": true,
+      "inset": false,
+      "divider": null,
+      "bottom_divider": "peak-center"
+    }
+  ]
 }
